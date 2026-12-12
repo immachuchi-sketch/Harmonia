@@ -1,3 +1,4 @@
+let lastPaint=-Infinity;
 let latest=0,positionStamp=0,frame=0,scrubbing=false,ready=false,job=null,refreshTimer;
 let commands=Promise.resolve(),pending=0,queued=null;
 function syncClock(time){
@@ -13,6 +14,9 @@ function syncClock(time){
 function animate(now){
  frame=0;
  if(!d||!playing||document.hidden)return;
+ const elapsed=now-lastPaint;
+ if(elapsed<16){frame=requestAnimationFrame(animate);return}
+ lastPaint=elapsed>80?now:Math.max(now-5,lastPaint+1000/60);
  const time=pos+Math.max(0,Math.min(.12,(now-positionStamp)/1000))*rate;
  syncClock(ab?Math.min(time,ab[1]-.001):time);
  frame=requestAnimationFrame(animate);
@@ -22,7 +26,9 @@ function applyState(s){
  if(s.error)toast(s.error);
  syncPlay();
  if(d){
-  syncClock(pos);
+  // During playback only the frame clock writes the cursor. Polling updates
+  // the anchor, so a fast WebView cannot double-paint between animation ticks.
+  if(!playing||!frame)syncClock(pos);
   for(const el of [$("#timeline"),$("#notes")]){
    el.setAttribute("aria-valuenow",pos.toFixed(3));el.setAttribute("aria-valuetext",precise(pos));
   }
@@ -72,6 +78,7 @@ function syncMute(){
  const el=$("[data-act=mute]"),off=+val("vol")===0;
  el.innerHTML=icon(off?"mute":"speaker",18);pressed(el,off);
  $("#vol").style.setProperty("--volume",val("vol")+"%");
+ window.syncGlassRanges?.();
 }
 async function action(key){
  const i=ci;
@@ -264,31 +271,16 @@ async function setupFrame(){
  if(state.regions)root.classList.add("nativeDrag");
  // Draggable regions consume their own events. Also handle padding and
  // runtimes that have not applied the region setting on first navigation.
- for(const el of $$("header,.brand,.emptyChrome")){
+ for(const el of $$("header,#chrome")){
   const canDrag=e=>!e.target.closest("button,input,select")&&e.button===0;
   el.onpointerdown=e=>{if(canDrag(e))chrome("drag")};
   el.ondblclick=e=>{if(canDrag(e))chrome("max")};
  }
 }
-function observeLens(track){
- function place(){
-  const btn=track.querySelector(".active");
-  if(!btn||!btn.offsetWidth)return;
-  track.style.setProperty("--lens-width",btn.offsetWidth+"px");
-  track.style.setProperty("--lens-x",btn.offsetLeft+"px");
-  track.classList.add("measured");
- }
- const size=new ResizeObserver(place);
- const active=new MutationObserver(place);
- for(const btn of track.children){
-  size.observe(btn);
-  active.observe(btn,{attributeFilter:["class"]});
- }
-}
 async function boot(){
  if(ready)return;ready=true;
  setupFrame().catch(error);
- observeLens($(".tabs"));observeLens($(".seg"));
+ mountOptics();
  $$("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon));
  for(const el of [$("#shift"),$("#pitch")])el.innerHTML=Array.from({length:25},(_,i)=>i-12).map(n=>`<option value="${n}">${n>0?"+":""}${n}</option>`).join("");
  $("#speed").innerHTML=[.5,.65,.75,.85,1,1.1,1.25,1.5].map(n=>`<option value="${n}">${n}×</option>`).join("");
@@ -298,6 +290,7 @@ async function boot(){
  lang=settings.language==="en"?"en":"vi";rail=settings.rail;
  setRail(!slim.matches&&rail);translate();syncMute();receive(await api("view"));
  document.body.classList.add("ready");
+ window.mountControls();
  try{
   const prior=songs.find(x=>x.id===settings.last);
   if(prior)await api("open",prior.id);

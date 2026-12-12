@@ -1,8 +1,8 @@
-# Harmonia 2.1 cho Windows x64
+# Harmonia 2.2.0 cho Windows x64
 
 Phân tích hợp âm, cảm âm từ tệp hoặc mic và đưa nốt MIDI vào FL Studio. Giao diện Liquid Glass có tiếng Việt và tiếng Anh. Bản EXE mang sẵn model Basic Pitch và bộ xử lý CPU. Cần Microsoft Edge WebView2 Runtime và bộ giải mã đa phương tiện của Windows. Bản dựng cá nhân này chưa ký số.
 
-[Tải cho Windows x64 · Download](https://github.com/immachuchi-sketch/Harmonia/releases/download/v2.1.0/Harmonia.exe) · [Bản phát hành](https://github.com/immachuchi-sketch/Harmonia/releases/tag/v2.1.0) · [MIDI mẫu](examples/Mua-qua-hien-96BPM.mid)
+[Tải cho Windows x64 · Download](https://github.com/immachuchi-sketch/Harmonia/releases/download/v2.2.0/Harmonia.exe) · [Bản phát hành](https://github.com/immachuchi-sketch/Harmonia/releases/tag/v2.2.0) · [MIDI mẫu](examples/Mua-qua-hien-96BPM.mid)
 
 ![Harmonia trên Windows với dạng sóng, hợp âm và piano roll](docs/Harmonia.png)
 
@@ -10,9 +10,15 @@ Phân tích hợp âm, cảm âm từ tệp hoặc mic và đưa nốt MIDI vào
 
 Open **Harmonia.exe** on Windows 11 x64 with WebView2. The app opens in Vietnamese. Click **VI** at the bottom of the library or choose **Cài đặt → Ngôn ngữ → English → Lưu**. In a small window, use the sidebar icon at the upper left first. The app remembers the language and the last track locally.
 
-Drag an empty part of the track header to move the window. Drag an edge or corner to resize. The three buttons at the upper right minimize, maximize or restore, and close the window. In **Settings → Glass tint**, preview **Clear glass** or **Smoked glass**, then click **Save**. Desktop blur depends on the Windows build and system settings. With transparency effects disabled or a high contrast theme active, Harmonia uses a solid backdrop.
+**Window and glass.** Drag the 38 px top bar to move the window or double-click it to maximize or restore. Drag an edge or corner to resize. In **Settings → Glass mode**, preview **Clear Liquid** or **Smoked Glass** and click **Save**. Closing without saving restores the previous mode. Windows blurs the live desktop behind the window. WebView2 can bend and magnify content drawn inside Harmonia, such as the waveform beneath the playback handle. The app uses a solid backdrop when system transparency is disabled or high contrast is active.
 
-Drop an audio file or select **Open audio**. The first session in an empty library opens a 30-second practice recording paused. Press **Space** to play, click the waveform to seek, drag across it to loop, and use the mouse wheel to zoom. Use the arrow keys to step between chords, **E** to edit, **L** for loop settings and **Ctrl+Z** to undo. In the piano roll, choose **Audio → MIDI** for polyphonic material, **Hum → MIDI** for a single vocal line or **Arrangement** to select chord, bass and melody layers. Click **MIDI preview** to audition the notes and **Save MIDI** or **Ctrl+S** to write a .mid file. Use the **…** button for the original multitrack exporter, MusicXML, printable chord sheets, JSON, CSV or TXT. Playback speed and pitch affect monitoring. Transpose changes the displayed and exported notes. Detection runs on local files. Choose **Record voice** and select your input. Press **Start recording**, hum one note at a time and press **Stop and convert**. Save MIDI before changing tracks or quitting. The take is temporary and limited to five minutes. The executable is unsigned.
+**Listen and edit.** Drop an audio file or click **Open audio**. An empty library opens a 30-second practice track paused on first launch. Press **Space** to play, click the waveform to seek, drag across it to loop and use the mouse wheel to zoom. Use the arrow keys to step between chords, **E** to edit, **L** for loop settings and **Ctrl+Z** to undo.
+
+**Playback controls.** Drag the playback or volume handle for a magnified view. Click **Speed**, **Pitch** or **Transpose** to open a slider. Drag or use the arrow keys. Choose **Apply** or press **Enter** on the slider to confirm. **Esc** cancels. **Reset** selects 1× speed or zero semitones for confirmation. Speed and pitch affect monitoring. Transpose changes the displayed and exported notes.
+
+**Export to a DAW.** In the piano roll, select **Audio → MIDI** for polyphonic material, **Hum → MIDI** for a single vocal line or **Arrangement** for chord, bass and melody layers. Click **MIDI preview** to audition the selected notes and **Save MIDI** or **Ctrl+S** to write a `.mid` file. Drag it into an instrument’s piano roll in FL Studio and check the project tempo. The included example uses 96 BPM. Use **…** for multitrack MIDI, MusicXML, printable chord sheets, JSON, CSV or TXT.
+
+**Record a melody.** Choose **Record voice** and select your input. Press **Start recording**, hum one note at a time and press **Stop and convert**. Processing runs locally. The take is temporary and limited to five minutes. Save MIDI before changing tracks or quitting. The Windows executable is unsigned.
 
 ## Bắt đầu
 
@@ -26,11 +32,11 @@ Phân tích chạy nền trên tệp, sau đó dòng hợp âm và piano roll b�
 
 ## Cửa sổ Liquid Glass
 
-Kéo vùng trống trên thanh tên bài để di chuyển cửa sổ. Kéo đến mép màn hình để chia màn hình nếu Windows đang bật tính năng Snap. Kéo cạnh hoặc góc cửa sổ để thay đổi kích thước. Ba nút ở góc trên bên phải lần lượt dùng để thu nhỏ, phóng to hoặc khôi phục, và đóng cửa sổ.
+Kéo vùng trống trên thanh trên cùng, cao 38 px, để di chuyển cửa sổ. Nhấp đúp để phóng to hoặc khôi phục. Kéo cạnh hoặc góc để thay đổi kích thước. Ba nút bên phải lần lượt dùng để thu nhỏ, phóng to hoặc khôi phục, và đóng. Ở giữa thanh là thông tin nguồn âm thanh và bộ phân tích.
 
-Vào **Cài đặt → Sắc kính** để xem trước hai lựa chọn. **Trong suốt** là mặc định. Chọn **Kính khói** nếu nền phía sau quá sáng hoặc nhiều chi tiết. Bấm **Lưu** để giữ lựa chọn cho lần mở sau. Đóng hộp thoại mà không lưu để trở về sắc kính ban đầu.
+Vào **Cài đặt → Chế độ kính** để xem trước **Kính trong** (mặc định) hoặc **Kính khói**. Nếu hình nền sáng hoặc nhiều chi tiết, thử Kính khói để dễ đọc tên hợp âm. Bấm **Lưu** để giữ lựa chọn cho lần sau. Đóng hộp thoại mà không lưu sẽ khôi phục chế độ ban đầu.
 
-Windows làm mờ hình nền và các cửa sổ phía sau Harmonia. Độ mờ và kiểu bo góc có thể khác nhau tùy phiên bản Windows 10 hoặc 11. Khi tắt hiệu ứng trong suốt của hệ thống hoặc bật chế độ tương phản cao, ứng dụng dùng nền đặc. Tùy chọn Sắc kính chỉ áp dụng trong Harmonia.
+Windows làm mờ hình nền và các cửa sổ phía sau Harmonia. WebView2 tạo hiệu ứng khúc xạ ở viền kính và phóng đại phần nội dung bên trong Harmonia, chẳng hạn dạng sóng dưới nút tua. Bộ lọc này chỉ xử lý hình ảnh do ứng dụng vẽ. Hiệu ứng nền và góc cửa sổ phụ thuộc vào phiên bản Windows. Tắt hiệu ứng trong suốt của hệ thống hoặc bật độ tương phản cao để dùng nền đặc. Giảm chuyển động trong hệ thống giúp bỏ hiệu ứng trượt giữa các thẻ.
 
 ## Từ âm thanh sang MIDI
 
@@ -52,7 +58,7 @@ Windows làm mờ hình nền và các cửa sổ phía sau Harmonia. Độ mờ
 
 Đổi chế độ ở góc dưới bên trái, sau đó chọn **Phân tích ở chế độ này**. Mỗi chế độ có bản lưu riêng theo SHA-256 của nội dung, chế độ và phiên bản thuật toán. Mở lại sẽ đọc từ SQLite, đồng thời giải mã âm thanh để phát. Bấm biểu tượng lịch sử cạnh tên thư viện để xem các lần phân tích mới. Nút × trên bài chỉ gỡ bản ghi, dữ liệu và lịch sử cục bộ của bài khỏi thư viện.
 
-**Cài đặt** hiển thị CPU, RAM, GPU NVIDIA và VRAM. Auto ưu tiên CPU cho bài dưới 3 phút để tránh chi phí mở tiến trình CUDA. Có thể buộc dùng CPU hoặc CUDA cho phân tích AI mới trong phiên. Nếu không dùng được CUDA, ứng dụng tự chuyển về CPU. Dòng dưới tên bài ghi bộ xử lý đã dùng để tạo kết quả. Đổi thiết bị không làm mất cache.
+**Cài đặt** hiển thị CPU, RAM, GPU NVIDIA và VRAM. Auto ưu tiên CPU cho bài dưới 3 phút để tránh chi phí mở tiến trình CUDA. Có thể buộc dùng CPU hoặc CUDA cho phân tích AI mới trong phiên. Nếu không dùng được CUDA, ứng dụng tự chuyển về CPU. Thanh trên cùng ghi bộ xử lý đã dùng để tạo kết quả. Đổi thiết bị không làm mất cache.
 
 ## Chỉnh sửa và phối nhạc
 
@@ -61,6 +67,7 @@ Windows làm mờ hình nền và các cửa sổ phía sau Harmonia. Độ mờ
 - Nút thanh trượt ở cạnh **Stem** cho phép căn theo beat hoặc bar, chỉnh tên đoạn và giọng cục bộ, hoặc khôi phục kết quả ban đầu. **Ctrl+Z** hoàn tác tối đa 12 bước trong phiên bài hiện tại. Sửa đổi được lưu tự động. Nhấp vào cụm Giọng, BPM, Nhịp để chỉnh thủ công. Nhấp đúp dải tên đoạn để sửa Intro, Verse, Chorus, Bridge, Drop và Outro.
 - Bật **I · IV · V** để xem bậc theo giọng chung. Cột bên phải có chức năng hòa âm, nốt, gợi ý thay thế và mở rộng. Chọn gợi ý để nghe rồi quyết định có áp dụng hay không. Sơ đồ guitar dùng E A D G B E, từ trầm đến cao. × là bỏ dây, ○ là dây buông. Với hợp âm nhiều nốt có thể lược bớt nốt, nên kiểm tra lại thế tay.
 - **Piano roll** dùng tím cho hợp âm, xanh cho bass, cam cho melody. Bàn phím cho phép bấm từng nốt. Chọn Piano hoặc Synth rồi bấm biểu tượng loa để nghe hợp âm. Piano là âm sắc tổng hợp.
+- Kéo nút tua hoặc âm lượng để phóng đại vùng ngay dưới nút. Bấm **Tốc độ**, **Cao độ** hoặc **Dịch tông** để mở thanh trượt. Kéo hoặc dùng phím mũi tên rồi bấm **Áp dụng** hoặc nhấn **Enter** trên thanh trượt. Nhấn **Esc** để hủy. Nút **Mặc định** chọn lại tốc độ 1× hoặc 0 bán âm, cần bấm **Áp dụng** để xác nhận.
 - **Tốc độ** giữ nguyên cao độ. **Cao độ** thay đổi âm thanh theo bán âm. **Dịch tông** đổi hợp âm, giọng và các nốt xuất ra, không đổi âm thanh của tệp. Muốn nghe và xem cùng tông mới, đặt Cao độ và Dịch tông bằng nhau. Dịch tông là tùy chọn hiển thị và xuất trong phiên.
 - **Stem** có tách nhanh bằng DSP và tùy chọn Hybrid Demucs. DSP dùng mặt nạ hòa âm, bộ gõ, dải thấp và tín hiệu giữa stereo, có thể lẫn giọng và nhạc cụ. Với Demucs, chờ xử lý xong, dùng S để nghe riêng và M để tắt từng kênh. Có thể chọn **Phân tích lại từ bass và nhạc cụ**, thay chuỗi hợp âm và bass, giữ tempo, giai điệu và các đoạn. Bốn stem là dữ liệu tạm của lần mở bài.
 
@@ -76,7 +83,7 @@ MusicXML chia ô theo số chỉ nhịp từ đầu tệp, nối nốt vượt v
 
 ## Dữ liệu và tài nguyên
 
-Tùy chọn giao diện gồm ngôn ngữ, sắc kính, trạng thái thanh bên, lần chạy đầu tiên và mã bài gần nhất được lưu riêng trong `interface.json` bên cạnh thư viện. Thay đổi giao diện không làm mất chỉnh sửa hợp âm.
+Tùy chọn giao diện gồm ngôn ngữ, chế độ kính, trạng thái thanh bên, lần chạy đầu tiên và mã bài gần nhất được lưu riêng trong `interface.json` bên cạnh thư viện. Thay đổi giao diện không làm mất chỉnh sửa hợp âm.
 
 - Dữ liệu nằm trong `%LOCALAPPDATA%\Harmonia`. SQLite lưu đường dẫn, lịch sử, phân tích gốc và sửa đổi. `harmonia.log` có xoay vòng, lỗi có thể chứa đường dẫn cục bộ. Không gửi nhạc hay log lên dịch vụ ngoài.
 - PCM stereo 44,1 kHz dùng bộ nhớ ánh xạ tệp, khoảng 20,2 MiB/phút. Bốn stem cần thêm khoảng 81 MiB/phút và bước phân tích lại cần thêm một bản phối tạm. Đóng ứng dụng bình thường sẽ dọn thư mục phiên. Nếu máy bị tắt đột ngột, tệp phiên có thể còn lại.
@@ -123,12 +130,14 @@ $py = "$env:LOCALAPPDATA\Harmonia\dev\Scripts\python.exe"
 & $py -m tests.ui_midi "$env:TEMP\Harmonia-midi-test"
 & $py -m tests.ui_frame "$env:TEMP\Harmonia-frame-test"
 & $py -m tests.ui_native "$env:TEMP\Harmonia-native-test"
+& $py -m tests.ui_optics "$env:TEMP\Harmonia-optics-test"
 & $py -m tests.guitarset "D:\GuitarSet" 30
 ```
 
-Kết quả kiểm tra bản 2.1 nằm ở `tests/results-windows-2.1.md` trong gói mã nguồn.
+Các bài kiểm thử giao diện cần một phiên Windows đang mở khóa. Dùng thư mục tạm riêng cho từng lần chạy và chạy lần lượt các bài. Micrô trong các bài thử là micrô mô phỏng.
 
-Chạy `python -m tests.ui_native <thư-mục-tạm>` trong phiên Windows có màn hình đang mở khóa. Để kiểm tra độ trong suốt, bật hiệu ứng trong suốt, dùng giao diện tương phản thông thường và giữ cửa sổ thử nghiệm hiển thị trọn vẹn, không bị cửa sổ khác che. Bài thử đổi màu một cửa sổ đặt sau Harmonia, so sánh ảnh chụp và ghi kết quả vào `ui.txt` cùng ảnh PNG trong thư mục thử nghiệm. Micrô dùng trong bài thử là micrô mô phỏng.
+- `tests.ui_native` đổi màu cửa sổ đặt phía sau Harmonia để kiểm tra độ trong suốt thực tế. Bật hiệu ứng trong suốt, dùng giao diện tương phản thông thường và giữ cửa sổ thử nghiệm hiển thị trọn vẹn. Bài thử ghi kết quả vào `ui.txt` và ảnh PNG.
+- `tests.ui_optics` so sánh lưới sáng tối trước và sau khi áp dụng thấu kính trong WebView2, đo riêng phần viền và phần giữa. Bài thử còn kiểm tra chuyển thẻ, nút kéo, hộp chỉnh tốc độ và bố cục 940 × 650.
 
 Bài cuối cần annotation.zip và audio_mono-mic.zip gốc. Kiểm thử codec riêng trong tests/formats.py cần PyAV 16.0.1 chỉ trong môi trường thử. Chạy `Harmonia.exe --self-check` để tạo selfcheck.json ở thư mục dữ liệu ứng dụng, kiểm tra WebView2, Basic Pitch, MIDI và các mô-đun đã cài.
 

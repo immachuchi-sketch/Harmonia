@@ -43,7 +43,7 @@ input::placeholder{color:var(--quiet)}
 input:disabled{opacity:.6}option{color:var(--paper);background:var(--soft)}
 svg,i{vertical-align:middle;flex:none}i[data-icon]{display:inline-flex;align-items:center;justify-content:center}
 button svg{transition:transform .11s var(--curve)}button:active:enabled svg{transform:scale(.91)}
-.row,.actions,nav,.railTitle,header,footer,.brand,.railLine,.song,.title #engine,.seg,.scrub,.track,.song>button:first-child,.waveInfo>span,#phrase,.measure,#legend,#legend span{display:flex;align-items:center}
+.row,.actions,nav,.railTitle,header,footer,.brand,.railLine,.song,.seg,.scrub,.track,.song>button:first-child,.waveInfo>span,#phrase,.measure,#legend,#legend span{display:flex;align-items:center}
 .row,.railLine,.measure{justify-content:space-between;gap:8px}.actions{gap:4px}.push{flex:1}
 main,aside,#studio,#lower,#workspace,#bars,#inspector,.title,.song>button,.song>button>span,.scrub,#roll{min-width:0;min-height:0}
 aside{display:none;background:var(--rail);padding:0 16px;flex-direction:column}
@@ -98,7 +98,6 @@ main{display:flex;flex-direction:column}
 header{height:var(--header);flex:none;padding:0 var(--inset);border-bottom:1px solid var(--rule);gap:22px}
 header .railToggle{margin-left:-6px;margin-right:-11px}
 .title{flex:1}
-.title #engine{display:block;color:var(--muted);margin-top:4px;font-size:var(--small)}
 #metadata{padding:5px 9px;gap:0;text-align:left}
 #metadata span{color:var(--paper);font-size:.9375rem;padding:0 19px;border-right:1px solid var(--rule);font-weight:590}
 #metadata span:nth-child(3){border:0}
@@ -349,10 +348,10 @@ dialog::backdrop{background:#030508b3}
 body{isolation:isolate;padding:var(--gap);gap:var(--gap);background:var(--wash);text-shadow:0 1px 3px #03070f66}
 button,input,select{text-shadow:inherit}
 #studio,#lower{gap:var(--gap)}
-aside,header,#arrange,#workspace,#inspector,#voiceInspector,footer,.emptyBody,.emptyChrome,dialog,#job,#toast{
+aside,header,#arrange,#workspace,#inspector,#voiceInspector,footer,.emptyBody,dialog,#job,#toast{
  background:var(--glass);box-shadow:var(--raised);backdrop-filter:var(--frost);border:none;border-radius:23px;
 }
-:is(aside,header,#arrange,#workspace,#inspector,#voiceInspector,footer,.emptyBody,.emptyChrome,dialog,#job,#toast)::before{
+:is(aside,header,#arrange,#workspace,#inspector,#voiceInspector,footer,.emptyBody,dialog,#job,#toast)::before{
  content:"";position:absolute;pointer-events:none;inset:0;padding:1px;border-radius:inherit;
  background:linear-gradient(138deg,#fff9,#f3faff38 22%,#e9f6ff10 49%,#ffffff1a 87%,#ffffff46);
  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude
@@ -410,7 +409,7 @@ body:not(.railOpen) #micCompact{display:inline-flex}
 #edges :is(.s,.sw,.se){bottom:0}
 #edges :is(.ne,.e,.se){right:0}
 #edges :is(.nw,.w,.sw,.n,.s){left:0}
-.nativeDrag :is(.title,.brand,.emptyDrag){app-region:drag;-webkit-app-region:drag}
+.nativeDrag :is(.title,.brand){app-region:drag;-webkit-app-region:drag}
 .nativeDrag :is(button,select,input,.topButtons,#caption){app-region:no-drag;-webkit-app-region:no-drag}
 #caption{position:fixed;z-index:10;right:calc(var(--gap) + 13px);top:calc(var(--gap) + var(--header)/2);transform:translateY(-50%);display:flex;align-items:center;gap:2px}
 #caption button{height:33px;min-height:0;width:35px;padding:0;color:#f7faff;border-radius:18px}
@@ -419,9 +418,7 @@ body:not(.railOpen) #micCompact{display:inline-flex}
 #caption [data-win=close]:hover{background:#d4354ae8;color:white}
 .maximized [data-win=max] rect,:root:not(.maximized) [data-win=max] path{display:none}
 #caption:before{content:"";width:1px;height:24px;background:#ffffff3b;margin-right:9px}
-.emptyChrome{position:absolute;inset:0 0 auto;height:var(--header)}
 .nativeDrag :is(.title,.brand){align-content:center;align-self:stretch}
-.emptyDrag{position:absolute;inset:0 145px 0 55px}
 #empty .railToggle{z-index:1;left:16px;top:calc(var(--header)/2 - 17px)}
 .emptyBody{border-radius:24px;max-width:calc(100% - 30px)}
 #arrange{padding:0 15px}
@@ -444,10 +441,6 @@ body:not(.railOpen) #micCompact{display:inline-flex}
 nav,.inspectTitle{height:56px}
 nav{gap:3px;margin:0}
 .tabs,.seg{display:flex;align-items:center;background:#08101e3b;border-radius:999px;position:relative;padding:3px;box-shadow:inset 0 1px 2px #070a1440,0 1px 0 #ffffff32}
-.tabs::before,.seg::before{content:"";pointer-events:none;position:absolute;left:0;top:3px;bottom:3px;width:var(--lens-width,0px);transform:translateX(var(--lens-x,0));border-radius:99px;
- background:linear-gradient(134deg,#ffffff38,#e8f4ff19 50%,#ffffff2a);
- box-shadow:inset 0 1px 1px #fffb,inset 1px 0 1px #ffffff45,inset -1px -1px 0 #d6edff40,0 2px 5px #070a1726}
-.measured::before{transition:transform .26s var(--curve),width .26s var(--curve)}
 nav button[data-tab],nav button[data-tab]:first-child{height:31px;min-height:29px;border-radius:99px;padding:4px 13px;gap:7px;font-size:var(--control)}
 nav button[data-tab]:hover:not(.active),.seg button:hover:not(.active){background:#ffffff12}
 nav button[data-tab]:after{display:none}

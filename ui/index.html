@@ -6,16 +6,20 @@
 <title>Harmonia</title><style>/*STYLE*/</style></head>
 <body>
 <div id="edges" aria-hidden="true"></div>
-<div id="caption">
- <button data-win="min"><svg viewBox="0 0 16 16"><path d="M2.5 8.5h11"/></svg></button>
- <button data-win="max"><svg viewBox="0 0 16 16"><rect x="3" y="3" rx="1.6" width="10" height="10"/><path d="M6 4V2h8v8h-2M2 6h8v8H2z"/></svg></button>
- <button data-win="close"><svg viewBox="0 0 16 16"><path d="m3 3 10 10M3 13 13 3"/></svg></button>
-</div>
-<aside id="library">
+<div id="chrome">
  <div class="brand">
   <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" stroke="var(--signal)" fill="none" stroke-width="3.5" stroke-linecap="round"><path d="M3 13v7M9 6v18M15 10v9M21 4v18M27 12v5"/></svg>
   Harmonia<button data-act="rail" data-icon="rail" data-hint="hideRail" class="icon"></button>
  </div>
+ <div id="engine"></div>
+ <div id="caption">
+ <button data-win="min"><svg viewBox="0 0 16 16"><path d="M2.5 8.5h11"/></svg></button>
+ <button data-win="max"><svg viewBox="0 0 16 16"><rect x="3" y="3" rx="1.6" width="10" height="10"/><path d="M6 4V2h8v8h-2M2 6h8v8H2z"/></svg></button>
+ <button data-win="close"><svg viewBox="0 0 16 16"><path d="m3 3 10 10M3 13 13 3"/></svg></button>
+ </div>
+</div>
+<aside id="library">
+
  <button class="openFile" data-act="file" data-icon="plus" data-t="import"></button>
  <button class="record" data-act="mic" data-icon="mic" data-t="mic" data-hint="micHint"></button>
  <div class="railTitle"><b data-t="library"></b><small id="count"></small><button class="icon" data-act="history" data-icon="history" data-hint="history"></button></div>
@@ -34,7 +38,7 @@
 <button class="shade" data-act="rail" data-hint="hideRail" tabindex="-1"></button>
 <main>
  <section id="empty">
-  <div class="emptyChrome"><div class="emptyDrag"></div></div>
+
   <button class="railToggle icon" data-act="rail" data-icon="rail" data-hint="showRail"></button>
   <div class="emptyBody">
    <i data-icon="filemusic"></i>
@@ -49,7 +53,7 @@
  <section id="studio" hidden>
   <header>
    <button class="railToggle icon" data-act="rail" data-icon="rail" data-hint="showRail"></button>
-   <section class="title"><h1 id="songName"></h1><div id="engine"></div></section>
+   <section class="title"><h1 id="songName"></h1></section>
    <button id="metadata" data-act="meta" data-hint="meta"></button>
    <div class="actions topButtons">
     <button class="icon glasskey" id="micCompact" data-act="mic" data-icon="mic" data-hint="micHint"></button>

@@ -144,6 +144,23 @@ class Stage:
         if not seen:
             raise RuntimeError('Application is behind the backdrop')
 
+    def grips(self):
+        """Check real HWND ownership of the eight mouse targets."""
+        b = self.app.Bounds
+        self.guard(b)
+        self.user.SendMessageW.argtypes = [wt.HWND, wt.UINT, wt.WPARAM, wt.LPARAM]
+        actual = []
+        for y in [b.Top+3, b.Top+b.Height//2, b.Bottom-4]:
+            for x in [b.Left+3, b.Left+b.Width//2, b.Right-4]:
+                if x == b.Left+b.Width//2 and y == b.Top+b.Height//2:
+                    continue
+                hit = self.user.WindowFromPoint(wt.POINT(x, y))
+                assert hit == self.hwnd, 'WebView should leave the resize border to the form'
+                point = (x & 65535) | ((y & 65535) << 16)
+                actual.append(self.user.SendMessageW(hit, 0x84, 0, point))
+        assert actual == [13, 12, 14, 10, 11, 16, 15, 17], actual
+        return actual
+
     def capture(self, path):
         from System.Drawing import Bitmap, Graphics, Rectangle
         from System.Drawing.Imaging import ImageFormat, ImageLockMode, PixelFormat
@@ -262,6 +279,7 @@ def run(base):
             invoke(stage.backdrop, 0)
             time.sleep(.4)
             a = snap('probe-a')
+            record(['Win32 resize hits', invoke(stage.grips)])
             invoke(stage.backdrop, 1)
             b = snap('probe-b')
             live = transmitted(a, b, record)

@@ -10,4 +10,4 @@ GPU = Path(os.getenv("HARMONIA_GPU", HOME / "cuda" / "Scripts" / "python.exe"))
 SR = 44100
 FPS = 20
 VERSION = "1.0.0"  # cache key retained for saved analyses
-APP_VERSION = "2.1.0"
+APP_VERSION = "2.2.0"

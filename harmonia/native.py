@@ -22,6 +22,7 @@ user.MonitorFromWindow.argtypes = [w.HWND, w.DWORD]
 user.MonitorFromWindow.restype = w.HANDLE
 user.GetMonitorInfoW.argtypes = [w.HANDLE, w.LPVOID]
 user.PostMessageW.argtypes = [w.HWND, w.UINT, w.WPARAM, w.LPARAM]
+user.GetWindowRect.argtypes = [w.HWND, c.POINTER(w.RECT)]
 user.GetWindowLongW.argtypes = [w.HWND, c.c_int]
 user.SetWindowLongW.argtypes = [w.HWND, c.c_int, w.LONG]
 user.SetWindowPos.argtypes = [w.HWND, w.HWND, c.c_int, c.c_int, c.c_int, c.c_int, w.UINT]
@@ -84,10 +85,23 @@ class DesktopBridge(Bridge):
     _material = "solid"
     _regions = False
     _maximized = False
+    _border = 0
 
     def _frame(self, hwnd, msg, wp, lp, ident, ref):
         # Keep the Win32 sizing and snap styles while removing the native
         # caption, including the insets normally reserved for the border.
+        # Let the OS start a resize directly on the outer grip. Waiting for
+        # a round trip via JS and Python can lose the start of a quick drag.
+        if msg == 0x84 and self._border and not user.IsZoomed(hwnd):  # WM_NCHITTEST
+            rect = w.RECT()
+            if user.GetWindowRect(hwnd, c.byref(rect)):
+                x, y = c.c_short(lp).value, c.c_short(lp >> 16).value
+                dx, dy = min(x - rect.left, rect.right - 1 - x), min(y - rect.top, rect.bottom - 1 - y)
+                if 0 <= min(dx, dy) < self._border:
+                    left, top = x < rect.left + self._border * 3, y < rect.top + self._border * 3
+                    if max(dx, dy) < self._border * 3:
+                        return (13 if left else 14) if top else (16 if left else 17)
+                    return (10 if left else 11) if dx < dy else (12 if top else 15)
         if msg in (0x83, 0x85):  # WM_NCCALCSIZE, WM_NCPAINT
             return 0
         if msg == 0x86:  # WM_NCACTIVATE, suppress the legacy resize frame
@@ -143,7 +157,18 @@ class DesktopBridge(Bridge):
             SystemEvents.UserPreferenceChanged -= theme
 
         def resize(sender, args):
+            if user.IsIconic(hwnd):
+                return
             zoom = bool(user.IsZoomed(hwnd))
+            # Keep WebView2's layout viewport unchanged. Clip only the margin
+            # outside the glass surfaces so the WinForms host receives hits.
+            from System.Drawing import Rectangle, Region
+            view = form.webview
+            grip = 0 if zoom else max(4, round(form.DeviceDpi * 5 / 96))
+            if view.Width > 2 * grip and view.Height > 2 * grip:
+                view.Region = Region(Rectangle(grip, grip, view.Width - 2 * grip,
+                                               view.Height - 2 * grip)) if grip else None
+                self._border = grip
             if zoom != self._maximized and not user.IsIconic(hwnd):
                 self._maximized = zoom
                 push()
@@ -159,7 +184,8 @@ class DesktopBridge(Bridge):
         form.webview.CoreWebView2InitializationCompleted -= page_ready
         form.webview.CoreWebView2InitializationCompleted += init
         form.webview.CoreWebView2InitializationCompleted += page_ready
-        form.Resize += resize
+        form.webview.Resize += resize
+        resize(None, None)
         form.FormClosed += detach
         SystemEvents.UserPreferenceChanged += theme
 

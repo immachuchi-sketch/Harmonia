@@ -10,8 +10,9 @@ def page():
     ui=ROOT/"ui"
     def read(name):
         return (ui/name).read_text(encoding="utf8")
-    scripts=["app.js","arrange.js","panels.js","midi.js","actions.js"]
-    return read("index.html").replace("/*STYLE*/",read("app.css")).replace(
+    scripts=["app.js","arrange.js","panels.js","midi.js","optics.js","controls.js","actions.js"]
+    styles=["app.css","optics.css","controls.css"]
+    return read("index.html").replace("/*STYLE*/","\n".join(read(f) for f in styles)).replace(
         "/*APP*/","\n".join(read(f) for f in scripts))
 
 def preferences(update=None):

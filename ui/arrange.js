@@ -70,62 +70,114 @@ function drawPeaks(base,played,w,top,btm,data){
  }
 }
 
-let stripLayer=null,hotChip=-1,playingChip=-1;
-// The chapter ruler and the waveform are static while the chord changes.
-// Repaint only the 40px chip lane on a chord, note or pointer transition.
-function drawChips(){
+// Follow the section colour, including seeks over a boundary in a held chord.
+// Only change the inherited properties when the actual tint changes.
+const sectionLight=["180 151 255","91 194 255","77 225 188","255 176 100"];
+let musicTone="",lightSection=0;
+function musicLight(time,voice){
+ const sections=d.sections,s=sections[lightSection];
+ if(!s||time<s.start||time>=s.end)lightSection=firstAt(sections,time);
+ const tone=voice?sectionLight[3]:sectionLight[lightSection%4];
+ if(tone===musicTone)return;
+ musicTone=tone;
+ for(const el of [$("#studio"),$("footer")])el.style.setProperty("--music-rgb",tone);
+}
+
+const chipMotion=matchMedia("(prefers-reduced-motion: reduce)");
+const solidChips=matchMedia("(prefers-reduced-transparency: reduce)");
+let stripLayer=null,playingChip=-1,chipFrame=0,chipPoint=null,litChip=null;
+// Avoid repainting the waveform and the entire chord lane on pointer movement.
+// Include neighbouring edges when reconstructing the active chip's halo.
+function drawChips(from=0,to=waveW){
  if(!stripLayer||!d||stripLayer.song!==d)return;
  const {g,w,h}=stripLayer,top=h-40,voice=voiceMode();
- const list=voice?rollParts[0]:d.chords,limit=left+span,scale=w/span;
- const glass=tint(g,top,h,[0,"#effaff44"],[.35,"#dbeeff20"],[1,"#ecf2ff12"]);
- const rim=tint(g,top,h,[0,"#ffffff73"],[.5,"#ffffff1f"],[1,"#ffffff36"]);
- const active=voice?tint(g,top,h,[0,"#ffedd8"],[.5,"#ffd3a5"],[1,"#ffb769"]):
-  tint(g,top,h,[0,"#e2faff"],[.45,"#a9eaff"],[1,"#66cdff"]);
- g.save();g.clearRect(0,top,w,40);
- g.beginPath();g.rect(0,top,w,40);g.clip();
+ // At fractional Windows scaling keep dirty-region seams on whole device pixels.
+ const ratio=Math.min(3,window.devicePixelRatio||1);
+ from=Math.floor(from*ratio)/ratio;to=Math.ceil(to*ratio)/ratio;
+ const list=voice?rollParts[0]:d.chords,scale=w/span;
+ const begin=left+Math.max(0,from-16)/scale,limit=left+Math.min(w,to+16)/scale;
+ const glass=tint(g,top,h,[0,"#ecf6ff56"],[.26,"#ddeaff20"],[.7,"#bbd2ff12"],[.91,"#d3e8ff2a"]);
+ const rim=tint(g,top,h,[0,"#ffffffb0"],[.25,"#d1eeff52"],[.72,"#ffffff18"],[.92,"#ffe2cb6b"]);
+ const active=voice?tint(g,top,h,[0,"#fff4df"],[.36,"#ffddb3"],[.74,"#ffba74"],[.91,"#ffe5b9"]):
+  tint(g,top,h,[0,"#ecfdff"],[.36,"#aeeaff"],[.74,"#67ccff"],[.91,"#b4f4ff"]);
+ g.save();g.beginPath();g.rect(from,top,to-from,40);g.clip();g.clearRect(from,top,to-from,40);
  g.font='600 14px "Segoe UI Variable Text","Segoe UI",sans-serif';
  g.textAlign="center";g.textBaseline="middle";
- for(let i=firstAt(list,left);i<list.length&&list[i].start<limit;i++){
+ for(let i=firstAt(list,begin);i<list.length&&list[i].start<limit;i++){
   const e=voice?list[i]:cs(i),score=voice?e.velocity/127:e.confidence;
   const size=(e.end-e.start)*scale,gap=Math.min(3,size*.1);
   const a=(e.start-left)*scale+gap/2,b=a+Math.max(.65,size-gap);
   if(b<=0)continue;
-  const on=i===playingChip,hover=i===hotChip;
+  const on=i===playingChip,hover=i===litChip?.index,down=hover&&litChip.down;
+  const start=Math.max(0,a),end=Math.min(w,b),mid=(start+end)/2;
+  if(down&&!chipMotion.matches){
+   g.save();g.translate(mid,top+18);g.scale(.97,.97);g.translate(-mid,-top-18);
+  }
   const shape=new Path2D();
-  shape.roundRect(a,top+1,b-a,35,Math.min(10,size*.23));
+  shape.roundRect(a,top+1,b-a,35,Math.min(12,size*.27));
+  if(!on){g.fillStyle=solidChips.matches?"#152134":"#08111e80";g.fill(shape)}
   g.fillStyle=on?active:glass;
-  if(on){g.shadowColor=voice?"#ffbc7688":"#65ceff9c";g.shadowBlur=7}
+  if(on){g.shadowColor=voice?"#ffbc769e":"#65ceffb0";g.shadowBlur=9}
   g.fill(shape);g.shadowBlur=0;
-  if(hover){g.fillStyle="#ffffff24";g.fill(shape)}
+  if(hover){
+   const x=chipMotion.matches?mid:litChip.x,y=chipMotion.matches?top+4:litChip.y;
+   const spot=g.createRadialGradient(x,y,0,x,y,Math.min(100,Math.max(42,size*.75)));
+   spot.addColorStop(0,down?"#ffffff42":"#e3f7ff29");spot.addColorStop(1,"#f9fbff00");
+   g.fillStyle=spot;g.fill(shape);
+   g.shadowBlur=7;g.shadowColor=voice?"#ffbf91ae":"#93ddffbc";
+   g.strokeStyle=spot;g.lineWidth=3;g.stroke(shape);g.lineWidth=1;g.shadowBlur=0;
+  }
   if(size>4){
-   g.strokeStyle=on?"#ffffffc4":hover?"#ffffff9c":rim;g.stroke(shape);
+   g.strokeStyle=down?"#fffffffa":on?"#ffffffcc":hover?"#d4efffa8":rim;g.stroke(shape);
+  }
+  if(size>28){
+   const edge=g.createLinearGradient(a,top+1,b,top+36);
+   edge.addColorStop(0,"#a1eaff7c");edge.addColorStop(.2,"#ffffff24");
+   edge.addColorStop(.51,"#ffffff00");edge.addColorStop(.77,"#fff1d711");
+   edge.addColorStop(1,"#ffd7b466");g.strokeStyle=edge;g.stroke(shape);
   }
   const inset=Math.min(7,(b-a)*.08),x=a+inset,length=b-a-inset*2;
   g.fillStyle=on?"#14243633":"#00000038";
   g.fillRect(x,top+30,length,2);
   g.fillStyle=on?"#104769ba":score==null?colors.muted:voice||score<.65?colors.amber:colors.audio;
   g.fillRect(x,top+30,Math.max(.5,length*(score??1)),2);
-  const text=voice?note(e.note):label(e);
-  const start=Math.max(0,a),end=Math.min(w,b);
-  if(end-start<18||g.measureText(text).width+7>end-start)continue;
-  g.fillStyle=on?"#0a2338":colors.paper;
-  g.fillText(text,(start+end)/2,top+16);
+  if(end-start>=18){
+   const text=voice?note(e.note):label(e);
+   if(g.measureText(text).width+7<=end-start){
+    g.fillStyle=on?"#0a2338":colors.paper;
+    g.fillText(text,mid,top+16);
+   }
+  }
+  if(down&&!chipMotion.matches)g.restore();
  }
  g.restore();
 }
 function hoverChip(e){
- let next=-1;
- if(e&&d&&stripLayer&&!e.buttons&&e.offsetY>=stripLayer.h-40){
+ let next=null;
+ if(e&&d&&stripLayer?.song===d&&e.offsetY>=stripLayer.h-40&&e.offsetY<stripLayer.h&&e.offsetX>=0&&e.offsetX<waveW){
   const t=left+span*e.offsetX/waveW;
   const list=voiceMode()?rollParts[0]:d.chords;
-  const i=firstAt(list,t);
-  if(t>=list[i].start&&t<list[i].end)next=i;
+  const i=firstAt(list,t),entry=list[i];
+  if(entry&&t>=entry.start&&t<entry.end&&(!e.buttons||e.type==="pointerdown"||chipPoint?.index===i)){
+   next={index:i,x:e.offsetX,y:e.offsetY,down:!!(e.buttons&1),
+    from:Math.max(0,Math.floor((entry.start-left)*waveW/span)-14),
+    to:Math.min(waveW,Math.ceil((entry.end-left)*waveW/span)+14)};
+  }
  }
- if(next===hotChip)return;
- hotChip=next;$("#timeline").style.cursor=next<0?"":"pointer";drawChips();
+ if(!next&&!chipPoint)return;
+ chipPoint=next;
+ if(chipFrame)return;
+ chipFrame=requestAnimationFrame(()=>{
+  chipFrame=0;
+  const prev=litChip;
+  litChip=chipPoint;
+  if(!!prev!==!!litChip)$("#timeline").style.cursor=litChip?"pointer":"";
+  if(prev&&prev.index!==litChip?.index)drawChips(prev.from,prev.to);
+  if(litChip)drawChips(litChip.from,litChip.to);
+ });
 }
-$("#timeline").addEventListener("pointermove",hoverChip);
-for(const event of ["pointerleave","pointerdown"])$("#timeline").addEventListener(event,()=>hoverChip(null));
+for(const event of ["pointermove","pointerdown","pointerup"])$("#timeline").addEventListener(event,hoverChip);
+for(const event of ["pointerleave","pointercancel"])$("#timeline").addEventListener(event,()=>hoverChip(null));
 function timeline(){
  const base=scene($("#timeline")),played=scene($("#playedWave"));
  if(!d||!base||!played)return;
@@ -175,7 +227,7 @@ function timeline(){
  }
  g.fillStyle=colors.rule;g.fillRect(0,(startY+strip)/2,w,1);
  drawPeaks(g,played.g,w,startY+2,strip-2,detail);
- stripLayer={g,w,h,song:d};hotChip=-1;$("#timeline").style.cursor="";
+ stripLayer={g,w,h,song:d};litChip=chipPoint=null;$("#timeline").style.cursor="";
  playingChip=voiceMode()?-1:ci;drawChips();
  const min=Math.min(1.6,d.duration);
  $("[data-act=zoomin]").disabled=span<=min+.001;
@@ -281,7 +333,9 @@ function pianoRoll(){
 let previousBeat=-1;
 function cursor(time){
  if(!d)return;
- if(voiceMode()){
+ const voice=voiceMode();
+ musicLight(time,voice);
+ if(voice){
   vocalInfo(time);
   const e=rollParts[0][vocalIndex],active=e&&time>=e.start&&time<e.end?vocalIndex:-1;
   if(active!==playingChip){playingChip=active;drawChips()}
@@ -302,6 +356,7 @@ function cursor(time){
  }
  playedOverview.style.clipPath=`inset(0 ${(1-clamp(time/d.duration,0,1))*100}% 0 0)`;
  if(!scrubbing)$("#scrub").value=Math.round(time/d.duration*100000);
+ window.syncGlassRanges?.();
  if($("#clock").textContent!==clock(time))$("#clock").textContent=clock(time);
 }
 function redraw(){if(d){

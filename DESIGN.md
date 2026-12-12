@@ -1,5 +1,5 @@
 ---
-name: "Harmonia 2.1 · Liquid Glass on Windows"
+name: "Harmonia 2.2.0 · Liquid Glass on Windows"
 description: "Bilingual Windows workspace for chord detection, voice transcription and MIDI export."
 colors:
   signal: "#a4e2ff"
@@ -7,12 +7,12 @@ colors:
   sage: "#79f3d1"
   amber: "#ffcb8c"
   paper: "#fbfcff"
-  muted: "#e2e9f1"
+  muted: "#edf3fb"
   rule: "#edf6ff30"
   danger: "#ffbdc0"
-  wave: "#0a0e1a52"
-  glass: "#ffffff14"
-  wash: "#0f162657"
+  wave: "#080c1852"
+  glass: "#e9f4ff10"
+  wash: "#0d13226e"
   smoked: "#090f1ba8"
   ink: "#071d31"
   save: "#6ecaffcd"
@@ -36,7 +36,7 @@ typography:
     letterSpacing: "-.025em"
   headline:
     fontFamily: "Segoe UI Variable Text, Segoe UI, sans-serif"
-    fontSize: "1.375rem"
+    fontSize: "1.25rem"
     fontWeight: 620
     lineHeight: 1.25
     letterSpacing: "-.025em"
@@ -90,6 +90,11 @@ spacing:
   workspace: "16px"
   inspector: "18px"
 components:
+  frame:
+    height: "38px"
+    rounded: "{rounded.capsule}"
+    textColor: "{colors.paper}"
+    backgroundColor: "{colors.glass}"
   panel:
     backgroundColor: "{colors.glass}"
     textColor: "{colors.paper}"
@@ -100,7 +105,7 @@ components:
     rounded: "{rounded.capsule}"
     typography: "{typography.primary}"
     padding: "8px 17px"
-    height: "40px"
+    height: "37px"
   button-play:
     backgroundColor: "{colors.save}"
     textColor: "{colors.ink}"
@@ -130,44 +135,40 @@ components:
     padding: "20px 24px 24px"
 ---
 
-# Design System: Harmonia 2.1 · Liquid Glass on Windows
+# Harmonia 2.2.0 · Liquid Glass on Windows
 
-## Overview
+The recording, waveform, chord lane and piano roll share one clock. Keep the music readable as the window moves across the desktop. Highlight changes in the recording without moving the controls a musician needs to reach.
 
-The recording, waveform and piano roll share one clock. Transparent WebView2 content lets the Windows compositor carry nearby desktop colors through the studio. Local shading keeps chord symbols and note boundaries readable as the window moves.
+## Window and layout
 
-## Colors
+- Reserve 38 px for a floating title bar with the library toggle, analysis details and window controls. Empty space starts a native drag. Keep all eight resize edges available in the restored window.
+- Use a 228 px library, a 58 px track header and a 74 px transport at the default size. The waveform spans the work area above the editor and inspector. Expanding the piano roll hides the inspector.
+- Leave 12 px between surfaces. Allow 10 px on compact screens and 14 px on wide screens. At 1100 px or less, open the library as a drawer below the title bar. Retain the waveform, editor, inspector and transport at 940 × 650.
+- Use 23 px corners on panels, 26 px on the transport, 13 px on waveform and roll frames, and a 12 px bezel around the keyboard. Keep Play circular and the segmented controls pill-shaped.
 
-Pair lavender chords, mint bass and apricot melody with text labels. Strike through disabled layers. Use ice blue for playback, the active chord and MIDI actions. Pair the rose recording light with a status label and elapsed time.
+## Typography and color
 
-## Typography
+Use local Segoe UI Variable Text with Segoe UI as the fallback. Check Vietnamese accents and English labels in both languages. Set chord and vocal pitch readouts at 32 px, track titles at 20 px, body text at 14 px, controls at 13 px and labels at 12 px. Tabular numerals keep changing times steady.
 
-Segoe UI Variable Text supports full Vietnamese accents. The 32 px chord or sung pitch leads the inspector. Use a 22 px track name, 14 px body, 13 px controls and 12 px labels. Use tabular time values to keep the transport still as playback advances.
+Use lavender for harmony, mint for bass and apricot for melody. Pair colors with labels and strike through muted layers. Ice blue marks played audio, the active chord and MIDI actions. Show a recording status and elapsed time beside the rose indicator. The current section adds a subtle tint to the workspace and transport through `--music-rgb`.
 
-## Layout
+## How the glass works
 
-The default 1360 × 870 window has a 228 px library, a 76 px track header and a full-width 76 px dock. Leave 12 px gaps, shrinking to 10 px in compact windows. At 1100 px or below the library becomes a drawer. At 940 × 650 retain the waveform, editor, inspector and transport. Expanding the piano roll hides the inspector.
+Windows composites the live desktop behind a frameless WinForms window. The pywebview host keeps the WebView2 surface transparent. Use **Clear Liquid** by default and **Smoked Glass** for busy backgrounds. Preview either in **Settings → Glass mode**. Save the choice locally, or restore the previous tint on dismissal.
 
-## Elevation & Depth
+Inside WebView2, `ui/optics.js` builds a rounded rectangle or capsule normal map from each surface's size, radius and bevel. Red and green encode horizontal and vertical offsets. SVG `feImage` loads the map for `feDisplacementMap`. Keep the center neutral for ordinary panels and magnify the rail or waveform beneath a slider thumb. The filter samples only pixels rendered within Harmonia. Windows handles the visible desktop behind it.
 
-Windows supplies Acrylic or blur behind the frameless host. Clear glass adds a 34% tint. Smoked glass increases it to 66%. Preview either tint in Settings and save the choice locally. Use a solid background when system transparency is unavailable.
+In `ui/optics.css`, use a 1 px rim with a warm upper-left glint and cool inner reflection at the opposite edge. Give elevated surfaces a soft shadow. Keep a dark 32% backing behind waveform and piano roll data. Limit overlapping backdrop filters to two layers and leave blur radii constant.
 
-Panels combine a white wash, 24 px backdrop blur, 180% saturation, a 1 px diagonal highlight strongest at top left and a soft shadow. Keep a 32% dark backing behind the wave and roll. Keep blur constant and shade only the layers that need contrast.
+## Interaction
 
-## Shapes
+- **Pointer.** Update the highlight once per animation frame on the active surface and control. Compress a pressed button to 97% and intensify its rim. Redraw only affected chord chips when the pointer crosses the timeline.
+- **Tabs and instruments.** Move one shared lens per selector. Stretch it in transit and let it settle over the selected item in 320 ms. Enlarge the active label slightly. Measure button bounds again after resizing or switching languages.
+- **Transport.** Preserve native range inputs for keyboard and assistive technology. Enlarge the handle on press and return it on release or cancellation. Open the Speed, Pitch and Transpose slider from its trigger. Show the pending value, apply once on confirmation and discard on Escape. Keep monitoring pitch separate from the transpose setting that changes exported notes.
+- **Dialogs.** Expand from the triggering control when its position is known. Keep the source and selected layers consistent for MIDI preview and export. Start microphone recording only after explicit activation.
 
-Use 23 px corners on panels and 26 px on the dock. Keep the waveform inset at 13 px, the keyboard in a 12 px bezel and transport actions in capsules. Give the circular play key a 47 px diameter at default size.
+## Accessibility and performance
 
-## Components
+Keep keyboard focus visible. Respect reduced motion by skipping decorative transitions while the playhead continues to report playback time. Use solid surfaces when transparency is disabled, unavailable or incompatible with high contrast. Retain native range controls in forced colors.
 
-- The brand and open header space move the window. Keep native resize edges clear. Align minimize, maximize or restore, and close at the upper right.
-- The track header pairs editable key, tempo and meter with Save MIDI. Play and Save MIDI share a blue tint and lit upper edge.
-- A measured highlight moves between tabs and instrument labels in 260 ms. Reduced motion removes the transition. Draw the playhead independently of the note grid.
-- The voice inspector shows pitch, time range and velocity. Begin recording only after explicit microphone activation.
-
-## Do's and Don'ts
-
-- Keep MIDI preview and export on the same source and selected layers.
-- Check both languages over bright and dark backgrounds.
-- Do not capture a desktop image to create the backdrop.
-- Do not animate blur during playback.
+Target 60 playback updates per second. Reuse the waveform envelopes, reveal the played portion by clipping and draw the cursor independently of the note grid. Cache optical maps and refresh them on size changes. Verify desktop composition with `tests.ui_native`, then check edge displacement, tab movement, slider expansion and compact layout with `tests.ui_optics`. Test both languages against light and dark backgrounds.

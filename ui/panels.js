@@ -38,7 +38,7 @@ function modal(title,body,fn=null,save=t("Lưu","Save")){
  const dialog=$("dialog");
  $("#modalTitle").textContent=title;$("#fields").innerHTML=body;
  $("#accept").hidden=!fn;$("#accept").textContent=save;submit=fn;
- if(!dialog.open)dialog.showModal();
+ if(!dialog.open){dialog.showModal();morphDialog(dialog)}
  dialog.scrollTop=0;
  $("#fields input:not(:disabled),#fields select:not(:disabled),#fields button:not(:disabled)")?.focus({preventScroll:true});
 }
@@ -108,7 +108,7 @@ async function system(){
  const s=await api("system"),root=document.documentElement;
  let savedGlass=root.dataset.glass||"clear";
  modal(tr("settings"),`<div class="twocol"><label>${t("Ngôn ngữ","Language")}<select id="locale"><option value="vi" ${lang==="vi"?"selected":""}>Tiếng Việt</option><option value="en" ${lang==="en"?"selected":""}>English</option></select></label>
- <label>${t("Sắc kính","Glass tint")}<select id="glass"><option value="clear">${t("Trong suốt","Clear glass")}</option><option value="smoked">${t("Kính khói","Smoked glass")}</option></select></label></div>
+ <label>${t("Chế độ kính","Glass mode")}<select id="glass"><option value="clear">${t("Kính trong","Clear Liquid")}</option><option value="smoked">${t("Kính khói","Smoked Glass")}</option></select></label></div>
  <p>${esc(s.cpu)}<br>${s.cores} ${t("luồng","threads")} · RAM ${s.ram} GB<br>${esc(message(s.gpu))}<br>${s.cuda?t("Đã cài môi trường CUDA","CUDA runtime installed"):t("Chưa cài môi trường CUDA","CUDA runtime unavailable")}</p>`+
  select(t("Xử lý AI trong phiên này","AI processor for this session"),"device",s.cuda?["Auto","CPU","CUDA"]:["Auto","CPU"],s.device)+
  `<p>${t("Auto dùng CUDA cho bài từ 3 phút nếu có. Thay đổi áp dụng cho lần phân tích mới. Chế độ Nhanh chỉ dùng DSP.","Auto uses CUDA for tracks over three minutes when available. Changes apply to new analyses. Fast mode uses DSP only.")}</p>

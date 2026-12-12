@@ -200,7 +200,7 @@ function receive(v){
  $("#empty").hidden=!!d;$("#studio").hidden=$("footer").hidden=!d;
  $("#switch").hidden=true;css(document.body,"loaded",!!d);
  renderList();
- if(!d){playing=false;$("#songName").textContent="";return}
+ if(!d){playing=false;$("#songName").textContent=$("#engine").textContent="";return}
  if(fresh){
   pos=left=0;rate=1;playing=false;ab=null;ci=-1;muted=[];solo=[];lastBar=-1;manualScroll=0;
   span=Math.min(36,d.duration);$("#pitch").value=0;$("#speed").value=1;$("#mode").value=d.mode;
