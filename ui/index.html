@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline' 'unsafe-eval';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>Harmonia</title><style>/*STYLE*/</style></head>
+<body>
+<div id="edges" aria-hidden="true"></div>
+<div id="caption">
+ <button data-win="min"><svg viewBox="0 0 16 16"><path d="M2.5 8.5h11"/></svg></button>
+ <button data-win="max"><svg viewBox="0 0 16 16"><rect x="3" y="3" rx="1.6" width="10" height="10"/><path d="M6 4V2h8v8h-2M2 6h8v8H2z"/></svg></button>
+ <button data-win="close"><svg viewBox="0 0 16 16"><path d="m3 3 10 10M3 13 13 3"/></svg></button>
+</div>
+<aside id="library">
+ <div class="brand">
+  <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" stroke="var(--signal)" fill="none" stroke-width="3.5" stroke-linecap="round"><path d="M3 13v7M9 6v18M15 10v9M21 4v18M27 12v5"/></svg>
+  Harmonia<button data-act="rail" data-icon="rail" data-hint="hideRail" class="icon"></button>
+ </div>
+ <button class="openFile" data-act="file" data-icon="plus" data-t="import"></button>
+ <button class="record" data-act="mic" data-icon="mic" data-t="mic" data-hint="micHint"></button>
+ <div class="railTitle"><b data-t="library"></b><small id="count"></small><button class="icon" data-act="history" data-icon="history" data-hint="history"></button></div>
+ <label class="search"><i data-icon="search"></i><input type="search" id="search" autocomplete="off" data-hint="search"></label>
+ <div id="songs"></div>
+ <div class="railBase">
+  <label for="mode" data-t="mode"></label>
+  <div class="selector"><i data-icon="layers"></i><select id="mode"></select><i data-icon="down"></i></div>
+  <button data-act="switch" data-t="switch" id="switch" hidden></button>
+  <div class="railLine">
+   <button data-act="system" data-icon="settings" data-t="settings"></button>
+   <button data-act="language" data-icon="globe" id="lang" data-hint="language"></button>
+  </div>
+ </div>
+</aside>
+<button class="shade" data-act="rail" data-hint="hideRail" tabindex="-1"></button>
+<main>
+ <section id="empty">
+  <div class="emptyChrome"><div class="emptyDrag"></div></div>
+  <button class="railToggle icon" data-act="rail" data-icon="rail" data-hint="showRail"></button>
+  <div class="emptyBody">
+   <i data-icon="filemusic"></i>
+   <h1 data-t="noAudio"></h1>
+   <p data-t="emptyDetails"></p>
+   <div class="actions"><button class="primary" data-act="file" data-icon="open" data-t="open"></button>
+   <button class="soft record" data-act="mic" data-icon="mic" data-t="mic"></button>
+   <button class="soft" data-act="practice" data-icon="play" data-t="practice"></button></div>
+   <small>MP3 · WAV · FLAC · M4A · OGG</small>
+  </div>
+ </section>
+ <section id="studio" hidden>
+  <header>
+   <button class="railToggle icon" data-act="rail" data-icon="rail" data-hint="showRail"></button>
+   <section class="title"><h1 id="songName"></h1><div id="engine"></div></section>
+   <button id="metadata" data-act="meta" data-hint="meta"></button>
+   <div class="actions topButtons">
+    <button class="icon glasskey" id="micCompact" data-act="mic" data-icon="mic" data-hint="micHint"></button>
+    <button class="primary" id="saveMidi" data-act="saveMidi" data-icon="export" data-t="saveMidi" data-hint="saveHint"></button>
+    <button class="icon glasskey" data-act="export" data-icon="more" data-hint="otherExport"></button>
+   </div>
+  </header>
+  <section id="arrange">
+   <div class="row waveBar">
+    <div id="phrase"></div>
+    <div class="actions">
+     <button id="roman" data-act="roman" data-hint="roman" aria-pressed="false">I · IV · V</button>
+     <span class="sep"></span>
+     <button class="icon" data-act="zoomout" data-icon="minus" data-hint="zoomout"></button>
+     <button class="icon" data-act="zoomin" data-icon="plus" data-hint="zoomin"></button>
+     <button class="icon" data-act="fit" data-icon="fit" data-hint="fit"></button>
+    </div>
+   </div>
+   <div id="wave">
+    <canvas id="timeline" tabindex="0" role="slider" aria-valuemin="0" data-hint="timeline"></canvas>
+    <div class="played"><canvas id="playedWave"></canvas></div>
+    <div id="selection" hidden></div>
+    <div id="cursor"></div><div id="hoverLine" hidden></div><div id="tip" hidden></div>
+   </div>
+   <div class="row waveInfo">
+    <span id="confidence"></span><span id="trackStatus" role="status" hidden></span><span id="help" data-t="guide"></span>
+    <button id="loopInfo" data-act="loopOff" data-hint="loopOff" hidden></button>
+   </div>
+  </section>
+  <div id="lower">
+   <section id="workspace">
+    <nav>
+     <div class="tabs">
+     <button data-tab="roll" data-icon="roll" data-t="roll"></button>
+     <button data-tab="bars" data-icon="grid" data-t="bars"></button>
+     <button data-tab="mixer" data-icon="mix" data-t="stems"></button></div>
+     <div class="push"></div>
+     <button class="icon" id="fullRoll" data-act="fullRoll" data-icon="expand" data-hint="fullRoll"></button>
+     <button class="icon" data-act="undo" id="undo" data-icon="undo" data-hint="undo"></button>
+     <button class="icon" data-act="tools" data-icon="sliders" data-hint="tools"></button>
+    </nav>
+    <div id="bars"></div>
+    <div id="roll" hidden>
+     <div class="midiRow">
+      <label class="sourceWrap"><select id="source" data-hint="source"></select><i data-icon="down"></i></label>
+      <div id="legend"></div><div class="push"></div>
+      <button id="monitor" data-act="monitor" data-hint="monitor" data-icon="phones" aria-pressed="false" data-t="monitorShort"></button>
+     </div>
+     <div class="rollLayer"><canvas id="notes" tabindex="0" role="slider" aria-valuemin="0" data-hint="rollSeek"></canvas><div id="rollCursor"></div><div id="noteStatus" hidden></div></div></div>
+    <div id="mixer" hidden></div>
+   </section>
+   <section id="voiceInspector" hidden>
+    <div class="row inspectTitle"><b id="voiceTitle"></b><small id="voiceNumber"></small></div>
+    <div class="row"><strong id="voiceName"></strong><button class="icon glasskey" id="voiceHear" data-icon="speaker"></button></div>
+    <div class="row under"><span id="voiceWhen"></span></div>
+    <div id="voiceKeys"></div>
+    <div id="voiceVelocity"></div>
+    <div class="row force"><span id="voiceLabel"></span><b id="voiceValue"></b></div><div id="velocity"><i></i></div>
+   </section>
+   <section id="inspector">
+    <div class="row inspectTitle"><b data-t="chord"></b><button data-act="edit" data-icon="pen" data-t="edit" data-hint="editHint"></button></div>
+    <div class="row harmony"><strong id="current"></strong><div id="function"></div><button data-act="preview" class="icon hear" data-icon="speaker" data-hint="preview"></button></div>
+    <div class="row under"><span id="chordTime"></span><span id="score"></span></div>
+    <div class="seg">
+     <button data-inst="Piano">Piano</button><button data-inst="Synth">Synth</button><button data-inst="Guitar">Guitar</button>
+    </div>
+    <div id="diagram"></div><div id="pitches"></div>
+    <section id="alternates"><span data-t="alternates"></span><div id="suggestions"></div></section>
+   </section>
+  </div>
+ </section>
+</main>
+<footer hidden>
+ <div class="actions transport">
+  <button class="icon" data-act="prev" data-icon="prev" data-hint="prev"></button>
+  <button class="icon" id="play" data-act="play" data-icon="play" data-hint="play"></button>
+  <button class="icon" data-act="next" data-icon="next" data-hint="next"></button>
+  <button class="icon" id="loop" data-act="loop" data-icon="repeat" data-hint="loop"></button>
+ </div>
+ <div class="scrub"><span id="clock">0:00</span><div class="overview">
+  <canvas id="overview"></canvas><input id="scrub" type="range" min="0" max="100000" value="0" data-hint="seek"></div><span id="duration"></span></div>
+ <div class="actions changes">
+  <label><span data-t="speed"></span><select id="speed" data-hint="speedHint"></select><i data-icon="down"></i></label>
+  <label><span data-t="pitch"></span><select id="pitch" data-hint="pitchHint"></select><i data-icon="down"></i></label>
+  <label><span data-t="shift"></span><select id="shift" data-hint="shiftHint"></select><i data-icon="down"></i></label>
+ </div>
+ <div class="actions volume"><button class="icon" data-act="mute" data-icon="speaker" data-hint="mute"></button><input type="range" id="vol" min="0" max="100" value="74" data-hint="vol"></div>
+</footer>
+<section id="job" hidden><div><b id="stage"></b><span id="percent"></span><progress max="100"></progress></div>
+ <button data-act="pause" id="pause" data-t="pause"></button><button data-act="cancel" data-t="cancel"></button></section>
+<div id="drop" data-t="drop" hidden></div><div id="toast" role="status" hidden></div>
+<dialog aria-labelledby="modalTitle"><form method="dialog"><div class="row"><h2 id="modalTitle"></h2><button class="icon" type="button" data-act="close" data-icon="close" data-hint="close"></button></div>
+<div id="fields"></div><div class="buttons"><button type="button" data-act="close" data-t="close"></button><button id="accept" type="submit" class="primary"></button></div></form></dialog>
+<script>/*APP*/</script></body></html>
