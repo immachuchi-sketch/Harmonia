@@ -42,9 +42,19 @@ def main():
 if __name__=="__main__":
     multiprocessing.freeze_support()
     try:
-        main()
+        if len(sys.argv) == 3 and sys.argv[1] == "--studio-check":
+            # Keep UI diagnostics isolated from the user's library, input and speakers.
+            from pathlib import Path
+            target = Path(sys.argv[2]).resolve()
+            target.mkdir(parents=True, exist_ok=False)
+            from tests.ui_studio import run
+            run(target)
+        else:
+            main()
     except Exception as e:
         logging.exception("Startup")
+        if "--studio-check" in sys.argv:
+            raise SystemExit(1)
         import ctypes
         ctypes.windll.user32.MessageBoxW(0,str(e)+"\nKiểm tra WebView2 và %LOCALAPPDATA%\\Harmonia\\harmonia.log","Harmonia",16)
         raise

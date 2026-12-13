@@ -54,7 +54,7 @@ def can_blur():
     return not SystemInformation.HighContrast
 
 
-def material(hwnd):
+def material(hwnd, studio=False):
     def dwm_set(attr, value):
         return dwm.DwmSetWindowAttribute(hwnd, attr, c.byref(w.DWORD(value)), 4) == 0
 
@@ -64,14 +64,14 @@ def material(hwnd):
     dwm_set(2, 1)  # disable the nonclient border beneath the custom caption
     margins = (c.c_int * 4)(0, 0, 0, 0)
     dwm.DwmExtendFrameIntoClientArea(hwnd, margins)
-    enabled = can_blur()
+    enabled = not studio and can_blur()
     # Desktop acrylic via the accent policy allows a more transparent tint than
     # the preset transient window. The tint is AABBGGRR, alpha must be nonzero.
     accent = getattr(user, "SetWindowCompositionAttribute", None)
     if accent:
         accent.argtypes = [w.HWND, c.POINTER(Attribute)]
         for effect in ([4, 3] if enabled else [0]):
-            spec = Policy(effect, 0, 0x30171311, 0)
+            spec = Policy(effect, 0, 0x83010101, 0)
             attr = Attribute(19, c.pointer(spec), c.sizeof(spec))
             if accent(hwnd, c.byref(attr)):
                 return {4: "acrylic", 3: "blur", 0: "solid"}[effect]
@@ -86,6 +86,7 @@ class DesktopBridge(Bridge):
     _regions = False
     _maximized = False
     _border = 0
+    _studio_mode = False
 
     def _frame(self, hwnd, msg, wp, lp, ident, ref):
         # Keep the Win32 sizing and snap styles while removing the native
@@ -133,7 +134,7 @@ class DesktopBridge(Bridge):
             user.SetWindowPos(hwnd, None, 0, 0, 0, 0, 0x37)
         else:
             logging.warning("Custom sizing unavailable")
-        self._material = material(hwnd)
+        self._material = material(hwnd, self._studio_mode)
         logging.info("Desktop glass %s", self._material)
 
         def push():
@@ -145,8 +146,10 @@ class DesktopBridge(Bridge):
 
         def reapply():
             if not form.IsDisposed:
-                self._material = material(hwnd)
+                self._material = material(hwnd, self._studio_mode)
                 push()
+
+        self._reapply = reapply
 
         def theme(sender, args):
             from System import Action
@@ -194,6 +197,11 @@ class DesktopBridge(Bridge):
         hwnd = self._hwnd
         if command == "state":
             return dict(zoom=self._maximized, material=self._material, regions=self._regions)
+        if command in ("studio", "glass"):
+            from System import Action
+            self._studio_mode = command == "studio"
+            self._studio.window.native.BeginInvoke(Action(self._reapply))
+            return
         if command == "close":
             # Allow pywebview to dispatch its Promise result before disposing
             # the WebView. Keep the timer tied to this specific form.

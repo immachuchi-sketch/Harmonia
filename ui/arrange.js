@@ -26,7 +26,7 @@ function barAt(t){
  return raw;
 }
 let detail=null,detailTimer,requestID=0,waveW=0,rollW=0,winKey="";
-const regionColors=()=>[colors.lilac,colors.ice,colors.sage,colors.amber];
+const regionColors=()=>[colors.lilac,colors.ice,colors.muted,colors.amber];
 
 function tint(g,top,btm,...stops){
  const fill=g.createLinearGradient(0,top,0,btm);
@@ -34,55 +34,11 @@ function tint(g,top,btm,...stops){
  return fill;
 }
 
-// Build the two envelopes once. Playback reveals the cyan layer with a compositor
-// clip, so advancing the playhead never has to trace the peaks again.
 function drawPeaks(base,played,w,top,btm,data){
- const middle=(top+btm)/2,amp=(btm-top)/2-2;
- const n=data?.length||Math.ceil(w*1.5),stride=w/n;
- let max=.005;
- if(data)for(const p of data)max=Math.max(max,p[0],-p[1]);
- const project=v=>Math.pow(Math.max(0,v/max),.72)*amp;
- const peak=new Path2D(),rms=new Path2D();
- for(let side=-1;side<=1;side+=2){
-  for(let j=0;j<n;j++){
-   const i=side<0?j:n-1-j,x=i*stride;
-   const v=data?project(side<0?data[i][0]:-data[i][1]):(d.peaks[Math.floor((left+i/n*span)/d.duration*d.peaks.length)]||0)*amp;
-   const y=middle+side*Math.max(.4,v);
-   peak.lineTo(side<0?x:x+stride,y);peak.lineTo(side<0?x+stride:x,y);
-   if(data){
-    const r=middle+side*project(data[i][2]);
-    rms.lineTo(side<0?x:x+stride,r);rms.lineTo(side<0?x+stride:x,r);
-   }
-  }
- }
- peak.closePath();if(data)rms.closePath();
- for(const [g,edge,core,body,halo] of [
-  [base,"#e9e4ff","#c7bcff","#9382ed","#987aff72"],
-  [played,"#ecfcff","#88ecff","#299add","#57e5ff91"]
- ]){
-  g.save();g.beginPath();g.rect(0,top,w,btm-top);g.clip();
-  g.fillStyle=tint(g,top,btm,[0,edge],[.5,core],[1,edge]);
-  g.shadowBlur=6;g.shadowColor=halo;g.fill(peak);g.shadowBlur=0;
-  if(data){
-   g.fillStyle=tint(g,top,btm,[.13,core],[.5,body],[.87,core]);g.fill(rms);
-  }
-  g.restore();
- }
+ if(!data)return;
+ drawSpectrum(base,w,top,btm,data);
+ drawSpectrum(played,w,top,btm,data,true);
 }
-
-// Follow the section colour, including seeks over a boundary in a held chord.
-// Only change the inherited properties when the actual tint changes.
-const sectionLight=["180 151 255","91 194 255","77 225 188","255 176 100"];
-let musicTone="",lightSection=0;
-function musicLight(time,voice){
- const sections=d.sections,s=sections[lightSection];
- if(!s||time<s.start||time>=s.end)lightSection=firstAt(sections,time);
- const tone=voice?sectionLight[3]:sectionLight[lightSection%4];
- if(tone===musicTone)return;
- musicTone=tone;
- for(const el of [$("#studio"),$("footer")])el.style.setProperty("--music-rgb",tone);
-}
-
 const chipMotion=matchMedia("(prefers-reduced-motion: reduce)");
 const solidChips=matchMedia("(prefers-reduced-transparency: reduce)");
 let stripLayer=null,playingChip=-1,chipFrame=0,chipPoint=null,litChip=null;
@@ -96,10 +52,9 @@ function drawChips(from=0,to=waveW){
  from=Math.floor(from*ratio)/ratio;to=Math.ceil(to*ratio)/ratio;
  const list=voice?rollParts[0]:d.chords,scale=w/span;
  const begin=left+Math.max(0,from-16)/scale,limit=left+Math.min(w,to+16)/scale;
- const glass=tint(g,top,h,[0,"#ecf6ff56"],[.26,"#ddeaff20"],[.7,"#bbd2ff12"],[.91,"#d3e8ff2a"]);
- const rim=tint(g,top,h,[0,"#ffffffb0"],[.25,"#d1eeff52"],[.72,"#ffffff18"],[.92,"#ffe2cb6b"]);
- const active=voice?tint(g,top,h,[0,"#fff4df"],[.36,"#ffddb3"],[.74,"#ffba74"],[.91,"#ffe5b9"]):
-  tint(g,top,h,[0,"#ecfdff"],[.36,"#aeeaff"],[.74,"#67ccff"],[.91,"#b4f4ff"]);
+ const glass=tint(g,top,h,[0,"#f5f5f556"],[.26,"#eaeaea20"],[.7,"#d2d2d212"],[.91,"#e6e6e62a"]);
+ const rim=tint(g,top,h,[0,"#ffffffb0"],[.25,"#e9e9e952"],[.72,"#ffffff18"],[.92,"#e6e6e66b"]);
+ const active=tint(g,top,h,[0,"#ffffff"],[.46,"#e5e5e5"],[.9,"#f8f8f8"]);
  g.save();g.beginPath();g.rect(from,top,to-from,40);g.clip();g.clearRect(from,top,to-from,40);
  g.font='600 14px "Segoe UI Variable Text","Segoe UI",sans-serif';
  g.textAlign="center";g.textBaseline="middle";
@@ -115,36 +70,36 @@ function drawChips(from=0,to=waveW){
   }
   const shape=new Path2D();
   shape.roundRect(a,top+1,b-a,35,Math.min(12,size*.27));
-  if(!on){g.fillStyle=solidChips.matches?"#152134":"#08111e80";g.fill(shape)}
+  if(!on){g.fillStyle=solidChips.matches?"#212121":"#10101080";g.fill(shape)}
   g.fillStyle=on?active:glass;
-  if(on){g.shadowColor=voice?"#ffbc769e":"#65ceffb0";g.shadowBlur=9}
+  if(on){g.shadowColor="#0003";g.shadowBlur=4}
   g.fill(shape);g.shadowBlur=0;
   if(hover){
    const x=chipMotion.matches?mid:litChip.x,y=chipMotion.matches?top+4:litChip.y;
    const spot=g.createRadialGradient(x,y,0,x,y,Math.min(100,Math.max(42,size*.75)));
-   spot.addColorStop(0,down?"#ffffff42":"#e3f7ff29");spot.addColorStop(1,"#f9fbff00");
+   spot.addColorStop(0,down?"#ffffff42":"#f3f3f329");spot.addColorStop(1,"#fbfbfb00");
    g.fillStyle=spot;g.fill(shape);
-   g.shadowBlur=7;g.shadowColor=voice?"#ffbf91ae":"#93ddffbc";
+   g.shadowBlur=7;g.shadowColor=voice?"#c9c9c9ae":"#cececebc";
    g.strokeStyle=spot;g.lineWidth=3;g.stroke(shape);g.lineWidth=1;g.shadowBlur=0;
   }
   if(size>4){
-   g.strokeStyle=down?"#fffffffa":on?"#ffffffcc":hover?"#d4efffa8":rim;g.stroke(shape);
+   g.strokeStyle=down?"#fffffffa":on?"#ffffffcc":hover?"#eaeaeaa8":rim;g.stroke(shape);
   }
   if(size>28){
    const edge=g.createLinearGradient(a,top+1,b,top+36);
-   edge.addColorStop(0,"#a1eaff7c");edge.addColorStop(.2,"#ffffff24");
-   edge.addColorStop(.51,"#ffffff00");edge.addColorStop(.77,"#fff1d711");
-   edge.addColorStop(1,"#ffd7b466");g.strokeStyle=edge;g.stroke(shape);
+   edge.addColorStop(0,"#dadada7c");edge.addColorStop(.2,"#ffffff24");
+   edge.addColorStop(.51,"#ffffff00");edge.addColorStop(.77,"#f1f1f111");
+   edge.addColorStop(1,"#dddddd66");g.strokeStyle=edge;g.stroke(shape);
   }
   const inset=Math.min(7,(b-a)*.08),x=a+inset,length=b-a-inset*2;
-  g.fillStyle=on?"#14243633":"#00000038";
+  g.fillStyle=on?"#22222233":"#00000038";
   g.fillRect(x,top+30,length,2);
-  g.fillStyle=on?"#104769ba":score==null?colors.muted:voice||score<.65?colors.amber:colors.audio;
+  g.fillStyle=on?"#3d3d3dba":score==null?colors.muted:voice||score<.65?colors.amber:colors.audio;
   g.fillRect(x,top+30,Math.max(.5,length*(score??1)),2);
   if(end-start>=18){
    const text=voice?note(e.note):label(e);
    if(g.measureText(text).width+7<=end-start){
-    g.fillStyle=on?"#0a2338":colors.paper;
+    g.fillStyle=on?"#1f1f1f":colors.paper;
     g.fillText(text,mid,top+16);
    }
   }
@@ -183,14 +138,14 @@ function timeline(){
  if(!d||!base||!played)return;
  const {g,w,h}=base,x=t=>(t-left)*w/span,limit=left+span;
  waveW=w;
- const key=[d.revision,left,span,Math.round(w*devicePixelRatio)].join("/");
+ const key=waveKey(d.bus,left,limit,w);
  if(key!==winKey){
   winKey=key;detail=null;clearTimeout(detailTimer);
   const token=++requestID;
   detailTimer=setTimeout(async()=>{
-   if(!d||span>300)return;
-   const data=await api("waveform",{revision:d.revision,start:left,end:limit,bins:Math.round(w*1.8*devicePixelRatio)});
-   if(token!==requestID||!d||!data.length)return;
+   if(!d)return;
+   const data=await waveData(d.bus,left,limit,w).catch(error);
+   if(token!==requestID||!d||!data?.length)return;
    detail=data;timeline();
   },55);
  }
@@ -206,7 +161,7 @@ function timeline(){
   let time=j*step/5,px=Math.round(x(time));
   g.fillStyle=j%5?"#ffffff32":"#ffffff70";g.fillRect(px,j%5?20:16,1,j%5?3:7);
   if(j%5===0&&px<w-42){
-   g.fillStyle="#f3f7ff";g.fillText(Math.abs(time-Math.round(time))>.001?precise(time).slice(0,-1):clock(Math.round(time)),px+(px<6?9:4),10);
+   g.fillStyle="#f7f7f7";g.fillText(Math.abs(time-Math.round(time))>.001?precise(time).slice(0,-1):clock(Math.round(time)),px+(px<6?9:4),10);
   }
  }
  function textLane(x1,x2,y,str,col){
@@ -240,6 +195,13 @@ function timeline(){
 }
 function drawSelection(){
  const range=drag&&Math.abs(drag.a-drag.b)>.08?[drag.a,drag.b]:ab,sel=$("#selection");
+ for(const node of $$(".stemLoop")){
+  node.hidden=!range;
+  if(range){
+   node.style.left=(Math.min(...range)-left)/span*100+"%";
+   node.style.width=Math.abs(range[1]-range[0])/span*100+"%";
+  }
+ }
  sel.hidden=!range;if(!range)return;
  let [a,b]=range;
  sel.style.left=((Math.min(a,b)-left)/span*100)+"%";
@@ -253,17 +215,11 @@ $("#overview").after(playedOverview);
 function overview(){
  const layer=scene($("#overview")),played=scene(playedOverview);if(!layer||!played||!d)return;
  const {g,w,h}=layer,pg=played.g;
- const n=Math.ceil(w/2.8),stride=w/n,shape=new Path2D();
- for(let i=0;i<n;i++){
-  let v=0;
-  for(let j=Math.floor(i*d.peaks.length/n);j<Math.ceil((i+1)*d.peaks.length/n);j++)v=Math.max(v,d.peaks[j]||0);
-  const a=Math.max(1.5,v*(h/2-2));
-  shape.roundRect(i*stride,h/2-a,1.75,a*2,.85);
- }
- g.fillStyle=tint(g,0,h,[0,"#efeaffd9"],[.5,"#d4d4ffc7"],[1,"#ccd9ffad"]);g.fill(shape);
- pg.fillStyle=tint(pg,0,h,[0,"#e9fdff"],[.5,"#87e8ff"],[1,"#75c9ff"]);pg.fill(shape);
+ const full=overviewData(w);
+ drawSpectrum(g,w,1,h-1,full);
+ drawSpectrum(pg,w,1,h-1,full,true);
  if(span<d.duration-.001)for(const ctx of [g,pg]){
-  ctx.fillStyle="#8ddaff24";ctx.fillRect(w*left/d.duration,0,w*span/d.duration,h);
+  ctx.fillStyle="#cbcbcb24";ctx.fillRect(w*left/d.duration,0,w*span/d.duration,h);
   ctx.fillStyle=colors.signal;for(const s of [left,left+span])ctx.fillRect(w*s/d.duration,0,1,h);
  }
 }
@@ -289,27 +245,27 @@ function pianoRoll(){
  lo=Math.max(0,lo-pad);hi=Math.min(127,hi+pad);
  const rh=h/(hi-lo+1),y=n=>(hi-n)*rh;
  g.font='500 11px "Segoe UI Variable Text","Segoe UI",sans-serif';g.textBaseline="middle";
- g.fillStyle="#080e1a42";g.fillRect(0,0,keyboard-1,h);
+ g.fillStyle="#0e0e0e42";g.fillRect(0,0,keyboard-1,h);
  for(let i=lo;i<=hi;i++){
   const accidental=names[i%12].length>1;
-  if(accidental){g.fillStyle="#070b162b";g.fillRect(keyboard,y(i),w-keyboard,rh)}
+  if(accidental){g.fillStyle="#0c0c0c2b";g.fillRect(keyboard,y(i),w-keyboard,rh)}
   if(i%12===0||rh>7){
-   g.fillStyle=i%12===0?"#f3faff26":"#f3faff0d";
+   g.fillStyle=i%12===0?"#f9f9f926":"#f9f9f90d";
    g.fillRect(keyboard,Math.round(y(i)+rh)-1,w-keyboard,1);
   }
-  g.fillStyle=accidental?"#080b152d":"#f4f9ff15";g.fillRect(0,y(i),keyboard-2,Math.max(1,rh-.55));
+  g.fillStyle=accidental?"#0c0c0c2d":"#f9f9f915";g.fillRect(0,y(i),keyboard-2,Math.max(1,rh-.55));
  }
  for(let i=lo;i<=hi;i++){
   if(i%12===0&&rh>1.6){
    const baseline=clamp(y(i)+rh/2,9,h-9);
-   g.fillStyle="#1017248c";g.fillRect(0,baseline-7,keyboard-2,14);
+   g.fillStyle="#1717178c";g.fillRect(0,baseline-7,keyboard-2,14);
    g.fillStyle=colors.paper;g.fillText(note(i),8,baseline);
   }
  }
  const step=barLength(),count=parseInt(d.meter),beat=step/count;
  const interval=beat*(w-keyboard)/span>9?1:count*Math.max(1,Math.ceil(span*7/w/step));
  for(let i=Math.ceil((left-d.offset)/beat/interval)*interval;i*beat+d.offset<left+span;i+=interval){
-  g.fillStyle=i%count===0?"#e7f4ff32":"#e7f4ff12";
+  g.fillStyle=i%count===0?"#f2f2f232":"#f2f2f212";
   g.fillRect(Math.round(x(i*beat+d.offset)),0,1,h);
  }
  const arranged=midiSource==="arrangement";
@@ -323,9 +279,9 @@ function pianoRoll(){
    if(height>4&&width>4){
     g.beginPath();g.roundRect(a,y(n)+.5,width,height,Math.min(3,height*.35));g.fill();
     g.fillStyle="#ffffff73";g.fillRect(a+1,y(n)+.5,width-2,.9);
-    if(height>=7){g.fillStyle="#091d4030";g.fillRect(a+1,y(n)+height-.5,width-2,1)}
+    if(height>=7){g.fillStyle="#1d1d1d30";g.fillRect(a+1,y(n)+height-.5,width-2,1)}
    }else g.fillRect(a,y(n)+.5,width,height);
-   if(width>30&&height>=10){g.fillStyle="#10182b";g.globalAlpha=1;g.fillText(note(n),a+4,y(n)+rh/2)}
+   if(width>30&&height>=10){g.fillStyle="#191919";g.globalAlpha=1;g.fillText(note(n),a+4,y(n)+rh/2)}
   }
  });
  g.globalAlpha=1;cursor(pos);
@@ -334,7 +290,7 @@ let previousBeat=-1;
 function cursor(time){
  if(!d)return;
  const voice=voiceMode();
- musicLight(time,voice);
+
  if(voice){
   vocalInfo(time);
   const e=rollParts[0][vocalIndex],active=e&&time>=e.start&&time<e.end?vocalIndex:-1;
@@ -343,6 +299,7 @@ function cursor(time){
  let f=clamp((time-left)/span,0,1);
  $("#cursor").style.transform=`translate3d(${Math.max(0,f*waveW-1)}px,0,0)`;
  $(".played").style.clipPath=`inset(0 ${(1-f)*100}% 0 0)`;
+ if(tab==="mixer")$("#mixer").style.setProperty("--playhead",f*100+"%");
  if(tab==="roll")$("#rollCursor").style.transform=`translate3d(${34+(rollW-35)*f}px,0,0)`;
  if(tab==="bars"&&lastBar>=0){
   const beats=parseInt(d.meter);
@@ -362,7 +319,7 @@ function cursor(time){
 function redraw(){if(d){
  const phrase=$("#phrase");
  css(phrase,"overflow",phrase.scrollWidth>phrase.clientWidth);
- timeline();overview();pianoRoll();
+ timeline();overview();pianoRoll();drawStems();
 }}
 function buildGrid(){
  const bars=[],step=barLength(),meter=Number(d.meter.split("/")[0]);
@@ -437,10 +394,10 @@ async function diagram(){
   if(!frets.length){el.textContent=tr("frets");return}
   const start=Math.max(1,Math.min(...frets.filter(f=>f>0),12));
   let svg="";
-  for(let i=0;i<5;i++)svg+=`<path d="M26 ${24+i*22}h130" stroke="#868a9d" stroke-width="${!i&&start==1?3:1}"/>`;
+  for(let i=0;i<5;i++)svg+=`<path d="M26 ${24+i*22}h130" stroke="#8c8c8c" stroke-width="${!i&&start==1?3:1}"/>`;
   frets.forEach((f,i)=>{
    let x=26+i*26;
-   svg+=`<path d="M${x} 24v88" stroke="#b2b8c9"/><text x="${x}" y="14">${f<0?"×":f==0?"○":""}</text><text x="${x}" y="127">${"EADGBe"[i]}</text>`;
+   svg+=`<path d="M${x} 24v88" stroke="#b9b9b9"/><text x="${x}" y="14">${f<0?"×":f==0?"○":""}</text><text x="${x}" y="127">${"EADGBe"[i]}</text>`;
    if(f>0)svg+=`<circle cx="${x}" cy="${35+(f-start)*22}" r="8" fill="${colors.signal}"/>`;
   });
   el.innerHTML=`<svg viewBox="0 0 182 132" height="100%" aria-label="Guitar ${c.name}, ${frets.join(" ")}" role="img" text-anchor="middle" font-size="12" fill="${colors.paper}"><text x="10" y="38">${start}</text>${svg}</svg>`;return;

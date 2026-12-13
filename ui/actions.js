@@ -29,7 +29,7 @@ function applyState(s){
   // During playback only the frame clock writes the cursor. Polling updates
   // the anchor, so a fast WebView cannot double-paint between animation ticks.
   if(!playing||!frame)syncClock(pos);
-  for(const el of [$("#timeline"),$("#notes")]){
+  for(const el of [$("#timeline"),$("#notes"),...document.querySelectorAll(".stemWave canvas")]){
    el.setAttribute("aria-valuenow",pos.toFixed(3));el.setAttribute("aria-valuetext",precise(pos));
   }
   if(playing&&!frame&&!document.hidden)frame=requestAnimationFrame(animate);
@@ -131,6 +131,7 @@ document.addEventListener("click",async e=>{
  const p=el.dataset;
  if(p.act)return action(p.act);
  if(p.tab)return showTab(p.tab);
+ if(p.analyze!==undefined)return selectBus(+p.analyze).catch(error);
  if(p.inst){inst=p.inst;return diagram()}
  if(p.note)return listen([+p.note]);
  if(p.at!==undefined)return seek(+p.at);
@@ -221,7 +222,7 @@ function updateJob(){
   $("#stage").textContent=message(s.stage||tr("hold"));$("#percent").textContent=s.progress+"%";
   $("progress").value=s.progress;$("#pause").textContent=tr(s.pause?"resume":"pause");
  }
- for(const el of $$('[data-act="switch"],[data-act="stems"],[data-act="demucs"],[data-act="refine"],[data-act="practice"],[data-act="file"],#mode,#shift,[data-open],[data-del],[data-act=mic],#source'))el.disabled=busy;
+ for(const el of $$('[data-act="switch"],[data-act="stems"],[data-act="demucs"],[data-act="refine"],[data-act="practice"],[data-act="file"],#mode,#shift,#bus,[data-analyze],[data-open],[data-del],[data-act=mic],#source'))el.disabled=busy;
  refreshMidi();
 }
 async function poll(){
@@ -258,6 +259,9 @@ async function setupFrame(){
  const state=await chrome("state");
  frameState(state.zoom,state.material);
  const root=document.documentElement;
+ const syncSurface=()=>chrome(root.dataset.glass==="smoked"?"studio":"glass");
+ new MutationObserver(syncSurface).observe(root,{attributes:true,attributeFilter:["data-glass"]});
+ if(root.dataset.glass==="smoked")syncSurface();
  for(const btn of $$("[data-win]"))btn.onclick=()=>{
   if(btn.dataset.win==="close")clearTimeout(refreshTimer);
   return chrome(btn.dataset.win);
@@ -287,6 +291,7 @@ async function boot(){
  $("#shift").value=$("#pitch").value=0;
  const settings=await prefs(null);
  document.documentElement.dataset.glass=settings.glass;
+ setWaves(settings.waveform);
  lang=settings.language==="en"?"en":"vi";rail=settings.rail;
  setRail(!slim.matches&&rail);translate();syncMute();receive(await api("view"));
  document.body.classList.add("ready");

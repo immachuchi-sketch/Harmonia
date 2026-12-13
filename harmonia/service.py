@@ -5,7 +5,7 @@ from copy import deepcopy
 import psutil
 import webview
 from . import HOME,APP_VERSION,ROOT,GPU
-from . import audio,analysis,stems,theory,export,interface,clip,transcribe,microphone
+from . import audio,analysis,stems,theory,export,interface,clip,transcribe,microphone,spectrum
 from .practice import practice
 from .database import Library
 from .playback import Player
@@ -61,6 +61,50 @@ class Studio:
         self.parts={}
         self.original=None
         self.task=""
+        self.bus=-1
+        self.separated={}
+        self.stem_version=0
+
+    def pcm_for(self,index):
+        if index == -1:
+            return self.player.pcm
+        if not 0 <= index < 4 or not self.player.stems:
+            raise ValueError("Chọn bài nhạc trước.")
+        return self.player.stems[index]
+
+    def choose_bus(self,index):
+        # Edits, MIDI, reset points and undo stacks belong to one source.
+        # Store the active references before switching. No PCM is copied.
+        if index == self.bus:
+            return
+        self.separated[self.bus] = (self.data,self.parts,self.original,self.undo)
+        self.data,self.parts,self.original,self.undo = self.separated.pop(index)
+        self.bus=index
+        self.player.listen_to(None)
+        self.player.control({"gains":[index < 0 or i == index for i in range(4)]})
+        self.version+=1
+
+    def isolate(self,index):
+        pcm=self.pcm_for(index)
+        mix=self.data if self.bus==-1 else self.separated[-1][0]
+        def segment(a,b):
+            return lambda p,s,wait=True:self.report(round(a+(b-a)*p/100),s,wait)
+        mode=mix["mode"] if mix["mode"]!="Fast" else "Balanced"
+        data=analysis.analyze(pcm,mode,segment(0,53),self.device)
+        # Retain the project's timing for MIDI alignment in the DAW.
+        for key in ("bpm","meter","offset","beatConfidence","meterConfidence"):
+            data[key]=mix[key]
+        data["title"]=mix["title"]
+        parts={"poly":self.convert("poly",pcm,self.key,True,segment(54,89 if index==2 else 98))}
+        if index==2:
+            hits=spectrum.percussion(pcm,self.report)
+            if hits:
+                parts["drums"]=dict(notes=hits,engine="DSP · GM")
+        self.report(99,"Ghép nốt MIDI")
+        with self.lock:
+            self.separated[index]=(data,parts,deepcopy(data),[])
+            self.choose_bus(index)
+
 
     def capture(self,command,device):
         with self.lock:
@@ -91,13 +135,16 @@ class Studio:
         return dict(engine=engine,notes=notes)
 
     def remember(self,d):
-        if not self.voice:
+        if not self.voice and self.bus==-1:
             self.db.put(self.key,self.path,d)
 
     def selection(self,arg):
-        if not self.data or arg.get("revision")!=self.revision:
+        if not self.data or arg.get("revision")!=self.revision or arg.get("bus",-1)!=self.bus:
             raise ValueError("Chọn bài nhạc trước.")
-        return clip.select(self.data,self.parts,arg["source"],arg.get("tracks",[]),self.delta)
+        groups=clip.select(self.data,self.parts,arg["source"],arg.get("tracks",[]),self.delta)
+        if self.bus>=0:
+            groups=[(stems.NAMES[self.bus]+" - "+name,notes) for name,notes in groups]
+        return groups
 
     def report(self,p,stage,wait=True):
         self.progress=p
@@ -130,13 +177,16 @@ class Studio:
         try:
             start=time.perf_counter()
             tmp.mkdir()
+            if task=="isolate":
+                self.isolate(path)
+                return
             if task in ("poly","hum"):
                 if not self.data:
                     raise ValueError("Chọn bài nhạc trước.")
-                part=self.convert(task,self.player.pcm,self.key,self.voice,self.report)
+                part=self.convert(task,self.pcm_for(self.bus),self.key,self.voice or self.bus>=0,self.report)
                 self.report(99,"Ghép nốt MIDI")
                 with self.lock:
-                    if not self.voice:
+                    if not self.voice and self.bus==-1:
                         self.db.notes(self.key,task,part)
                     self.parts[task]=part
                     self.player.listen_to(None)
@@ -155,7 +205,10 @@ class Studio:
                 else:
                     result=stems.separate(self.player.pcm,tmp,self.data["melody"],self.report)
                 self.report(99,"Ghép các kênh")
-                with self.player.lock:
+                with self.lock, self.player.lock:
+                    self.choose_bus(-1)
+                    self.separated.clear()
+                    self.stem_version+=1
                     self.player.stems=result
                     self.stem_name="Hybrid Demucs" if task=="demucs" else "DSP"
                     self.player.rev+=1
@@ -197,6 +250,8 @@ class Studio:
             with self.lock:
                 if self.voice and self.path!=path:
                     self.path.unlink(missing_ok=True)
+                self.bus=-1
+                self.separated.clear()
                 self.voice=voice
                 self.parts=parts
                 self.original=deepcopy(d) if voice else None
@@ -219,7 +274,7 @@ class Studio:
         finally:
             if task=="voice" and path and Path(path).resolve()!=self.path:
                 Path(path).unlink(missing_ok=True)
-            if task in ("refine","poly","hum") or self.abort.is_set():
+            if task in ("refine","poly","hum","isolate") or self.abort.is_set():
                 self.discard(tmp)
             self.busy=False
             self.stage=""
@@ -266,8 +321,11 @@ class Studio:
             if d:
                 d={**d,"id":self.key,"revision":self.revision,"shift":self.delta,"stems":self.stem_name if self.player.stems else "",
                    "demucs":stems.installed(),"canUndo":bool(self.undo)}
-                d["voice"]=self.voice
-                d["midi"]={kind:{"engine":part["engine"],"notes":[[n["start"],n["end"],n["note"]+self.delta,n["velocity"]] for n in part["notes"]]}
+                d["voice"]=self.voice and self.bus==-1
+                d["bus"]=self.bus
+                d["stemVersion"]=self.stem_version
+                d["readyStems"]=sorted(i for i in [self.bus,*self.separated] if i>=0)
+                d["midi"]={kind:{"engine":part["engine"],"notes":[[n["start"],n["end"],n["note"]+(0 if kind=="drums" else self.delta),n["velocity"]] for n in part["notes"]]}
                            for kind,part in self.parts.items()}
                 d["monitor"]=self.player.monitor is not None
                 for c in d["chords"]:
@@ -293,7 +351,7 @@ class Studio:
                     raise ValueError("Không còn bước hoàn tác.")
                 d=self.undo[-1]
             elif a["op"]=="reset":
-                d=deepcopy(self.original) if self.voice else self.db.get(self.key,old["mode"],True)
+                d=deepcopy(self.original) if self.voice or self.bus>=0 else self.db.get(self.key,old["mode"],True)
                 d["title"]=old["title"]
             else:
                 d=deepcopy(old)
@@ -321,6 +379,8 @@ class Studio:
             direct=kind=="MIDI" and "source" in a
             groups=self.selection(a) if direct else None
             d=theory.transpose(self.data,self.delta)
+            if self.bus>=0 and not direct:
+                d={**d,"title":d["title"]+" - "+stems.NAMES[self.bus]}
         label=(" - "+(groups[0][0] if len(groups)==1 else "Stems")) if direct else ""
         answer=self.window.create_file_dialog(webview.FileDialog.SAVE,directory=str(Path.home()/"Downloads"),
             save_filename=d["title"]+label+suffix,file_types=(f"{kind} (*{suffix})",))
@@ -363,12 +423,25 @@ class Studio:
         if cmd=="preferences":
             with self.lock:
                 return interface.preferences(a)
+        if cmd=="bus":
+            with self.lock:
+                if self.busy or self.capturing or a.get("revision")!=self.revision or not self.player.stems:
+                    raise ValueError("Hãy đợi phân tích xong.")
+                index=int(a["index"])
+                self.pcm_for(index)
+                if index==self.bus or index in self.separated:
+                    self.choose_bus(index)
+                    return self.view()
+                self.start(index,task="isolate")
+                return None
         if cmd=="waveform":
             with self.lock:
                 if self.revision!=a["revision"]:
                     return []
-                source=self.player.pcm
-            return interface.waveform(source,a["start"],a["end"],a["bins"])
+                if a.get("stemVersion",self.stem_version)!=self.stem_version:
+                    return []
+                source=self.pcm_for(int(a.get("bus",self.bus)))
+            return spectrum.columns(source,a["start"],a["end"],a["bins"],a.get("style","off"))
         if cmd=="state":
             with self.lock:
                 msg,self.message=self.message,""
@@ -399,6 +472,8 @@ class Studio:
                 if self.key==a:
                     self.data=None
                     self.key=""
+                    self.bus=-1
+                    self.separated.clear()
                     self.parts={}
                     self.undo=[]
                     self.player.load(None)
@@ -412,7 +487,10 @@ class Studio:
             if a in ("Auto","CUDA","CPU"):
                 self.device=a
         elif cmd in ("stems","demucs","refine"):
-            self.start(task=cmd)
+            with self.lock:
+                if not self.busy and self.bus>=0:
+                    self.choose_bus(-1)
+                self.start(task=cmd)
         elif cmd=="pause":
             self.go.set() if not self.go.is_set() else self.go.clear()
         elif cmd=="cancel":

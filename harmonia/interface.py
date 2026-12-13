@@ -10,8 +10,8 @@ def page():
     ui=ROOT/"ui"
     def read(name):
         return (ui/name).read_text(encoding="utf8")
-    scripts=["app.js","arrange.js","panels.js","midi.js","optics.js","controls.js","actions.js"]
-    styles=["app.css","optics.css","controls.css"]
+    scripts=["app.js","visual.js","arrange.js","panels.js","midi.js","optics.js","controls.js","actions.js"]
+    styles=["app.css","optics.css","controls.css","studio.css"]
     return read("index.html").replace("/*STYLE*/","\n".join(read(f) for f in styles)).replace(
         "/*APP*/","\n".join(read(f) for f in scripts))
 
@@ -29,6 +29,7 @@ def preferences(update=None):
             continue
         for k,value in source.items():
             if ((k=="language" and value in ("vi","en"))
+                or (k=="waveform" and value in ("off","color","multiband"))
                 or (k=="glass" and value in ("clear","smoked"))
                 or (k in ("first","rail") and isinstance(value,bool))
                 or (k=="last" and isinstance(value,str) and len(value)<=64)):

@@ -1,15 +1,15 @@
 /* Shared optical material. The native composition layer supplies the desktop. */
 :root{
- --wash:rgba(13,19,34,.43);--muted:#edf3fb;--quiet:#e7eef8;--lilac:#e5dbff;
+ --wash:rgba(22,22,22,.43);--muted:#f3f3f3;--quiet:#eeeeee;--lilac:#e3e3e3;
  --frame:38px;--header:58px;--transport:74px;
- --wave:rgba(8,12,24,.32);--curve:cubic-bezier(.22,1,.36,1);
- --glint:linear-gradient(137deg,#fff5dcdc 0%,#e0f4ff4d 16%,#fff1 32%,#ffffff08 58%,#a2d6ff43 91%,#daf5ffc2);
- --rim:inset 0 1px 1px #fff7, inset 1px 0 1px #ffdfc529, inset -1px -1px 1px #b8e6ff57, inset 0 -4px 8px #8bcbff0a;
- --edge:inset 0 1px 1px #fff9,inset 1px 0 1px #fff2d638,inset -1px -1px 1px #a8dbff54,inset 0 -4px 6px #dbf4ff0b,0 3px 6px #03071425;
- --raised:var(--rim),0 3px 6px #0206121c,0 13px 30px #02081930;
- --shine:linear-gradient(132deg,#edfbff13,transparent 32%,transparent 71%,#e3edff0c);
- --glass:var(--shine),rgba(233,244,255,.062);
- --frost:blur(18px) saturate(156%);
+ --wave:rgba(15,15,15,.32);--curve:cubic-bezier(.22,1,.36,1);
+ --glint:linear-gradient(137deg,#f4f4f4dc 0%,#f0f0f04d 16%,#fff1 32%,#ffffff08 58%,#cecece43 91%,#efefefc2);
+ --rim:inset 0 1px 1px #fff7, inset 1px 0 1px #e4e4e429, inset -1px -1px 1px #dddddd57, inset 0 -4px 8px #c2c2c20a;
+ --edge:inset 0 1px 1px #fff9,inset 1px 0 1px #f1f1f138,inset -1px -1px 1px #d3d3d354,inset 0 -4px 6px #efefef0b,0 3px 6px #08080825;
+ --raised:var(--rim),0 3px 6px #0707071c,0 13px 30px #09090930;
+ --shine:linear-gradient(132deg,#f8f8f813,transparent 32%,transparent 71%,#ededed0c);
+ --glass:var(--shine),rgba(244,244,244,.062);
+ --frost:blur(18px) saturate(0%);
 }
 body{grid-template-rows:var(--frame) minmax(0,1fr)}
 body.loaded{grid-template-rows:var(--frame) minmax(0,1fr) var(--transport)}
@@ -29,7 +29,7 @@ body:not(.railOpen) .brand button{display:none}
 #caption::before{height:17px;margin-right:6px;background:#ffffff2b}
 aside{padding-top:15px}
 .openFile,.record,.soft,.sourceWrap,#monitor,.song.active,#inspector .hear,#suggestions button{
- background:linear-gradient(149deg,#e7f4ff21,transparent 60%),#b7dfff0d
+ background:linear-gradient(149deg,#f2f2f221,transparent 60%),#d9d9d90d
 }
 header{padding:0 15px 0 19px;gap:14px}
 .title{align-content:center}
@@ -38,9 +38,9 @@ h1{font-size:1.25rem}
 #metadata small{margin:0;font-size:var(--small)}
 #saveMidi{min-height:37px}
 header,footer,#workspace,#arrange,#inspector,#voiceInspector{
- background-image:radial-gradient(ellipse at 2% 0%,rgb(var(--music-rgb,158 204 255) / .086),transparent 62%),var(--shine)
+ background-image:radial-gradient(ellipse at 2% 0%,rgb(255 255 255 / .086),transparent 62%),var(--shine)
 }
-footer{background-color:#e9f5ff16}
+footer{background-color:#f3f3f316}
 :is(aside,#chrome,header,#workspace,#arrange,#inspector,#voiceInspector,footer,.emptyBody,dialog,#toast,#job)::before{
  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:var(--glint);
  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude
@@ -49,7 +49,7 @@ button:not(.key,.remove,.shade,.railToggle),.scrub,.volume{position:relative}
 button{transition:transform .24s var(--curve),color .15s,background-color .14s,box-shadow .16s}
 button:active:enabled:not(.key,.remove,.shade){
  transform:scale(.97);transition-duration:.08s;
- box-shadow:inset 0 2px 1px #fff9,inset 0 0 12px #e8f9ff4d,inset 0 -1px 1px #b3dfff99
+ box-shadow:inset 0 2px 1px #fff9,inset 0 0 12px #f5f5f54d,inset 0 -1px 1px #d8d8d899
 }
 /* Only the current surface and its control repaint on pointer movement. */
 .catchlight:not(.bar)::after{
@@ -57,7 +57,7 @@ button:active:enabled:not(.key,.remove,.shade){
  background:radial-gradient(125px 68px at var(--mx) var(--my),#fff2,transparent)
 }
 :is(aside,#chrome,header,#workspace,#arrange,#inspector,#voiceInspector,footer,.emptyBody,dialog).catchlight::after{
- background:radial-gradient(275px 155px at var(--mx) var(--my),#d3efff0d,transparent)
+ background:radial-gradient(275px 155px at var(--mx) var(--my),#eaeaea0d,transparent)
 }
 :is(aside,#chrome,header,#workspace,#arrange,#inspector,#voiceInspector,footer,.emptyBody,dialog).catchlight::before{
  background:radial-gradient(185px at var(--mx) var(--my),#fff,transparent),var(--glint)
@@ -67,8 +67,8 @@ button:active:enabled:not(.key,.remove,.shade){
 :is(.tabs,.seg) button.active{transform:scale(1.038)}
 .droplet{
  position:absolute;pointer-events:none;top:3px;bottom:3px;border-radius:999px;
- background:linear-gradient(148deg,#fff3,transparent 44%,#e6f6ff16 84%,#c8f3ff33),rgb(var(--music-rgb,154 212 255) / .13);
- box-shadow:var(--edge),inset 2px 2px 2px #fff2,inset -1px -2px 2px #d3ebff24,0 4px 9px #0913213b
+ background:linear-gradient(148deg,#fff3,transparent 44%,#f3f3f316 84%,#e9e9e933),rgb(255 255 255 / .13);
+ box-shadow:var(--edge),inset 2px 2px 2px #fff2,inset -1px -2px 2px #e8e8e824,0 4px 9px #1212123b
 }
 dialog[open]{animation:none}
 @container lower (max-height:268px){
@@ -100,9 +100,9 @@ dialog[open]{animation:none}
 }
 :root[data-desktop=solid]{--frost:none}
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){
- :root{--glass:#273142;--frost:none;--raised:none}
- :is(aside,#chrome,header,#workspace,#arrange,#inspector,#voiceInspector,footer,.emptyBody,dialog,#toast,#job){background:#273142;outline:1px solid var(--rule)}
- .droplet{background:#414e62}
+ :root{--glass:#313131;--frost:none;--raised:none}
+ :is(aside,#chrome,header,#workspace,#arrange,#inspector,#voiceInspector,footer,.emptyBody,dialog,#toast,#job){background:#313131;outline:1px solid var(--rule)}
+ .droplet{background:#4d4d4d}
 }
 @media(prefers-reduced-motion:reduce){
  button,button svg{transition:none}

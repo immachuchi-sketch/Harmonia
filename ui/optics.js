@@ -77,7 +77,7 @@ const quietMotion=matchMedia("(prefers-reduced-motion:reduce)");
   const next=acquire(w,h,entry.opts);
   if(entry.map)entry.map.refs--;
   entry.map=next;entry.w=w;entry.h=h;
-  el.style.backdropFilter=`url("#${next.id}") saturate(1.28)`;
+  el.style.backdropFilter=`url("#${next.id}")`;
  }
  const observer=new ResizeObserver(entries=>{
   for(const {target} of entries){
@@ -109,16 +109,18 @@ function installDrop(track){
  const drop=document.createElement("span");drop.className="droplet";drop.setAttribute("aria-hidden","true");
  track.append(drop);
  window.liquidLens(drop,{scale:10,bevel:7,zoom:1.025});
- let x=0,width=0,slide,request=0;
+ let x=0,width=0,slide,request=0,previousButton;
  function place(){
   request=0;
   const btn=track.querySelector("button.active");if(!btn||!btn.offsetWidth)return;
   const next=btn.offsetLeft,w=btn.offsetWidth;
+  const switched=previousButton&&previousButton!==btn;
+  previousButton=btn;
   if(next===x&&w===width)return;
   const a=drop.getBoundingClientRect(),host=track.getBoundingClientRect();
   slide?.cancel();
   drop.style.left=next+"px";drop.style.width=w+"px";
-  if(width&&a.width&&next!==x&&!quietMotion.matches){
+  if(switched&&width&&a.width&&next!==x&&!quietMotion.matches){
    const start=a.left-host.left-next,sign=Math.sign(start);
    const amount=Math.min(1.2,1+Math.abs(start)/w*.16);
    const transform=(dx,sx,sy)=>`translate3d(${dx}px,0,0) scale(${sx},${sy})`;
@@ -133,6 +135,7 @@ function installDrop(track){
  }
  const queue=()=>{if(!request)request=requestAnimationFrame(place)};
  const size=new ResizeObserver(queue),active=new MutationObserver(queue);
+ size.observe(track);
  for(const button of track.querySelectorAll("button")){
   size.observe(button);
   active.observe(button,{attributeFilter:["class"]});

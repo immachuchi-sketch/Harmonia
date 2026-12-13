@@ -1,0 +1,75 @@
+/* Neutral film over Windows Acrylic. Only PCM spectrum data carries color. */
+:root{
+ --wash:rgba(255,255,255,.045);--ground:#0b0b0b66;--soft:#292929;--clip:#ffffff12;
+ --paper:#fff;--muted:#f1f1f1;--quiet:#ececec;--signal:#fff;--ink:#111;
+ --audio:#fff;--ice:#fff;--lilac:#ededed;--amber:#cecece;--sage:#929292;--danger:#fff;
+ --glass:var(--shine),rgba(255,255,255,.047);--frost:blur(18px);
+ --rule:#ffffff2d;--wave:#12121231;--hover:#ffffff22;--selected:#ffffff1b;
+ --rim:inset 0 1px 1px #fffa,inset 1px 0 1px #fff2,inset -1px -1px 1px #fff3,inset 0 -4px 8px #ffffff08;
+ --raised:var(--rim),0 3px 7px #0002,0 12px 36px #0002;
+ --glint:linear-gradient(135deg,#fffe,#ffffff25 24%,#ffffff06 48%,#ffffff30 94%,#fffa);
+}
+:root[data-glass=smoked],:root[data-desktop=solid]{
+ --wash:#0b0b0c;--frost:none;--glass:var(--shine),#171717;--wave:#0c0c0c;--muted:#d5d5d5;--quiet:#c7c7c7;
+ --raised:inset 0 1px #ffffff1f,0 6px 20px #0003;--glint:linear-gradient(142deg,#ffffff42,#ffffff0e 60%,#ffffff23);
+}
+:root[data-desktop=solid][data-glass=smoked]{--wash:#0b0b0c}
+body{text-shadow:0 1px 3px #0009,0 0 1px #0005}
+header,footer,#workspace,#arrange,#inspector,#voiceInspector{background:var(--glass)}
+:root[data-glass=smoked] :is(#chrome,header,footer,#library,#workspace,#arrange,#inspector,#voiceInspector){background:var(--glass)}
+#chrome .brand{font-weight:600}
+#chrome .brand svg{stroke:white}
+button.primary,#play,button.primary:hover:enabled,#play:hover:enabled,.track [data-solo].active,.track [data-mute].active,#monitor.active{
+ color:#0a0a0a;text-shadow:none;background:linear-gradient(165deg,#fff,#e6e6e6 72%,#fff);
+ box-shadow:inset 0 1px #fff,0 2px 5px #0003,0 0 0 1px #fff6
+}
+button.primary:hover:enabled,#play:hover:enabled{background:#fff;box-shadow:0 1px 8px #ffffff40}
+.droplet{background:linear-gradient(160deg,#fff,#e2e2e2);box-shadow:inset 0 1px 1px #fff,0 2px 5px #0003}
+.seg button.active,nav button[data-tab].active,nav button[data-tab].active svg,.seg button.active:hover:enabled,nav button[data-tab].active:hover:enabled{color:#111;text-shadow:none}
+#arrange{overflow:hidden}
+#wave,#wave:hover,#wave:active,.played,#timeline,#playedWave{background:transparent;box-shadow:none;border:0;border-radius:0}
+#arrange.catchlight::after{background:none}
+#tip{background:rgba(255,255,255,.87);color:#131313;text-shadow:none;box-shadow:inset 0 1px white,0 2px 7px #0002;border-radius:99px;padding:3px 10px;backdrop-filter:blur(9px)}
+#hoverLine,#cursor,#rollCursor{background:#fff;width:1px;box-shadow:0 0 2px #0006}
+#hoverLine{opacity:.8}
+#selection,.stemLoop{background:#ffffff1c;border-inline:1px solid #ffffffd9}
+#cursor:before{width:8px;left:-3.5px}
+#confidence i{background:#fff}
+#phrase{flex:1}
+.waveBar{gap:14px}
+.busPicker select{min-width:116px}
+#legend button:nth-child(2):before{background:var(--sage)}
+:is(#diagram,#voiceKeys) .key{background:linear-gradient(#aaa,#ccc 68%,#c0c0c0);text-shadow:none}
+:is(#diagram,#voiceKeys) .key.black{background:linear-gradient(110deg,#111,#343434,#151515)}
+:is(#diagram,#voiceKeys) .key.lit,:is(#diagram,#voiceKeys) .key.sounding{background:#f9f9f9;box-shadow:inset 0 -4px 0 #777}
+:is(#diagram,#voiceKeys) .key.root,#voiceKeys .key.root{background:#fff;box-shadow:inset 0 -4px 0 #111,inset 0 0 0 2px #fff}
+:is(#diagram,#voiceKeys) .key.root i{width:8px;height:8px;background:#111}
+:is(#diagram,#voiceKeys) button.key:hover{outline:2px solid #888;outline-offset:-2px}
+#function b,.record svg,#micCompact svg,#voiceName,#lang,.song.active svg,.track.off b{color:var(--paper)}
+#mixer:has(.track){min-height:0;flex:1;display:grid;grid-template-rows:34px repeat(4,minmax(38px,1fr));padding:0}
+.mixerHead{margin:0;justify-content:start;gap:12px}
+.mixerHead small{white-space:nowrap}
+.mixerHead .refine{margin:0 0 0 auto;font-size:var(--small);min-height:27px;padding:4px 11px}
+.track{display:grid;grid-template-columns:84px minmax(80px,1fr) 29px 29px 103px;gap:7px;padding:4px 0;border:0;border-top:1px solid #ffffff1e;min-height:0}
+.track b{font-size:var(--control);font-weight:530}
+.track.currentSource b{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.track button{min-width:0;min-height:27px;padding:5px;font-size:var(--small);font-weight:580}
+.track button[data-analyze]{color:var(--paper);border:none}
+.track .stemWave{min-width:0;min-height:0;height:100%;position:relative;overflow:hidden}
+.stemWave canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;outline-offset:-2px}
+.stemWave::after{content:"";position:absolute;top:0;bottom:0;left:min(var(--playhead,0%),calc(100% - 1px));width:1px;background:white;box-shadow:0 0 2px #0008;pointer-events:none}
+.stemLoop{position:absolute;inset-block:0;pointer-events:none}
+.track.off canvas{opacity:.52}
+dialog:has(#waveStyle){width:494px}
+:root[data-glass=smoked] :is(dialog,#job,#dialPopover,#toast){background:#202020}
+#stylePreview{display:block;width:100%;height:32px;margin:5px 0 2px}
+@container lower (max-width:955px){
+ .track{grid-template-columns:75px minmax(56px,1fr) 27px 27px 92px;gap:5px}
+ .mixerHead{gap:8px}
+ .mixerHead small{font-size:.69rem}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ body{background:#111}
+ #chrome,aside,header,footer,#workspace,#arrange,#inspector,#voiceInspector,dialog,#toast,#job,.emptyBody{background:#191919;backdrop-filter:none}
+ #tip{background:#fff;backdrop-filter:none}
+}

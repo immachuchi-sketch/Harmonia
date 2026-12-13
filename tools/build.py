@@ -39,10 +39,10 @@ for name in ["LICENSE","NOTICE"]:
 shutil.make_archive(str(out/"ThirdParty"),"zip",notices)
 logo=Image.new("RGBA",(256,256))
 draw=ImageDraw.Draw(logo)
-draw.rounded_rectangle((0,0,255,255),radius=50,fill="#162a49")
+draw.rounded_rectangle((0,0,255,255),radius=50,fill="#171717")
 for i,(a,b) in enumerate([(13,20),(6,24),(10,19),(4,22),(12,17)]):
     x=38+i*45
-    draw.rounded_rectangle((x-13,16+a*7,x+13,42+b*7),radius=13,fill="#96dcff")
+    draw.rounded_rectangle((x-13,16+a*7,x+13,42+b*7),radius=13,fill="#f9f9f9")
 icon=build/"harmonia.ico"
 logo.save(icon,format="ICO",sizes=[(n,n) for n in (16,24,32,48,64,128,256)])
 cmd=[sys.executable,"-m","PyInstaller","--noconfirm","--onefile","--windowed","--noupx",

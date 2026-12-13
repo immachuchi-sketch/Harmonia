@@ -12,14 +12,14 @@ Object.assign(strings,{
  saveMidi:["Lưu MIDI","Save MIDI"],saveHint:["Lưu nốt trong Piano roll (.mid) · Ctrl+S","Save the piano roll as .mid · Ctrl+S"],
  otherExport:["Xuất MIDI nhiều kênh, MusicXML và các định dạng khác","Export multitrack MIDI, MusicXML and other formats"],
  source:["Nguồn nốt để nghe và lưu MIDI","Note source for playback and MIDI export"],
- poly:["Audio → MIDI","Audio → MIDI"],hum:["Ngân nga → MIDI","Hum → MIDI"],arrangement:["Bản phối","Arrangement"],
+ drums:["Nhịp trống","Drum hits"],poly:["Audio → MIDI","Audio → MIDI"],hum:["Ngân nga → MIDI","Hum → MIDI"],arrangement:["Bản phối","Arrangement"],
  fullRoll:["Mở rộng Piano roll","Expand piano roll"],compact:["Thu gọn Piano roll","Collapse piano roll"],
  monitorShort:["Nghe MIDI","MIDI preview"],monitor:["Chuyển giữa âm gốc và nốt MIDI khi phát","Switch playback between the original audio and MIDI"],
  toAudio:["Nghe âm gốc","Hear original"],noNotes:["Chưa có nốt. Chọn nguồn khác hoặc thu lại rõ hơn.","No notes. Try another source or record a clearer take."],
  transcribing:["Đang nhận dạng nốt…","Detecting notes…"],midiBusy:["Đang chuẩn bị…","Preparing…"],
 });
 Object.assign(translations,{
- "Ghép nốt MIDI":"Assembling MIDI notes","Chế độ chuyển MIDI không hợp lệ.":"Invalid transcription mode.",
+ "Nhận dạng nhịp trống":"Detecting drum hits","Ghép nốt MIDI":"Assembling MIDI notes","Chế độ chuyển MIDI không hợp lệ.":"Invalid transcription mode.",
  "Chưa tìm thấy nốt. Thử bản thu rõ hơn hoặc chọn nguồn khác.":"No notes found. Try a clearer recording or another source.",
  "Nốt vượt giới hạn MIDI. Giảm mức dịch tông.":"Note out of MIDI range. Reduce transposition.",
  "Không chuyển được MIDI. Hãy chọn lại nguồn trong Piano roll.":"Could not convert to MIDI. Select the source again in the piano roll.",
@@ -34,7 +34,7 @@ const layerKeys=["chords","bass","melody"];
 let midiSource="arrangement",trackFlags=[true,true,true],monitoring=false,loadingSource="",midiSaving=false;
 let rollParts=[],noteTotal=0,activeGroups=[];
 function sourceOptions(){
- $("#source").innerHTML=["poly","hum","arrangement"].map(k=>`<option value="${k}">${tr(k)}</option>`).join("");
+ $("#source").innerHTML=(d?.midi.drums?["drums","poly","hum","arrangement"]:["poly","hum","arrangement"]).map(k=>`<option value="${k}">${tr(k)}</option>`).join("");
  $("#source").value=midiSource;
 }
 function setupRoll(){
@@ -72,7 +72,7 @@ function refreshMidi(){
  empty.hidden=!!noteTotal&&!loadingSource;
  empty.textContent=loadingSource?tr("transcribing"):tr("noNotes");
 }
-const clipArg=()=>({revision:d.revision,source:midiSource,tracks:activeGroups});
+const clipArg=()=>({revision:d.revision,bus:d.bus,source:midiSource,tracks:activeGroups});
 async function monitor(on,playNow=true){
  if(!d)return;
  const rev=d.revision;

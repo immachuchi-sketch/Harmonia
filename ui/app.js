@@ -183,25 +183,34 @@ function fillTrack(){
  if(!d)return;
  const song=songs.find(s=>s.id===d.id);
  $("#songName").textContent=d.title;$("#songName").title=d.title;
- $("#engine").textContent=[d.voice?tr("micTrack"):song?.practice?tr("sample"):song?.format,d.voice?tr("hum"):modeName(d.mode),message(d.voice?d.midi.hum?.engine||d.engine:d.engine)].filter(Boolean).join("  ·  ");
+ $("#engine").textContent=[d.stems?namesOfBuses()[d.bus+1]:"",d.voice?tr("micTrack"):song?.practice?tr("sample"):song?.format,d.voice?tr("hum"):modeName(d.mode),message(d.voice?d.midi.hum?.engine||d.engine:d.engine)].filter(Boolean).join("  ·  ");
  $("#metadata").innerHTML=[[tr("key"),d.key+" "+d.scale,d.keyConfidence],["BPM",d.bpm,d.beatConfidence],[tr("meter"),d.meter,d.meterConfidence]]
  .map(([k,x,c])=>`<span title="${k} · ${pct(c)}"><small>${k}</small>${x}</span>`).join("")+icon("pen",15);
  $("#duration").textContent=clock(d.duration);
  $("#switch").hidden=val("mode")===d.mode;$("#shift").value=d.shift;$("#undo").disabled=!d.canUndo;
  for(const el of [$("#timeline"),$("#notes")])el.setAttribute("aria-valuemax",d.duration);
- buildGrid();mixer();setupRoll();showTab(tab);
+ busControl();buildGrid();mixer();setupRoll();showTab(tab);
  lastBar=ci=-1;highlight(pos);redraw();
 }
 function receive(v){
  if(v.version<version)return;
  const fresh=d?.revision!==v.data?.revision;
+ const switched=!fresh&&d&&v.data&&d.bus!==v.data.bus;
  if(fresh){clearFeedback();expandRoll(false)}
  d=v.data;version=v.version;songs=v.songs;
  $("#empty").hidden=!!d;$("#studio").hidden=$("footer").hidden=!d;
  $("#switch").hidden=true;css(document.body,"loaded",!!d);
  renderList();
  if(!d){playing=false;$("#songName").textContent=$("#engine").textContent="";return}
+ if(switched){
+  clearFeedback();manualScroll=0;ci=lastBar=-1;
+  tab="roll";trackFlags=[true,true,true];loadingSource="";
+  midiSource=d.midi.drums?"drums":d.midi.poly?"poly":d.voice?"hum":"arrangement";
+  solo=[0,1,2,3].map(i=>i===d.bus);muted=[];
+  $("#bars").scrollTop=$("#inspector").scrollTop=0;
+ }
  if(fresh){
+  layers.clear();
   pos=left=0;rate=1;playing=false;ab=null;ci=-1;muted=[];solo=[];lastBar=-1;manualScroll=0;
   span=Math.min(36,d.duration);$("#pitch").value=0;$("#speed").value=1;$("#mode").value=d.mode;
   $("#bars").scrollTop=0;$("#inspector").scrollTop=0;tab="roll";

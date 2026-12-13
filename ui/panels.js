@@ -5,6 +5,7 @@ function showTab(k){
  for(const id of ["bars","roll","mixer"])$("#"+id).hidden=k!==id;
  syncInspector();if(d)timeline();
  if(k==="roll")pianoRoll();
+ if(k==="mixer")drawStems();
  if(k==="bars"){previousBeat=-1;followBar($(".bar.now"));cursor(pos)}
 }
 function mixer(){
@@ -16,11 +17,20 @@ function mixer(){
   <button data-act="stems" class="soft">${t("Tách nhanh bằng DSP","Fast DSP separation")}</button></div>
   ${d.demucs?"":`<p>${t("Cài Demucs để tách bằng AI.","Install Demucs to enable AI separation.")}</p>`}`;return;
  }
- el.innerHTML=`<div class="row mixerHead"><b>${d.stems}</b><small>${t("S nghe riêng, M tắt kênh","S for solo, M for mute")}</small></div>`+
- [t("Giọng hát","Vocals"),"Bass",t("Trống","Drums"),t("Nhạc cụ","Instruments")].map((s,i)=>`<div class="track">${icon("wave")}<span>${s}</span>
- <button data-solo="${i}" aria-label="${t("Nghe riêng","Solo")} ${s}">S</button><button data-mute="${i}" aria-label="${t("Tắt","Mute")} ${s}">M</button></div>`).join("")+
- `<button class="soft refine" data-act="refine">${t("Phân tích lại từ bass và nhạc cụ","Reanalyze bass and instruments")}</button>`;
- mixState();
+el.innerHTML=`<div class="row mixerHead"><b>${d.stems}</b><small>${t("Nhấp để tua · Kéo để lặp","Click to seek · Drag to loop")}</small>
+ <button class="soft refine" data-act="refine" ${busy?"disabled":""}>${t("Phân tích lại từ bass và nhạc cụ","Reanalyze bass and instruments")}</button></div>`+
+ namesOfBuses().slice(1).map((s,i)=>{
+  const selected=d.bus===i;
+  const title=d.readyStems.includes(i)?t("Mở nốt","Open notes"):t("Cảm âm","Analyze stem");
+  const label=t("Dạng sóng","Waveform")+" · "+s;
+  return `<div class="track ${selected?"currentSource":""}">
+   <b>${s}</b>
+   <div class="stemWave"><canvas data-bus="${i}" role="slider" tabindex="0" aria-label="${label}" aria-valuemin="0" aria-valuemax="${d.duration}"></canvas><i class="stemLoop" hidden></i></div>
+   <button data-solo="${i}" aria-label="${t("Nghe riêng","Solo")} ${s}" title="${t("Nghe riêng","Solo")} ${s}">S</button>
+   <button data-mute="${i}" aria-label="${t("Tắt","Mute")} ${s}" title="${t("Tắt","Mute")} ${s}">M</button>
+   <button class="soft" data-analyze="${i}" aria-label="${title} · ${s}" ${busy?"disabled":""}>${title}</button></div>`;
+ }).join("");
+ mixState();stemControls();
 }
 function mixState(){
  const gains=[0,1,2,3].map(k=>(!solo.some(Boolean)||!!solo[k])&&!muted[k]);
@@ -106,9 +116,11 @@ function applyLanguage(next){
 }
 async function system(){
  const s=await api("system"),root=document.documentElement;
- let savedGlass=root.dataset.glass||"clear";
+ let savedGlass=root.dataset.glass||"clear",savedWave=waveStyle;
  modal(tr("settings"),`<div class="twocol"><label>${t("Ngôn ngữ","Language")}<select id="locale"><option value="vi" ${lang==="vi"?"selected":""}>Tiếng Việt</option><option value="en" ${lang==="en"?"selected":""}>English</option></select></label>
- <label>${t("Chế độ kính","Glass mode")}<select id="glass"><option value="clear">${t("Kính trong","Clear Liquid")}</option><option value="smoked">${t("Kính khói","Smoked Glass")}</option></select></label></div>
+ <label>${t("Chế độ kính","Glass mode")}<select id="glass"><option value="clear">${t("Liquid Glass (Trong suốt)","Liquid Glass")}</option><option value="smoked">${t("Studio (Trắng / Đen)","Monochrome Studio")}</option></select></label></div>
+ <label>${t("Kiểu sóng nhạc","Waveform style")}<select id="waveStyle"><option value="off">Off</option><option value="color">Color map</option><option value="multiband">Multiband</option></select></label>
+ ${d?'<canvas aria-hidden="true" id="stylePreview"></canvas>':""}
  <p>${esc(s.cpu)}<br>${s.cores} ${t("luồng","threads")} · RAM ${s.ram} GB<br>${esc(message(s.gpu))}<br>${s.cuda?t("Đã cài môi trường CUDA","CUDA runtime installed"):t("Chưa cài môi trường CUDA","CUDA runtime unavailable")}</p>`+
  select(t("Xử lý AI trong phiên này","AI processor for this session"),"device",s.cuda?["Auto","CPU","CUDA"]:["Auto","CPU"],s.device)+
  `<p>${t("Auto dùng CUDA cho bài từ 3 phút nếu có. Thay đổi áp dụng cho lần phân tích mới. Chế độ Nhanh chỉ dùng DSP.","Auto uses CUDA for tracks over three minutes when available. Changes apply to new analyses. Fast mode uses DSP only.")}</p>
@@ -116,14 +128,17 @@ async function system(){
  async()=>{
   const language=val("locale"),glass=val("glass");
   await api("device",val("device"));
-  const saved=await prefs({language,glass});
+  const saved=await prefs({language,glass,waveform:val("waveStyle")});
+  savedWave=saved.waveform;
   root.dataset.glass=savedGlass=saved.glass;
   applyLanguage(saved.language);
  });
+ const style=$("#waveStyle");style.value=savedWave;style.onchange=()=>{setWaves(style.value);stylePreview()};
+ requestAnimationFrame(stylePreview);
  const tint=$("#glass");
  tint.value=savedGlass;
  tint.onchange=()=>{root.dataset.glass=tint.value};
- $("dialog").addEventListener("close",()=>{root.dataset.glass=savedGlass},{once:true});
+ $("dialog").addEventListener("close",()=>{root.dataset.glass=savedGlass;setWaves(savedWave)},{once:true});
 }
 async function history(){
  const rows=await api("history");

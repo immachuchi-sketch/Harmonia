@@ -22,10 +22,10 @@ def select(data,parts,source,tracks,shift=0):
                     events.append((item["start"],item["end"],int(note)+shift,88))
             if events:
                 groups.append((TRACKS[k][0],events))
-    elif source in ("poly","hum") and source in parts:
-        events=[(n["start"],n["end"],n["note"]+shift,n["velocity"]) for n in parts[source]["notes"]]
+    elif source in ("poly","hum","drums") and source in parts:
+        events=[(n["start"],n["end"],n["note"]+(0 if source=="drums" else shift),n["velocity"]) for n in parts[source]["notes"]]
         if events:
-            groups.append(("Voice" if source=="hum" else "Audio",events))
+            groups.append(("Percussion" if source=="drums" else "Voice" if source=="hum" else "Audio",events))
     if not groups:
         raise ValueError(NO_NOTES)
     if any(not 0<=entry[2]<=127 for _,events in groups for entry in events):
@@ -45,6 +45,8 @@ def write(path,data,groups):
         return max(0,round(t*PPQ*1000000/tempo))
     for ch,(title,notes) in enumerate(groups):
         track=mid.add_track(title) if mid.type else meta
+        if title.endswith("Percussion"):
+            ch=9
         events=[]
         last_on={}
         for start,end,note,velocity in sorted(notes):
