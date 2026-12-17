@@ -4,33 +4,65 @@ import csv,html,json
 import xml.etree.ElementTree as ET
 import mido
 from . import theory
+from .beatgrid import Grid
 from .analysis import bar_length
 
 PPQ=960
 EXT={"MIDI":".mid","MusicXML":".musicxml","JSON":".json","CSV":".csv","TXT":".txt","Chord Sheet":".html"}
 TRACKS={"chords":("Chords",0,0),"bass":("Bass",1,33),"melody":("Melody",2,73)}
 
+class MidiClock:
+    """Absolute beat positions are rounded once, never summed as tick deltas."""
+    def __init__(self,d):
+        g=self.grid=Grid(d)
+        # Older stand-alone callers without a project retain their full lead-in.
+        self.origin=g.offset if d.get("align_bar1") else 0
+        self.start=g.time_to_beat(self.origin)
+
+    def ticks(self,t):
+        return max(0,round((self.grid.time_to_beat(t)-self.start)*PPQ*4/self.grid.den))
+
+    def install(self,track):
+        # Merge the map with pre-existing SMF0 notes or SMF1 section markers.
+        g=self.grid
+        items=[(self.ticks(p["time"]),mido.MetaMessage("set_tempo",tempo=mido.bpm2tempo(p["bpm"])))
+               for p in g.parts]
+        items[0]=(0,items[0][1])
+        items.append((0,mido.MetaMessage("time_signature",numerator=g.n,denominator=g.den)))
+        items.append((self.ticks(g.offset),mido.MetaMessage("marker",text="Beat 1")))
+        now=0
+        for msg in track:
+            now+=msg.time
+            if msg.type!="track_name":
+                items.append((now,msg))
+        name=track.name
+        track.clear()
+        track.name=name
+        now=0
+        for tick,msg in sorted(items,key=lambda item:item[0]):
+            track.append(msg.copy(time=tick-now))
+            now=tick
+
 def midi(path,d,tracks):
     mid=mido.MidiFile(type=1,ticks_per_beat=PPQ)
-    tempo=mido.bpm2tempo(d["bpm"])
-    num,den=map(int,d["meter"].split("/"))
-    def ticks(t):
-        return round(mido.second2tick(t,PPQ,tempo))
+    clock=MidiClock(d)
+    ticks=clock.ticks
     meta=mid.add_track("Tempo")
-    meta.append(mido.MetaMessage("set_tempo",tempo=tempo))
-    meta.append(mido.MetaMessage("time_signature",numerator=num,denominator=den))
     last=0
     for s in d["sections"]:
         pos=ticks(s["start"])
         text=f'{s["label"]} | {s["key"]} {s["scale"]}'
         meta.append(mido.MetaMessage("marker",text=text.encode("ascii","replace").decode(),time=pos-last))
         last=pos
+    clock.install(meta)
     for k in tracks:
         name,ch,program=TRACKS[k]
         track=mid.add_track(name)
         track.append(mido.Message("program_change",channel=ch,program=program))
         events=[]
         for c in d[k]:
+            if c["end"]<=clock.origin:
+                continue
             a=ticks(c["start"])
             z=max(a+1,ticks(c["end"]))
             for n in (c["notes"] if k=="chords" else [c["note"]]):
@@ -141,7 +173,7 @@ def sheet(d):
     <style>body{{font:16px "Segoe UI",sans-serif;margin:6%}}main{{display:grid;grid-template-columns:repeat(4,1fr)}}
     div{{padding:12px;border-left:1px solid #888;border-top:1px solid #bbb;break-inside:avoid}}
     small{{display:block;color:#735196;height:24px}}b{{font-size:21px}}h1{{margin-bottom:6px}}</style>
-    <h1>{html.escape(d["title"])}</h1><p>{d["key"]} {d["scale"]} · {d["meter"]} · {d["bpm"]:g} BPM</p>
+    <h1>{html.escape(d["title"])}</h1><p>{d["key"]} {d["scale"]} · {d["meter"]} · {d["bpm"]:.3f} BPM</p>
     <main>{"".join(bars)}</main></html>"""
 
 def write(path,d,kind,tracks):

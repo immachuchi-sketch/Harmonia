@@ -1,35 +1,117 @@
 """Non-blocking transport with overlap crossfades for independent pitch/speed."""
+from collections import deque
+from .midi_tools import pulse
+from .beatgrid import sample_frame
+import os
 import threading
 import time
 import logging
 import numpy as np
-import sounddevice as sd
-from python_stretch import Signalsmith
-from . import SR
+sd=None  # An injected adapter is used by offline renders.
+from . import SR,core
 
 def stretch(audio,speed,pitch):
     if speed==1 and not pitch:
         return audio
+    from python_stretch import Signalsmith
     effect=Signalsmith.Stretch(4)
     effect.preset(2,SR,True)
     effect.setTransposeSemitones(pitch)
     effect.timeFactor=speed
     return effect.process(np.ascontiguousarray(audio.T,dtype=np.float32)).T.copy()
 
+# Fixed point source frames. A speed change never rounds away the sub-frame.
+UNIT=1_000_000
+SECOND=SR*UNIT
+
 class Player:
+    @property
+    def pos(self):
+        return self.phase/SECOND
+
+    @pos.setter
+    def pos(self,t):
+        self.phase=sample_frame(t)*UNIT
+
+    def clock(self):
+        """Only report frames actually submitted to the device. Where available
+        PortAudio's DAC timestamps locate the audible frame within those blocks.
+        """
+        with self.lock:
+            self._pull()
+            if self.playing and self.history and self.device is not None:
+                try:
+                    now=self.device.time
+                except (AttributeError,RuntimeError):
+                    return self.pos
+                for stamp,origin,rate,size in reversed(self.history):
+                    if now>=stamp:
+                        return (origin+min(size,int((now-stamp)*SR))*rate)/SECOND
+                return self.history[0][1]/SECOND
+            return self.pos
+
     def __init__(self):
         self.lock=threading.RLock()
         self.running=True
         self.volume=.74
         self.error=""
         self.preview=np.empty((0,2),"f")
+        self.worker=None
+        self.output=None
         self.load(None)
-        self.worker=threading.Thread(target=self._play,daemon=True)
-        self.worker.start()
+
+    def _pull(self):
+        if getattr(self,"output",None) and self.playing:
+            self.phase,self.playing,failed=self.output.state()
+            if failed:
+                self._fallback()
+
+    def _fallback(self):
+        self.output=None
+        self.native=False
+        if self.worker is None and self.running:
+            self.worker=threading.Thread(target=self._play,daemon=True)
+            self.worker.start()
+
+    def _device(self):
+        if self.output is None:
+            self.output=core.Output(os.getenv("HARMONIA_MUTED_CHECK")=="1")
+        self.output.volume(self.volume)
+        return self.output
+
+    def sync_native(self,restart=False):
+        if not getattr(self,"native",False):
+            return
+        if not self.playing:
+            if self.output:
+                self.output.pause()
+            return
+        try:
+            lo,hi,speed=self._bounds()
+            notes,paths=[],[]
+            if self.monitor is not None:
+                notes=self.monitor.events
+            elif self.stems and (self.remixed or any(g!=1 for g in self.gains)):
+                paths=[(v.filename,g) for v,g in zip(self.stems,self.gains) if g]
+            else:
+                paths=[(self.pcm.filename,1.)]
+            grid,level=self.click if self.click else (None,0.)
+            restart=restart or self.output is None
+            self._device().configure(paths,notes,lo,hi,bool(self.loop),speed,self.pitch,
+                                     grid.native if grid else None,level,self.phase if restart else None)
+        except Exception:
+            logging.exception("Native audio unavailable, switching to PortAudio")
+            self._fallback()
 
     def load(self,pcm):
         with self.lock:
+            self.output=None
+            self.native=bool(core and sd is None and hasattr(self,"worker") and self.worker is None)
             self.playing=False
+            self.history=deque(maxlen=160)
+            self.device=None
+            self.queue=deque()
+            self.click=None
             self.pcm=pcm
             self.monitor=None
             self.preview=np.empty((0,2),"f")
@@ -39,27 +121,36 @@ class Player:
             self.loop=None
             self.stems=[]
             self.gains=[1]*4
+            self.remixed=False
             self.rev=getattr(self,"rev",0)+1
+            if hasattr(self,"worker") and self.running and (not self.native or
+                    (pcm is not None and not isinstance(pcm,np.memmap))):
+                self._fallback()
 
     def listen_to(self,monitor):
         with self.lock:
+            self._pull()
             self.monitor=monitor
             self.rev+=1
+            self.sync_native()
 
     def control(self,p):
         with self.lock:
+            self._pull()
             if "volume" in p:
                 self.volume=max(0,min(1,float(p["volume"])))
             if self.pcm is not None:
                 end=len(self.pcm)/SR
+                if set(p)&{"seek","loop","playing"}:
+                    self.history.clear()
                 if "seek" in p:
                     self.pos=max(0,min(end,float(p["seek"])))
                 if "speed" in p:
-                    self.speed=max(.5,min(1.75,float(p["speed"])))
+                    self.speed=round(max(.5,min(1.75,float(p["speed"]))),6)
                 if "pitch" in p:
                     self.pitch=max(-12,min(12,int(p["pitch"])))
-                if "gains" in p and len(p["gains"])==4:
-                    self.gains=list(map(bool,p["gains"]))
+                if "gains" in p and len(p["gains"])==len(self.stems):
+                    self.gains=[min(1.5,max(0.,float(v))) for v in p["gains"]]
                 if "loop" in p:
                     ab=p["loop"]
                     if ab and not (0<=ab[0]<ab[1]-.08 and ab[1]<=end):
@@ -69,15 +160,28 @@ class Player:
                     self.playing=bool(p["playing"])
                     if self.playing and self.pos>=end:
                         self.pos=0
-                if self.loop and not self.loop[0]<=self.pos<self.loop[1]:
+                if self.pos>=end and not self.loop and "seek" in p:
+                    self.playing=False
+                if self.loop and not sample_frame(self.loop[0])<=self.phase/UNIT<sample_frame(self.loop[1]):
                     self.pos=self.loop[0]
                 if set(p)-{"volume"}:
                     self.rev+=1
+                    self.sync_native(bool(set(p)&{"playing","seek","loop"}))
+                elif self.output:
+                    self.output.volume(self.volume)
             return self.state()
 
     def listen(self,notes,instrument):
         if not notes or len(notes)>16:
             return
+        with self.lock:
+            if self.native:
+                try:
+                    self._device().audition(notes,instrument=="Synth")
+                    return
+                except Exception:
+                    logging.exception("Native preview")
+                    self._fallback()
         t=np.arange(int(SR*1.8))/SR
         sound=np.zeros_like(t)
         for note in notes:
@@ -99,95 +203,150 @@ class Player:
     def state(self):
         with self.lock:
             err,self.error=self.error,""
-            return dict(pos=self.pos,playing=self.playing,speed=self.speed,error=err)
+            return dict(pos=self.clock(),playing=self.playing,speed=self.speed,error=err)
 
-    def _render(self):
+    def _render(self,phase=None):
         with self.lock:
             rev=self.rev
-            pos=round(self.pos*SR)
+            phase=self.phase if phase is None else phase
+            pos=phase//UNIT
             pcm=self.pcm
             speed,pitch=self.speed,self.pitch
-            stems,gains=self.stems,self.gains
+            stems,gains,remixed=self.stems,self.gains,self.remixed
             monitor=self.monitor
-            if not self.playing or pcm is None:
+            if not self.playing or pcm is None or pos>=len(pcm):
                 return rev,None
-            stop=round(self.loop[1]*SR) if self.loop else len(pcm)
+            stop=sample_frame(self.loop[1]) if self.loop else len(pcm)
         raw=speed==1 and pitch==0
         pad=0 if raw else SR//7
         left=max(0,pos-pad)
         right=min(len(pcm),stop+pad,pos+round(speed*SR*.7)+pad)
         if monitor is not None:
             x=monitor.render(left,right)
-        elif stems and not all(gains):
+        elif stems and (remixed or any(g!=1 for g in gains)):
             x=np.zeros((right-left,2),"f")
             for stem,g in zip(stems,gains):
                 if g:
-                    x+=stem[left:right]
+                    x+=stem[left:right]*g
         else:
             x=pcm[left:right]
         buf=stretch(x,speed,pitch)
-        start=round((pos-left)/speed)
-        return rev,buf[start:start+max(1,min(round(.7*SR),round((stop-pos)/speed)))]
+        start=round((phase/UNIT-left)/speed)
+        rate=round(speed*UNIT)
+        size=min(round(.7*SR),-((phase-stop*UNIT)//rate))
+        block=buf[start:start+size]
+        if len(block)<size:
+            block=np.pad(block,((0,size-len(block)),(0,0)))
+        return rev,block
+
+    def _bounds(self):
+        a,b=self.loop if self.loop else (0,len(self.pcm)/SR)
+        return sample_frame(a)*UNIT,sample_frame(b)*UNIT,round(self.speed*UNIT)
+
+    def _produce(self):
+        # Expensive DSP is kept off the audio thread. A revision invalidates
+        # lookahead only, never advances the committed playback cursor.
+        with self.lock:
+            if self.queue and self.queue[0][0]!=self.rev:
+                self.queue.clear()
+            if not self.playing or len(self.queue)>=3:
+                return False
+            lo,hi,rate=self._bounds()
+            phase=self.queue[-1][3] if self.queue else self.phase
+            tail=self.queue[-1][4] if self.queue else None
+            if phase>=hi:
+                return False
+            expected=self.rev
+            transform=self.speed!=1 or self.pitch
+            loop=self.loop
+        rev,block=self._render(phase)
+        if expected!=rev or block is None or not len(block):
+            return False
+        if tail is not None:
+            n=min(len(tail),len(block))
+            fade=np.linspace(0,1,n,dtype="f")[:,None]
+            block[:n]=tail[:n]*(1-fade)+block[:n]*fade
+        tail=None
+        if transform and len(block)==round(.7*SR) and phase+len(block)*rate<hi:
+            tail=block[-1102:].copy()
+            block=block[:-1102]
+        end=phase+len(block)*rate
+        if end>=hi:
+            end=lo+(end-hi) if loop else hi
+        with self.lock:
+            if self.playing and self.rev==rev and phase==(self.queue[-1][3] if self.queue else self.phase):
+                self.queue.append([rev,block,0,end,tail])
+        return True
+
+    def _output(self,out,frames,info,status):
+        """PortAudio callback. Sole transport writer, including loop wraps."""
+        out.fill(0)
+        done=0
+        with self.lock:
+            while done<frames and self.playing and self.queue:
+                rev,audio,index,end,_=self.queue[0]
+                if rev!=self.rev:
+                    break
+                n=min(len(audio)-index,frames-done)
+                buf=out[done:done+n]
+                buf[:]=audio[index:index+n]
+                rate=round(self.speed*UNIT)
+                if self.click:
+                    buf+=pulse(self.click,self.pos,n,rate/UNIT)
+                if info and info.outputBufferDacTime>0:
+                    self.history.append((info.outputBufferDacTime+done/SR,self.phase,rate,n))
+                done+=n
+                if index+n==len(audio):
+                    self.phase=end
+                    self.queue.popleft()
+                    if not self.loop and end>=len(self.pcm)*UNIT:
+                        self.playing=False
+                        self.rev+=1
+                else:
+                    self.phase+=n*rate
+                    self.queue[0][2]+=n
+            n=min(frames,len(self.preview))
+            if n:
+                out[:n]+=self.preview[:n]
+                self.preview=self.preview[n:]
+            out*=self.volume
+        np.clip(out,-1,1,out=out)
 
     def _play(self):
+        device=sd
+        if device is None:
+            import sounddevice as device
         stream=None
-        index=rev=-1
-        block=768
-        audio=None
-        tail=None
         try:
             while self.running:
                 if not self.playing and not len(self.preview):
                     if stream:
+                        self.device=None
+                        if hasattr(stream,"stop"):
+                            stream.stop()
                         stream.close()
                         stream=None
-                    time.sleep(.02)
+                    time.sleep(.01)
                     continue
                 try:
+                    worked=self._produce()
                     if stream is None:
-                        stream=sd.OutputStream(samplerate=SR,channels=2,dtype="float32",latency="low")
+                        stream=device.OutputStream(samplerate=SR,channels=2,dtype="float32",
+                                               latency="low",callback=self._output)
+                        self.device=stream
                         stream.start()
-                    if self.playing and (rev!=self.rev or audio is None or index>=len(audio)):
-                        prev=rev
-                        rev,audio=self._render()
-                        index=0
-                        if rev==prev and tail is not None and audio is not None:
-                            size=min(len(tail),len(audio))
-                            if size:
-                                fade=np.linspace(0,1,size,dtype="f")[:,None]
-                                audio[:size]=tail[:size]*(1-fade)+audio[:size]*fade
-                        tail=None
-                        if audio is not None and len(audio)==round(.7*SR) and (self.speed!=1 or self.pitch):
-                            tail=audio[-1102:].copy()
-                            audio=audio[:-1102]
-                    with self.lock:
-                        if self.playing and (rev!=self.rev or audio is None):
-                            continue
-                        n=min(block,len(audio)-index) if self.playing else block
-                        buf=np.zeros((max(1,n),2),"f")
-                        if self.playing:
-                            if n:
-                                buf[:n]=audio[index:index+n]
-                            index+=n
-                            self.pos+=n*self.speed/SR
-                            end=self.loop[1] if self.loop else len(self.pcm)/SR
-                            if self.pos>=end-1.1/SR or not n:
-                                if self.loop:
-                                    self.pos=self.loop[0]
-                                else:
-                                    self.pos=end
-                                    self.playing=False
-                                self.rev+=1
-                        n=min(len(self.preview),len(buf))
-                        if n:
-                            buf[:n]+=self.preview[:n]
-                            self.preview=self.preview[n:]
-                    stream.write(np.clip(buf*self.volume,-1,1))
+                    if not hasattr(type(stream),"time"):  # Blocking output adapter
+                        buf=np.empty((256,2),"f4")
+                        self._output(buf,len(buf),None,None)
+                        stream.write(buf)
+                    elif not worked:
+                        time.sleep(.002)
                 except Exception as e:
                     logging.exception("Playback")
                     self.error=str(e)
                     self.playing=False
                     self.preview=np.empty((0,2))
+                    self.device=None
                     if stream:
                         stream.close()
                         stream=None
@@ -198,5 +357,6 @@ class Player:
 
     def close(self):
         self.running=False
-        self.worker.join(timeout=2)
+        if self.worker:
+            self.worker.join(timeout=2)
         self.load(None)

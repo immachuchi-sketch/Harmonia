@@ -1,0 +1,130 @@
+/* Producer controls retain the same glass, type scale and focus treatment as the transport. */
+#caption #pinTop.active,#caption #miniWin.active,#timing button.active,#cleanMidi.active{background:var(--selected);color:white;text-shadow:none}
+#caption #miniWin{margin-right:8px}
+#engine{max-width:42vw}
+#timing button,#pack{display:flex;justify-content:center;align-items:center;gap:5px;min-height:27px;padding:2px 7px;font-size:var(--small);white-space:nowrap}
+#timing button{width:30px}
+#timing #beatMenu{width:19px;padding:0 4px 0 0}
+#timing #beatMenu svg{width:12px}
+#pack{padding-inline:11px}
+#arrange .waveBar .actions{flex:none}
+#workspace nav{gap:5px}
+#workspace #cleanMidi{width:28px;min-width:28px;height:28px;min-height:28px}
+#workspace .midiRow{gap:7px}
+#producePop{position:fixed;inset:auto;margin:0;width:305px;border:1px solid var(--rule);border-radius:18px;background:var(--popover);color:var(--paper);box-shadow:var(--raised),0 20px 48px #0007;padding:17px;font-size:var(--control)}
+#producePop:popover-open{display:grid;gap:13px}
+#producePop label,.uvFoot,.deep,.uvSource,.uvFields,.modelRow,.modelChecks,.uvOutputs,.sysIn{display:flex;align-items:center;gap:9px}
+.popTitle{font-weight:600;border-bottom:1px solid var(--rule);padding-bottom:10px}
+#producePop label{justify-content:space-between}
+#producePop input{width:100%}
+#producePop .deep button{min-height:31px;font-size:var(--small);display:flex;align-items:center;gap:3px;padding:5px 9px}
+#producePop .deep{justify-content:space-between;gap:4px}
+[data-out]{cursor:grab;touch-action:none}
+[data-out]:active{cursor:grabbing}
+[data-out] svg{pointer-events:none}
+[data-out=wav]::before,[data-out=stem]::before{content:"";width:5px;height:12px;background:radial-gradient(circle,#fff9 1px,transparent 1.1px) 0 0 / 3px 4px;flex:none}
+.track [data-out=wav],.track [data-out=stem]{gap:2px;padding-inline:0}
+.track.focusedRow{background:#fff1}
+.deep,.uvOutputs,.modelChecks{flex-wrap:wrap;gap:9px 20px}
+.deep label,.uvOutputs label,.modelChecks label{display:inline-flex;gap:7px;align-items:center;cursor:pointer;white-space:nowrap}
+.deep,.uvOutputs label,.modelChecks label,.uvSource{font-size:var(--control)}
+.deep input,.uvOutputs input,.modelChecks input{margin:0;accent-color:white;width:15px;height:15px}
+#mixer{overflow:auto}
+.splitOptions label{min-width:0}
+.splitOptions select{width:100%;min-width:0}
+.splitOptions label:first-of-type,.splitOptions label:last-of-type{flex:1.24}
+dialog:has(.splitUI){width:min(880px,90vw)}
+#fields .deep label{display:flex;align-items:center}
+#fields .splitOptions label{display:grid;flex-basis:0}
+#fields .splitOptions button{flex:none}
+#uvr{min-height:0;flex:1;display:grid;grid-template-columns:clamp(156px,16vw,210px) minmax(0,1fr);padding-top:5px;gap:20px}
+.uvrOpen #arrange #timeAxis #wave{height:clamp(106px,15vh,160px)}
+.uvSide,.uvConfig{display:flex;flex-direction:column;min-height:0;min-width:0}
+.uvSide{gap:5px;padding:5px 14px 0 0;border-right:1px solid var(--rule)}
+.uvSide b{font-size:1.04rem;font-weight:600;letter-spacing:-.018em;margin:0 10px 10px}
+.uvSide button,#uvLog,.uvFoot button,.filters button,.modelRow button,.verified{display:flex;align-items:center;gap:9px;white-space:nowrap;min-height:31px;font-size:var(--control);padding:6px 12px}
+.uvSide button{justify-content:start}
+.uvSide button[aria-pressed=true]{background:var(--selected);color:white}
+.uvSide small{margin:auto 0 5px 11px;color:var(--muted);font-size:var(--small)}
+.uvMain{flex:1;min-height:0;overflow:auto;padding:3px 8px 4px 0;scrollbar-width:thin}
+.uvFields{gap:10px;align-items:end;flex-wrap:wrap}
+.uvFields label{display:grid;gap:6px;flex:auto;color:var(--muted);font-size:var(--small);min-width:0}
+.uvFields .grow{flex:4}
+.uvFields select,.uvFields input,#producePop select{color:white;font-size:var(--control);padding:6px 10px;border:1px solid var(--rule);background:#ffffff0b;border-radius:10px;min-height:32px;width:100%;min-width:0}
+#producePop select{width:110px}
+.uvFields option,.uvFields optgroup,#producePop option,.splitUI option{background:#232323;color:white}
+.uvFields.filters{align-items:center}
+.filters label{flex:none;width:25%}
+.filters input{flex:1;min-width:130px}
+.uvOutputs{padding:0;margin:15px 0 8px;border:0}
+.uvOutputs legend{font-size:var(--small);color:var(--muted);padding:0 0 9px}
+.uvSource{font-size:var(--small);color:var(--muted);overflow-wrap:anywhere;min-height:28px;margin-top:8px}
+.uvSource button{margin-left:auto;font-size:var(--small);white-space:nowrap;text-decoration:underline}
+.uvFoot{border-top:1px solid var(--rule);padding-top:10px;margin-top:5px;gap:8px}
+.uvFoot button{flex:none}
+#uvLog{margin-right:auto;padding:0 5px;min-width:0;flex-shrink:1;color:var(--muted);font-size:var(--small)}
+#uvLog span,.modelRow b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modelRow{min-height:39px;display:grid;grid-template-columns:minmax(0,1fr) 22% 128px 32px;border-bottom:1px solid var(--rule);font-size:var(--control)}
+.modelRow b{font-weight:500}
+.modelRow span{font-size:var(--small);color:var(--muted)}
+.modelRow .verified,.modelRow button{padding:2px 9px;justify-self:start;min-height:26px;gap:5px}
+.modelChecks{gap:11px 22px;border-bottom:1px solid var(--rule);padding:16px 0}
+.uvReport div{font-size:var(--control);line-height:1.8;overflow-wrap:anywhere}
+#job>div{min-width:0}
+#stage{display:inline-block;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+#percent{font-variant-numeric:tabular-nums}
+@container lower (max-height:290px){
+ .uvSide{gap:2px;padding-top:0}.uvSide b{margin-bottom:4px}.uvSide button{min-height:28px}
+ .uvFoot{padding-top:4px;margin-top:2px}.uvSource{margin-top:4px}
+}
+@media(max-width:1050px){
+ #pack{font-size:0;gap:0;padding-inline:6px}.tabs [data-tab]{padding-inline:10px}
+}
+@media(max-height:700px){
+ .uvrOpen .waveInfo{display:none}
+ .uvrOpen #arrange{padding-bottom:6px}
+}
+body.mini{--gap:7px;--transport:57px;--frame:33px;grid-template-columns:1fr;grid-template-rows:33px 1fr 57px;padding:7px;gap:7px}
+body.mini :is(aside,#lower,#arrange,#engine,#metadata,header button,.topButtons,#timing,.changes,.volume,.shade,.brand button){display:none!important}
+body.mini #chrome{grid-template-columns:1fr 1fr}
+body.mini main,body.mini footer{grid-column:1/-1;min-height:0}
+body.mini #studio{min-height:0;gap:0}
+body.mini header{background:var(--glass);min-height:0;flex:1;height:auto;padding-left:17px;border-radius:16px}
+body.mini footer{height:57px;min-height:0;display:flex;padding-inline:11px;gap:10px}
+body.mini .transport{gap:5px}
+body.mini .scrub{flex:1;min-width:0}
+body.mini #play{width:35px;height:35px;min-height:35px}
+body.mini #songName{font-size:1rem}
+body.mini #job{min-width:90%;bottom:58px;padding:8px}
+#miniChord,#miniTitle{display:none}
+body.mini .title{display:grid;grid-template-columns:1fr auto;width:100%;align-items:center;gap:4px}
+body.mini #miniChord{display:block;grid-column:2;grid-row:1/3;font-size:1.5rem;font-weight:550}
+body.mini #miniTitle{display:inline;grid-row:2;font-size:var(--small);color:var(--muted)}
+#linkedUVR{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left}
+#fields .uvSource button{margin:0;flex:none}
+#fields .uvSource{min-width:0;overflow:hidden}
+.uvFields:has([data-field=algorithm]){display:grid;grid-template-columns:minmax(116px,1.4fr) minmax(120px,1.16fr) minmax(140px,1.6fr) minmax(70px,.7fr) minmax(70px,.7fr) minmax(132px,1.3fr)}
+.uvFields select{padding-inline:6px}
+.modelChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(177px,1fr));gap:10px 14px}
+.modelChecks label{white-space:normal;min-width:0;line-height:1.3;font-size:var(--small)}
+.modelChecks input{flex:none}
+.uvOutputs{display:flex;gap:12px;margin:11px 0}
+.uvOutputs legend{float:left;padding:0 10px 0 0}
+@container lower (max-width:1000px){
+ .uvFields:has([data-field=algorithm]){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.uvSide{overflow-y:auto}
+.uvFoot button{font-size:var(--small)}
+.uvResult{display:flex;gap:8px;align-items:center;padding-top:8px}
+.uvResult button,.modelChecks button{display:flex;gap:4px;align-items:center;font-size:var(--small);min-height:27px;padding:4px 10px}
+.uvResult select{max-width:200px;padding:6px 10px;background:#ffffff0b;border:1px solid var(--rule);border-radius:10px}
+.uvResult option{background:#202020}
+.uvReport{max-height:280px;overflow:auto}
+.uvMain .modelChecks button{justify-self:start}
+.modelChecks label input{accent-color:white}
+#uvr:has(.uvResult) .uvFoot{padding-top:6px}
+.uvFields select{font-size:var(--small)}
+@container lower (max-height:260px){
+ .uvResult{gap:3px;padding-top:3px}
+ .uvResult button{padding:2px 6px}
+}

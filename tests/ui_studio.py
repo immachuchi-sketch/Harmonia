@@ -11,14 +11,35 @@ from tests.ui_midi import read_notes, SilentOutput, screenshot
 
 
 def run(base):
+    if os.getenv('STUDIO_POLISH') == 'native':
+        from tests.ui_native import run as native_check
+        return native_check(base)
     home = base / "library"
     home.mkdir(parents=True)
     os.environ["HARMONIA_HOME"] = str(home)
+    wave_db = os.getenv("STUDIO_WAVE_DB")
+    if wave_db:
+        import sqlite3
+        import shutil
+        os.environ["HARMONIA_MUTED_CHECK"] = "1"
+        local = home / "library.sqlite3"
+        shutil.copyfile(wave_db, local)
+        with sqlite3.connect(local) as db:
+            song = db.execute("SELECT id FROM songs ORDER BY changed DESC LIMIT 1").fetchone()[0]
+        db.close()
+        (home / "interface.json").write_text(json.dumps({"last": song, "first": False, "waveform": "color"}))
     import webview
     import main
     from harmonia import playback, HOME
     assert HOME == home
-    playback.sd = SimpleNamespace(OutputStream=SilentOutput)
+    if os.getenv("STUDIO_SYNC")=="device":
+        if playback.core:
+            os.environ["HARMONIA_MUTED_CHECK"]="1"
+        else:
+            from tests.ui_sync import muted_device
+            playback.sd=SimpleNamespace(OutputStream=muted_device)
+    else:
+        playback.sd = SimpleNamespace(OutputStream=SilentOutput)
     report = base / "ui.txt"
 
     def record(value):
@@ -78,6 +99,60 @@ def run(base):
         try:
             expect("typeof d!=='undefined' && d?.chords.length && !busy && detail?.length", 50)
             assert js("waveStyle==='color'")
+            if os.getenv("STUDIO_UVR6"):
+                from tests.ui_uvr6 import exercise
+                exercise(base,w,js,click,change,expect,snap,record)
+                record("OK")
+                return
+            if wave_db:
+                # Cover first open, whole-song fit, a temporary empty reply and all renderers.
+                expect("d.bus===-1 && d.peaks?.length && wholeData?.[0]?.length===4")
+                js("displayView([0,d.duration]);seek(Math.min(21,d.duration*.25));void 0")
+                expect("!pending && span===d.duration && winKey===waveKey(-1,0,d.duration,waveW) && detail?.length")
+                def coverage():
+                    return js("""['timeline','navWave','overview'].map(id=>{
+                        const c=document.getElementById(id),w=c.width,h=c.height;
+                        const y=Math.floor(h/2+(id==='timeline'?3*h/c.clientHeight:0));
+                        const a=c.getContext('2d').getImageData(0,y,w,1).data;
+                        let visible=0;
+                        for(let i=0;i<a.length;i+=4)
+                            if(a[i+3]>125 && Math.max(a[i],a[i+1],a[i+2])>130)visible++;
+                        return visible/w;
+                    })""")
+                js("""window.realApi=api;window.emptyReplies=0;
+                    api=(cmd,p)=>cmd==='waveform' && !window.emptyReplies++ ?
+                        Promise.resolve([]):window.realApi(cmd,p);void 0""")
+                for style,count in (("off",3),("multiband",6),("color",4)):
+                    js(f"setWaves('{style}');void 0")
+                    expect(f"detail?.[0]?.length==={count} && wholeData?.[0]?.length==={count} "
+                           "&& wholeData!==wavePreview() && detail.some(p=>p[0]>0)")
+                    ratios = coverage()
+                    record([style, ratios])
+                    assert min(ratios) > .1, ratios
+                    snap("wave-"+style)
+                js("api=window.realApi;void 0")
+                record("OK")
+                return
+            if os.getenv("STUDIO_SYNC"):
+                from tests.ui_sync import exercise
+                exercise(base,w,js,click,change,expect,snap,record)
+                record("OK")
+                return
+            if os.getenv("STUDIO_POLISH") == "layout":
+                from tests.ui_polish import exercise
+                exercise(w,js,click,expect,snap,record)
+                record("OK")
+                return
+            if os.getenv("STUDIO_PRODUCER"):
+                from tests.ui_producer import exercise
+                exercise(base,w,js,click,change,expect,snap,record)
+                record("OK")
+                return
+            if os.getenv("STUDIO_PLAYLIST"):
+                from tests.ui_playlist import exercise
+                exercise(base, os.getenv("STUDIO_PLAYLIST"), w, js, click, change, expect, snap, record)
+                record("OK")
+                return
             original = js("JSON.stringify(d.chords)")
             gpu = os.getenv("STUDIO_CUDA") == "1"
             demucs = os.getenv("STUDIO_DEMUCS") == "1"
@@ -182,6 +257,7 @@ def run(base):
     start=webview.start
     webview.start=lambda **kw:start(check,**kw)
     main.main()
+    assert not list(home.glob("session-*/**/*.raw")), "Leaked session audio"
     if not report.read_text(encoding="utf8").endswith("OK\n"):
         raise SystemExit(1)
 

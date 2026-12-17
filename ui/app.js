@@ -1,6 +1,7 @@
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const paths={
+ follow:"M12 3v18M2 12h7m-3-3 3 3-3 3m16-3h-7m3-3-3 3 3 3",
  plus:"M12 4v16M4 12h16",minus:"M4 12h16",close:"m6 6 12 12M6 18 18 6",history:"M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l3 2",
  cpu:"M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
  note:"M9 17V5l12-2v12M9 9l12-2M9 17a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0M21 15a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0",
@@ -80,6 +81,8 @@ const modeName=m=>modes.includes(m)?tr(["fast","balanced","high"][modes.indexOf(
 const roles={"Chưa xác định":"Unknown","Chủ âm":"Tonic","Tiền át":"Predominant","Thay thế chủ âm":"Tonic substitute","Hạ át":"Subdominant","Át":"Dominant","Dẫn âm":"Leading tone","Hạ dẫn âm":"Subtonic","Ngoài giọng":"Chromatic","Át phụ":"Secondary dominant","Đoạn chính":"Main section"};
 const localized=x=>lang==="en"?(roles[x]||x):x;
 const translations={
+ "Tệp hỏng hoặc không giải mã được âm thanh.":"The file is damaged or the audio cannot be decoded.",
+ "Phách 1":"Beat 1",
  "Chuẩn bị":"Preparing","Kiểm tra tệp":"Checking audio","Đọc âm thanh":"Decoding audio","Ước lượng giọng và nhịp":"Finding key and meter","Cấu trúc và đường giai điệu":"Mapping sections and melody","Tạo dạng sóng":"Building waveform",
  "Tách phổ hòa âm và bass":"Isolating harmony and bass","Giải mã chuỗi hợp âm":"Identifying chord changes","Tách stem":"Separating stems","Ghép các kênh":"Combining tracks","Lưu thư viện":"Saving to library","Ghép bass và nhạc cụ":"Mixing bass and instruments","Lưu bản chỉnh sửa":"Saving changes",
  "Đã mở từ bộ nhớ đệm":"Restored saved analysis","Đã hủy tác vụ":"Task canceled","Không thể xử lý.":"Could not process audio.",
@@ -87,7 +90,15 @@ const translations={
  "Tên đoạn không hợp lệ.":"Invalid section name.","Giọng không hợp lệ.":"Invalid key.",
  "Đặt con trỏ bên trong hợp âm, cách hai đầu ít nhất 50 ms.":"Place the cursor at least 50 ms inside both chord boundaries.",
  "Dùng tối đa 14 nốt MIDI từ 12 đến 115.":"Use up to 14 MIDI notes from 12 to 115.","Mốc chuyển phải nằm giữa hai hợp âm.":"Move the boundary between the two chords.",
- "Thao tác không hợp lệ.":"Invalid action.","Chọn tệp MP3, WAV, FLAC, M4A hoặc OGG có trên máy.":"Choose an available local MP3, WAV, FLAC, M4A or OGG.",
+ "Thao tác không hợp lệ.":"Invalid action.","Chọn tệp MP3, WAV, FLAC, M4A, OGG, MP4, MKV hoặc WebM.":"Choose an MP3, WAV, FLAC, M4A, OGG, MP4, MKV or WebM file.",
+ "Không tìm thấy tệp gốc. Hãy mở lại tệp ở vị trí mới.":"Original file missing. Open it again from its new location.",
+ "Bài hát không còn trong thư viện.":"This song is no longer in the library.",
+ "Không đọc được bản phân tích gốc.":"Could not read the original analysis.",
+ "Chọn một ô nhịp sau phách 1.":"Choose a bar after beat 1.",
+ "Nhịp không hợp lệ.":"Invalid meter.",
+ "Mốc phách 1 nằm ngoài bài.":"Beat 1 is outside the track.",
+ "Mốc tempo phải nằm trên phách riêng.":"Place each tempo marker on a separate beat.",
+ "Chọn một phách trống sau phách 1.":"Choose an unused beat after beat 1.",
  "Cần thêm dung lượng cho âm thanh tạm.":"Free some disk space for temporary audio.",
  "Mỗi tệp tối đa 60 phút. Hãy chia tệp dài thành các phần.":"Split the audio into files of up to 60 minutes.","Cần ít nhất 0,45 giây âm thanh.":"Use at least 0.45 seconds of audio.",
  "Chọn ít nhất một track có dữ liệu. Chord Sheet cần track hợp âm.":"Select a track with data. Chord Sheet requires chords.",
@@ -111,6 +122,8 @@ function message(s){
 function hint(el,text){el.title=text;el.setAttribute("aria-label",text)}
 function pressed(el,x){css(el,"active",x);el.setAttribute("aria-pressed",String(!!x))}
 function translate(){
+ $("#producePop").hidePopover();
+ renderTools();
  document.documentElement.lang=lang;
  frameState(document.documentElement.classList.contains('maximized'),document.documentElement.dataset.desktop||'solid');
  $$("[data-t]").forEach(el=>{
@@ -132,6 +145,7 @@ function clearFeedback(){
  for(const el of [$("#trackStatus"),$("#toast")]){el.hidden=true;el.textContent=""}
 }
 function trackStatus(text){
+ if(/^(Đã lưu |Saved )/.test(text)&&window.lgSaved)return window.lgSaved(text);
  clearFeedback();
  const el=$("#trackStatus");
  el.hidden=false;el.textContent=text;el.title=text;
@@ -168,28 +182,46 @@ function setRail(show){
 }
 function closeOverlay(){if(slim.matches)setRail(false)}
 slim.onchange=()=>setRail(!slim.matches&&rail);
+let visibleSongs=[],songRange="",lastQuery="";
 function renderList(){
  const q=val("search").trim().toLocaleLowerCase();
  $("#count").textContent=songs.length;
- $("#songs").innerHTML=songs.filter(s=>s.title.toLowerCase().includes(q)).map(s=>`
+ if(q!==lastQuery)$("#songs").scrollTop=0;
+ lastQuery=q;visibleSongs=q?songs.filter(s=>s.title.toLocaleLowerCase().includes(q)):songs;
+ songRange="";renderSongWindow();
+}
+function renderSongWindow(){
+ const el=$("#songs"),count=visibleSongs.length,step=60;
+ const height=el.clientHeight||520;
+ const top=clamp(el.scrollTop,0,Math.max(0,count*step-height));
+ const a=Math.max(0,Math.floor(top/step)-3),b=Math.min(count,Math.ceil((top+height)/step)+3);
+ if(songRange===a+"/"+b)return;
+ songRange=a+"/"+b;
+ const active=el.contains(document.activeElement)?document.activeElement.dataset:null;
+ const rows=visibleSongs.slice(a,b).map(s=>`
   <div class="song ${d?.id===s.id?"active":""}">
    <button data-open="${s.id}" title="${esc(s.title)}" ${d?.id===s.id?'aria-current="true"':""}>
     ${icon(d?.id===s.id?"wave":"note",18)}<span><b>${esc(s.title)}</b>
     <small>${s.practice?tr("sample"):esc(s.summary)}</small></span><time>${clock(s.duration)}</time>
    </button><button class="remove icon" data-del="${s.id}" aria-label="${tr("remove")} ${esc(s.title)}" title="${tr("remove")}">${icon("close",14)}</button>
-  </div>`).join("")||`<p class="noSongs">${q?tr("missing"):tr("none")}</p>`;
+  </div>`).join("");
+ el.innerHTML=count?`<div style="height:${a*step}px"></div>${rows}<div style="height:${(count-b)*step}px"></div>`:`<p class="noSongs">${lastQuery?tr("missing"):tr("none")}</p>`;
+ if(active)for(const key of ["open","del"])if(active[key])el.querySelector(`[data-${key}="${CSS.escape(active[key])}"]`)?.focus({preventScroll:true});
+ if(busy)for(const button of el.querySelectorAll("button"))button.disabled=true;
 }
+$("#songs").addEventListener("scroll",renderSongWindow,{passive:true});
+new ResizeObserver(renderSongWindow).observe($("#songs"));
 function fillTrack(){
  if(!d)return;
  const song=songs.find(s=>s.id===d.id);
  $("#songName").textContent=d.title;$("#songName").title=d.title;
  $("#engine").textContent=[d.stems?namesOfBuses()[d.bus+1]:"",d.voice?tr("micTrack"):song?.practice?tr("sample"):song?.format,d.voice?tr("hum"):modeName(d.mode),message(d.voice?d.midi.hum?.engine||d.engine:d.engine)].filter(Boolean).join("  ·  ");
- $("#metadata").innerHTML=[[tr("key"),d.key+" "+d.scale,d.keyConfidence],["BPM",d.bpm,d.beatConfidence],[tr("meter"),d.meter,d.meterConfidence]]
- .map(([k,x,c])=>`<span title="${k} · ${pct(c)}"><small>${k}</small>${x}</span>`).join("")+icon("pen",15);
+ $("#metadata").innerHTML=[[tr("key"),d.key+" "+d.scale,d.keyConfidence],["BPM",d.bpm.toFixed(3)+" BPM",d.beatConfidence],[tr("meter"),d.meter,d.meterConfidence]]
+ .map(([k,x,c])=>`<span title="${k} · ${pct(c)}">${x}</span>`).join("")+icon("pen",15);
  $("#duration").textContent=clock(d.duration);
  $("#switch").hidden=val("mode")===d.mode;$("#shift").value=d.shift;$("#undo").disabled=!d.canUndo;
  for(const el of [$("#timeline"),$("#notes")])el.setAttribute("aria-valuemax",d.duration);
- busControl();buildGrid();mixer();setupRoll();showTab(tab);
+ renderTools();syncProducer();renderCalibration();busControl();buildGrid();mixer();setupRoll();showTab(tab);
  lastBar=ci=-1;highlight(pos);redraw();
 }
 function receive(v){
@@ -197,16 +229,21 @@ function receive(v){
  const fresh=d?.revision!==v.data?.revision;
  const switched=!fresh&&d&&v.data&&d.bus!==v.data.bus;
  if(fresh){clearFeedback();expandRoll(false)}
+ const stemChanged=!fresh&&d&&v.data&&d.stemVersion!==v.data.stemVersion;
+ const resplit=stemChanged&&!v.data.cleaned.length;
+ const locked=lockedLoop(v.data,fresh);
  d=v.data;version=v.version;songs=v.songs;
+ if(fresh||resplit){levels=[];muted=[];solo=[];exportQueue=null}
  $("#empty").hidden=!!d;$("#studio").hidden=$("footer").hidden=!d;
  $("#switch").hidden=true;css(document.body,"loaded",!!d);
  renderList();
  if(!d){playing=false;$("#songName").textContent=$("#engine").textContent="";return}
+ if(resplit&&tab==="uvr6"&&d.stems.startsWith("UVR6 · "))tab="mixer";
  if(switched){
   clearFeedback();manualScroll=0;ci=lastBar=-1;
-  tab="roll";trackFlags=[true,true,true];loadingSource="";
+  if(!(tab==="mixer"&&(d.cleaned.length||resplit)&&d.bus===-1)&&!(stemChanged&&tab==="uvr"))tab="roll";trackFlags=[true,true,true];loadingSource="";
   midiSource=d.midi.drums?"drums":d.midi.poly?"poly":d.voice?"hum":"arrangement";
-  solo=[0,1,2,3].map(i=>i===d.bus);muted=[];
+  if(!stemChanged){solo=d.stemKeys.map((_,i)=>i===d.bus);muted=[]}
   $("#bars").scrollTop=$("#inspector").scrollTop=0;
  }
  if(fresh){
@@ -218,7 +255,9 @@ function receive(v){
   $("#help").hidden=false;$("#loopInfo").hidden=true;pressed($("#loop"),false);
   if(!d.voice)prefs({last:d.id,first:false});syncPlay();closeOverlay();
  }
- fillTrack();
+ fillTrack();window.refreshGlass?.();
+ if(locked)loop(locked).catch(error);
+ if(switched&&!stemChanged&&levels.length)control({gains:mixState()}).catch(error);
 }
 function syncPlay(){
  const el=$("#play");
@@ -227,3 +266,5 @@ function syncPlay(){
  }
  hint(el,tr(playing?"stop":"play"));
 }
+
+

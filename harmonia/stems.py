@@ -2,8 +2,6 @@
 import shutil
 import subprocess,time,os
 import numpy as np
-from scipy.signal import stft,istft
-from scipy.ndimage import median_filter, gaussian_filter1d
 from . import SR,ROOT,HOME
 from pathlib import Path
 
@@ -37,13 +35,17 @@ def demucs(pcm,folder,report):
                 raise RuntimeError("Hybrid Demucs · "+log.read()[-420:])
         finally:
             if p.poll() is None:
-                p.kill()
-                p.wait()
+                from .processes import stop_job
+                stop_job(p)
     return [np.memmap(folder/(str(i)+".raw"),"f4","r",shape=pcm.shape) for i in range(4)]
 
 NAMES=("Vocal","Bass","Drums","Instruments")
 
 def separate(pcm,folder,melody,report):
+    from scipy.signal import stft
+    from scipy.signal import istft
+    from scipy.ndimage import median_filter
+    from scipy.ndimage import gaussian_filter1d
     if shutil.disk_usage(folder).free < pcm.nbytes*4+128*2**20:
         raise OSError("Không đủ dung lượng tạm cho 4 stem.")
     dest=[np.memmap(folder/(str(i)+".raw"),"f4","w+",shape=pcm.shape) for i in range(4)]

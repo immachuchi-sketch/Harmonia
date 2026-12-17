@@ -6,7 +6,7 @@ import os
 import sys
 import winreg
 
-from .service import Bridge
+from .bridge import Bridge
 
 user = c.WinDLL("user32", use_last_error=True)
 dwm = c.WinDLL("dwmapi")
@@ -71,7 +71,7 @@ def material(hwnd, studio=False):
     if accent:
         accent.argtypes = [w.HWND, c.POINTER(Attribute)]
         for effect in ([4, 3] if enabled else [0]):
-            spec = Policy(effect, 0, 0x83010101, 0)
+            spec = Policy(effect, 0, 0x530C0A0A, 0)
             attr = Attribute(19, c.pointer(spec), c.sizeof(spec))
             if accent(hwnd, c.byref(attr)):
                 return {4: "acrylic", 3: "blur", 0: "solid"}[effect]
@@ -202,6 +202,27 @@ class DesktopBridge(Bridge):
             self._studio_mode = command == "studio"
             self._studio.window.native.BeginInvoke(Action(self._reapply))
             return
+        if command in ("pin","mini"):
+            from System import Action
+            from System.Drawing import Size, Rectangle
+            from System.Windows.Forms import FormWindowState, Screen
+            form=self._studio.window.native
+            def toggle():
+                if command=="pin":
+                    form.TopMost=not form.TopMost
+
+                elif not getattr(self,"_compact",None):
+                    state=form.WindowState
+                    form.WindowState=FormWindowState.Normal
+                    self._compact=(form.Bounds,form.MinimumSize,state)
+                    form.MinimumSize=Size(440,170)
+                    area=Screen.FromControl(form).WorkingArea
+                    form.Bounds=Rectangle(min(area.Right-530,form.Left),min(area.Bottom-190,form.Top),530,190)
+                else:
+                    form.Bounds,form.MinimumSize,form.WindowState=self._compact
+                    self._compact=None
+            form.BeginInvoke(Action(toggle))
+            return
         if command == "close":
             # Allow pywebview to dispatch its Promise result before disposing
             # the WebView. Keep the timer tied to this specific form.
@@ -240,6 +261,32 @@ class DesktopBridge(Bridge):
             self._studio.window.native.BeginInvoke(Action(gesture))
 
 
+def file_drop(path):
+    from System import Array, String
+    from System.Windows.Forms import DataObject, DataFormats
+    data=DataObject()
+    data.SetData(DataFormats.FileDrop,True,Array[String]([str(path)]))
+    return data
+
+
+def drag_file(window,path):
+    """WinForms produces a native OLE CF_HDROP data object on the STA thread."""
+    if hasattr(window, "drag_file"):
+        return window.drag_file(path)
+    from System import Action
+    from System.Windows.Forms import DragDropEffects
+    form=window.native
+    result=[]
+    def perform():
+        if form.IsDisposed or not user.GetAsyncKeyState(1)&0x8000:
+            return
+        data=file_drop(path)
+        user.ReleaseCapture()
+        result.append(form.DoDragDrop(data,DragDropEffects.Copy)!=getattr(DragDropEffects,"None"))
+    form.Invoke(Action(perform))
+    return bool(result and result[0])
+
+
 def create_window(studio, page, hidden=False):
     import webview
     os.environ["WEBVIEW2_DEFAULT_BACKGROUND_COLOR"] = "00000000"
@@ -247,6 +294,6 @@ def create_window(studio, page, hidden=False):
     window = webview.create_window("Harmonia", html=page, js_api=bridge, width=1360, height=870,
         min_size=(940, 650), frameless=True, easy_drag=False, shadow=False,
         background_color="#000000", hidden=hidden)
-    studio.window = window
+    bridge._bind(window)
     window.events.before_show += bridge._attach
     return window

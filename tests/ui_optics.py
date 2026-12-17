@@ -98,7 +98,7 @@ def run(base):
                   el.scrollWidth-el.clientWidth>1||el.scrollHeight-el.clientHeight>1})};
             })()""")
             log(state)
-            assert 36 <= state["height"] <= 40 and state["glass"] == "clear"
+            assert 36 <= state["height"] <= 40 and state["glass"] == "smoked"
             assert state["regions"] and len(state["buttons"]) == 3 and all(state["buttons"])
             assert not state["overflow"], state
 
@@ -195,7 +195,13 @@ def run(base):
             log(["reduced motion/transparency", reduced_motion, reduced_glass])
             snap("studio")
             layout()
+            # Test lens refraction on live glass, then restore the default studio.
+            if not reduced_glass:
+                js("document.documentElement.dataset.glass='clear'")
+                expect("document.documentElement.dataset.desktop!=='solid'")
             result = None if reduced_glass else displacement()
+            js("document.documentElement.dataset.glass='smoked'")
+            expect("document.documentElement.dataset.desktop==='solid'")
             glide(".tabs", "[data-tab=bars]")
             glide(".tabs", "[data-tab=roll]")
             glide(".seg", "[data-inst=Synth]")

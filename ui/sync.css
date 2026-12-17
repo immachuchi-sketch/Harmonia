@@ -1,0 +1,35 @@
+#gridMode{padding:0 10px;font-variant-numeric:tabular-nums}
+#gridMode.active,#anchorOne{background:#87dbff20;color:#a6e3ff}
+#metadata span:nth-child(2){cursor:ew-resize;touch-action:none;font-variant-numeric:tabular-nums}
+#calibrate{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;padding:1px 0 10px;color:var(--secondary);font-size:12px;font-variant-numeric:tabular-nums}
+#calibrate[hidden]{display:none}
+.syncCluster,.nudges,#calibrate label{display:flex;gap:4px;align-items:center;white-space:nowrap}
+#calibrate :is(button,select,label){min-height:26px;height:26px;font-size:12px;border-radius:7px;gap:5px;padding:0 7px;font-weight:520;line-height:1}
+#calibrate :is(select,button:not(#anchorOne)){background-color:var(--control-fill);color:var(--paper)}
+#calibrate select{appearance:auto;width:auto;padding-inline:6px}
+#calibrate label{cursor:pointer;padding-inline:5px}
+#calibrate input{appearance:auto;width:13px;height:13px;min-height:0;accent-color:#9cdeff;margin:0}
+#calibrate kbd{font:inherit;opacity:.6}
+#calibrate .nudges{gap:1px}
+#calibrate .nudges button{padding:0 6px;min-width:29px;border-radius:2px}
+#calibrate .nudges button:first-child{border-radius:7px 2px 2px 7px}
+#calibrate .nudges button:last-child{border-radius:2px 7px 7px 2px}
+#calibrate :is(button,select):not(:disabled):hover{background-color:#ffffff1a;color:#fff}
+#calibrate .alignToggle{margin-left:auto}
+#arrange:has(#gridMode.active) #timeline{cursor:crosshair}
+@media(max-height:800px){#arrange:has(#gridMode.active) #wave{height:clamp(106px,17vh,138px)}}
+@media(max-width:1180px){
+ #calibrate{gap:4px 7px}
+ #calibrate :is(button,select,label){font-size:11px;padding-inline:5px}
+ .syncCluster{gap:3px}
+}
+@media(max-height:680px){
+ #studio:has(#gridMode.active) #inspector{padding-bottom:1px}
+ #studio:has(#gridMode.active) .inspectTitle{height:35px}
+ #studio:has(#gridMode.active) #alternates{margin-top:2px}
+}
+#songs,#mixer{overflow-anchor:none}
+#songs .song{height:60px;margin:0;padding:1px 0}
+#songs .song>button:first-child{height:58px}
+#cursor,#rollCursor{will-change:transform}
+.played{will-change:clip-path}

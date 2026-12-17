@@ -1,0 +1,244 @@
+/* Once ready the shared canvas owns the entire lens. */
+[data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+[data-glass-ready] [data-glass-fallback] {
+  visibility: hidden !important;
+}
+
+/* Command nodes retain IDs for the audio editor. They never have a visual box. */
+.editor-command,
+.lg-ui[hidden] {
+  display: none !important;
+}
+:root {
+  color-scheme: dark;
+}
+.lg-ui,
+#studio .sourceWrap,
+#library .search,
+#library .selector,
+#workspace .tabs,
+#inspector .seg,
+#uvrEngine,
+footer .changes label,
+footer .transport,
+#studio .sixSearch,
+#studio .sixModel,
+#workspace .filters:has(.lg-finder) {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+#studio .sixModel.picked {
+  color: var(--paper);
+}
+.lg-ui [role='toolbar'] button {
+  color: inherit;
+}
+.lg-ui [role='toolbar'] button:is(:hover, [aria-pressed='true']):enabled {
+  color: #fff;
+}
+.lg-ui [role='toolbar'] button[aria-pressed='true'] svg {
+  stroke-width: 2.4;
+}
+.lg-ui [role='toolbar'] button[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lg-transport [role='toolbar'] button:nth-of-type(2) svg {
+  fill: currentColor;
+}
+.lg-window [role='toolbar'] button:last-of-type:hover svg {
+  color: #ff999c;
+}
+.lg-ui [role='toolbar'] button:focus-visible,
+.lg-ui [role='radio']:focus-visible,
+[data-glass-host]:focus-visible,
+[data-glass-host]:has(input:focus-visible) {
+  outline: 2px solid #b4d9ff;
+  outline-offset: -3px;
+  box-shadow: none;
+}
+[data-glass-popup]:not([data-glass-off]) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+[data-glass-popup] :is([role='listbox'], [role='menu'], [data-glass-list]) {
+  scrollbar-width: thin;
+  text-shadow: none;
+}
+[data-glass-popup][data-glass-tone='dark'] {
+  color: white;
+}
+[data-glass-popup][data-glass-tone='light'] {
+  color: #111;
+}
+#workspace .sixModel:focus-within,
+.song:is(:hover, :focus-within) {
+  box-shadow: none;
+}
+.song :is(button[data-open], button.remove),
+#legend button,
+#metadata,
+.brand > button,
+.railToggle {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.song:hover:not(.active) {
+  background: rgb(255 255 255 / 4%);
+}
+#suggestions .lg-suggest button {
+  font-size: 12px;
+  padding-inline: 7px;
+}
+#suggestions .lg-suggest {
+  max-width: calc(100% + 24px);
+  margin: -12px;
+  padding: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#suggestions .lg-suggest button {
+  min-width: 30px;
+}
+body.mini #caption {
+  gap: 6px;
+}
+#caption .lg-window {
+  white-space: nowrap;
+}
+
+/* Only draw the rim. The compositor supplies the interior, including
+   inside top-layer dialogs where a DOM snapshot has no useful backdrop. */
+:is(.lg-ui,.lg-dialog,.lg-tool-popup) [data-glass-host]:not([data-slot=segmented-control]) {
+  color: white;
+  border-width: 0;
+  background: transparent;
+  overflow: visible;
+  text-shadow: 0 1px 2px #000b, 0 0 3px #0007;
+}
+:is(.lg-ui,.lg-dialog,.lg-tool-popup) [data-glass-host]:not([data-glass-ready]):not([data-slot=segmented-control]) {
+  border-color: transparent;
+  backdrop-filter: none;
+  box-shadow: inset 0 1px 1px #ffffff82, inset 0 0 0 1px #ffffff26;
+}
+.lg-ui :is([data-slot=select-value], input, [role=toolbar] button),
+.lg-tabs [role=radio] {
+  color: white;
+  text-shadow: 0 1px 2px #000b, 0 0 3px #0007;
+}
+.lg-tabs [data-slot=segmented-control] {
+  overflow: visible;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #ffffff20;
+}
+/* The moving lens samples RGB without alpha. Keep the moving surface
+   dark enough for the white label as well as transparent at rest. */
+.lg-tabs .crystal-selection {
+  background: rgb(35 38 44 / 0.025);
+  box-shadow: inset 0 1px 1px #ffffff9c, inset 1px 0 1px #ffffff3d,
+    inset 0 -1px 1px #ffffff36, 0 2px 5px #0003;
+}
+.lg-tabs [role=radio]:not([aria-checked=true]):not(:hover) { opacity: 0.76; }
+.lg-ui [aria-pressed=true] svg { stroke-width: 2.3; }
+.lg-dialog .crystal-actions {
+  overflow: visible;
+  padding: 12px 4px;
+  margin: -2px -4px -8px;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.lg-dialog .crystal-actions > button { flex: 1 1 calc(50% - 7px); }
+.lg-dialog .crystal-actions > button:last-child, .lg-save button { font-weight: 650; }
+.lg-ui, #library :is(.railBase,.railTitle,.search,.selector), .track, .mixerHead,
+#fields .uvSource, .lg-tool-fields, .lg-dialog .twocol, #workspace nav {
+  overflow: visible;
+}
+#workspace #mixer {
+  margin: -12px;
+  padding: 12px 14px;
+  scroll-padding: 12px;
+}
+/* Align the scroll stops to the visible rows, not the oversized
+   transparent canvas that draws each lens. Keep the toolbar in the gutter. */
+#workspace #mixer:has(.track) {
+  container: mixer / size;
+  padding-block: 0;
+  scroll-padding-block: 64px 0;
+  scroll-snap-type: y mandatory;
+}
+#workspace .mixerHead {
+  top: 0;
+  height: 64px;
+  padding: 12px 0;
+  border-radius: 0;
+}
+#workspace #mixer .track {
+  min-height: 51px;
+  flex-basis: 51px;
+  margin-block: 0;
+  padding-block: 3px;
+  scroll-snap-align: end;
+}
+@container mixer (height >= 280px) {
+  #workspace #mixer .track:last-child {
+    margin-bottom: 12px;
+    scroll-margin-bottom: 12px;
+  }
+}
+@container mixer (height < 280px) {
+  #workspace #mixer .track { flex-basis: calc((100cqh - 64px) / 3); }
+}
+@container mixer (height < 226px) {
+  #workspace #mixer .track { flex-basis: calc((100cqh - 64px) / 2); }
+}
+@container mixer (height < 172px) {
+  #workspace #mixer .track { flex-basis: calc(100cqh - 64px); }
+}
+#library .railLine { margin-inline: 0; }
+#workspace .track > .lg-ui { overflow: visible; }
+/* Scrolling panes retain their viewport. Expand the gutter into the
+   existing panel padding so widths and waveform alignment stay fixed. */
+#workspace :is(.uvMain, .uvSide, .sixMethods, .sixOptions, #sixRows) {
+  scroll-padding: 14px;
+  overflow-x: hidden;
+}
+#workspace .uvMain {
+  margin: -9px -5px -8px -12px;
+  padding: 12px 13px 12px 12px;
+}
+#workspace :is(.uvSide, .sixMethods) {
+  margin: -12px 0 -12px -12px;
+  padding: 12px 14px 12px 12px;
+}
+#workspace .sixOptions {
+  margin: -12px -8px -12px 0;
+  padding: 12px 12px 12px 18px;
+}
+#workspace .sixBrowser, #workspace .sixSearch { overflow: visible; }
+#workspace #sixRows {
+  margin: -6px -5px -10px -10px;
+  padding: 10px 5px 10px 10px;
+}
+#workspace .sixSearch { position: relative; z-index: 1; }
+#workspace #sixRows .sixModel { overflow: visible; }
+.brand .lg-ui { margin-left:auto; }
+body:not(.railOpen) .brand .lg-ui, .railOpen :is(header, #empty) .lg-ui[data-control=rail],
+body.mini :is(.brand .lg-ui, .lg-ui[data-control=appearance], .lg-ui[data-control=rail]) {
+  display: none;
+}
+#empty .lg-ui[data-control=rail] { position:absolute; left:16px; top:10px; }
+.lg-range canvas, .lg-dial canvas, .lg-check canvas, .lg-toggle canvas {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.38));
+}
+.lg-finder input::placeholder { color:#d2d4da; }
+

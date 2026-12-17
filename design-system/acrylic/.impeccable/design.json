@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T17:31:11Z",
+  "title": "Design System: Harmonia 2.1 · Liquid Glass on Windows",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "displayName": "Ice blue",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0208 228.6)",
+          "oklch(26% 0.0402 228.6)",
+          "oklch(38% 0.0580 228.6)",
+          "oklch(49% 0.0699 228.6)",
+          "oklch(61% 0.0744 228.6)",
+          "oklch(72% 0.0677 228.6)",
+          "oklch(84% 0.0491 228.6)",
+          "oklch(95% 0.0164 228.6)"
+        ]
+      },
+      "audio": {
+        "displayName": "Lavender",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0270 292.1)",
+          "oklch(26% 0.0521 292.1)",
+          "oklch(38% 0.0753 292.1)",
+          "oklch(49% 0.0908 292.1)",
+          "oklch(61% 0.0966 292.1)",
+          "oklch(72% 0.0879 292.1)",
+          "oklch(84% 0.0637 292.1)",
+          "oklch(95% 0.0212 292.1)"
+        ]
+      },
+      "sage": {
+        "displayName": "Mint",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0339 172.9)",
+          "oklch(26% 0.0654 172.9)",
+          "oklch(38% 0.0944 172.9)",
+          "oklch(49% 0.1138 172.9)",
+          "oklch(61% 0.1211 172.9)",
+          "oklch(72% 0.1102 172.9)",
+          "oklch(84% 0.0799 172.9)",
+          "oklch(95% 0.0266 172.9)"
+        ]
+      },
+      "amber": {
+        "displayName": "Apricot",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0278 71.3)",
+          "oklch(26% 0.0535 71.3)",
+          "oklch(38% 0.0773 71.3)",
+          "oklch(49% 0.0932 71.3)",
+          "oklch(61% 0.0992 71.3)",
+          "oklch(72% 0.0902 71.3)",
+          "oklch(84% 0.0654 71.3)",
+          "oklch(95% 0.0218 71.3)"
+        ]
+      },
+      "paper": {
+        "displayName": "Pearl",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0012 271.4)",
+          "oklch(26% 0.0022 271.4)",
+          "oklch(38% 0.0032 271.4)",
+          "oklch(49% 0.0039 271.4)",
+          "oklch(61% 0.0041 271.4)",
+          "oklch(72% 0.0037 271.4)",
+          "oklch(84% 0.0027 271.4)",
+          "oklch(95% 0.0009 271.4)"
+        ]
+      },
+      "muted": {
+        "displayName": "Secondary text",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0037 251.6)",
+          "oklch(26% 0.0071 251.6)",
+          "oklch(38% 0.0103 251.6)",
+          "oklch(49% 0.0124 251.6)",
+          "oklch(61% 0.0132 251.6)",
+          "oklch(72% 0.0120 251.6)",
+          "oklch(84% 0.0087 251.6)",
+          "oklch(95% 0.0029 251.6)"
+        ]
+      },
+      "rule": {
+        "displayName": "Divider",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0043 248.0 / 0.188)",
+          "oklch(26% 0.0083 248.0 / 0.188)",
+          "oklch(38% 0.0120 248.0 / 0.188)",
+          "oklch(49% 0.0145 248.0 / 0.188)",
+          "oklch(61% 0.0154 248.0 / 0.188)",
+          "oklch(72% 0.0140 248.0 / 0.188)",
+          "oklch(84% 0.0102 248.0 / 0.188)",
+          "oklch(95% 0.0034 248.0 / 0.188)"
+        ]
+      },
+      "danger": {
+        "displayName": "Error text",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0214 15.8)",
+          "oklch(26% 0.0413 15.8)",
+          "oklch(38% 0.0596 15.8)",
+          "oklch(49% 0.0718 15.8)",
+          "oklch(61% 0.0764 15.8)",
+          "oklch(72% 0.0695 15.8)",
+          "oklch(84% 0.0504 15.8)",
+          "oklch(95% 0.0168 15.8)"
+        ]
+      },
+      "wave": {
+        "displayName": "Waveform backing",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0073 269.4 / 0.322)",
+          "oklch(26% 0.0141 269.4 / 0.322)",
+          "oklch(38% 0.0204 269.4 / 0.322)",
+          "oklch(49% 0.0246 269.4 / 0.322)",
+          "oklch(61% 0.0262 269.4 / 0.322)",
+          "oklch(72% 0.0238 269.4 / 0.322)",
+          "oklch(84% 0.0173 269.4 / 0.322)",
+          "oklch(95% 0.0058 269.4 / 0.322)"
+        ]
+      },
+      "glass": {
+        "displayName": "White glass",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0 / 0.078)",
+          "oklch(26% 0.0000 0.0 / 0.078)",
+          "oklch(38% 0.0000 0.0 / 0.078)",
+          "oklch(49% 0.0000 0.0 / 0.078)",
+          "oklch(61% 0.0000 0.0 / 0.078)",
+          "oklch(72% 0.0000 0.0 / 0.078)",
+          "oklch(84% 0.0000 0.0 / 0.078)",
+          "oklch(95% 0.0000 0.0 / 0.078)"
+        ]
+      },
+      "wash": {
+        "displayName": "Clear glass",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0095 265.5 / 0.341)",
+          "oklch(26% 0.0183 265.5 / 0.341)",
+          "oklch(38% 0.0265 265.5 / 0.341)",
+          "oklch(49% 0.0319 265.5 / 0.341)",
+          "oklch(61% 0.0340 265.5 / 0.341)",
+          "oklch(72% 0.0309 265.5 / 0.341)",
+          "oklch(84% 0.0224 265.5 / 0.341)",
+          "oklch(95% 0.0075 265.5 / 0.341)"
+        ]
+      },
+      "smoked": {
+        "displayName": "Smoked glass",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0076 263.4 / 0.659)",
+          "oklch(26% 0.0146 263.4 / 0.659)",
+          "oklch(38% 0.0211 263.4 / 0.659)",
+          "oklch(49% 0.0254 263.4 / 0.659)",
+          "oklch(61% 0.0270 263.4 / 0.659)",
+          "oklch(72% 0.0246 263.4 / 0.659)",
+          "oklch(84% 0.0179 263.4 / 0.659)",
+          "oklch(95% 0.0060 263.4 / 0.659)"
+        ]
+      },
+      "ink": {
+        "displayName": "Action text",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0135 248.7)",
+          "oklch(26% 0.0260 248.7)",
+          "oklch(38% 0.0375 248.7)",
+          "oklch(49% 0.0452 248.7)",
+          "oklch(61% 0.0481 248.7)",
+          "oklch(72% 0.0438 248.7)",
+          "oklch(84% 0.0317 248.7)",
+          "oklch(95% 0.0106 248.7)"
+        ]
+      },
+      "save": {
+        "displayName": "Action tint",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0324 236.0 / 0.804)",
+          "oklch(26% 0.0625 236.0 / 0.804)",
+          "oklch(38% 0.0903 236.0 / 0.804)",
+          "oklch(49% 0.1088 236.0 / 0.804)",
+          "oklch(61% 0.1157 236.0 / 0.804)",
+          "oklch(72% 0.1053 236.0 / 0.804)",
+          "oklch(84% 0.0764 236.0 / 0.804)",
+          "oklch(95% 0.0255 236.0 / 0.804)"
+        ]
+      },
+      "mic-icon": {
+        "displayName": "Microphone",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0251 8.8)",
+          "oklch(26% 0.0484 8.8)",
+          "oklch(38% 0.0699 8.8)",
+          "oklch(49% 0.0843 8.8)",
+          "oklch(61% 0.0897 8.8)",
+          "oklch(72% 0.0816 8.8)",
+          "oklch(84% 0.0592 8.8)",
+          "oklch(95% 0.0197 8.8)"
+        ]
+      },
+      "recording": {
+        "displayName": "Recording light",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0433 12.7)",
+          "oklch(26% 0.0836 12.7)",
+          "oklch(38% 0.1207 12.7)",
+          "oklch(49% 0.1455 12.7)",
+          "oklch(61% 0.1548 12.7)",
+          "oklch(72% 0.1409 12.7)",
+          "oklch(84% 0.1022 12.7)",
+          "oklch(95% 0.0341 12.7)"
+        ]
+      },
+      "bezel": {
+        "displayName": "Keyboard surround",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0094 265.6 / 0.400)",
+          "oklch(26% 0.0180 265.6 / 0.400)",
+          "oklch(38% 0.0261 265.6 / 0.400)",
+          "oklch(49% 0.0314 265.6 / 0.400)",
+          "oklch(61% 0.0334 265.6 / 0.400)",
+          "oklch(72% 0.0304 265.6 / 0.400)",
+          "oklch(84% 0.0221 265.6 / 0.400)",
+          "oklch(95% 0.0074 265.6 / 0.400)"
+        ]
+      },
+      "field": {
+        "displayName": "Search field",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0080 261.6 / 0.212)",
+          "oklch(26% 0.0154 261.6 / 0.212)",
+          "oklch(38% 0.0223 261.6 / 0.212)",
+          "oklch(49% 0.0268 261.6 / 0.212)",
+          "oklch(61% 0.0286 261.6 / 0.212)",
+          "oklch(72% 0.0260 261.6 / 0.212)",
+          "oklch(84% 0.0189 261.6 / 0.212)",
+          "oklch(95% 0.0063 261.6 / 0.212)"
+        ]
+      },
+      "sheet": {
+        "displayName": "Dialog backing",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0081 263.8 / 0.812)",
+          "oklch(26% 0.0156 263.8 / 0.812)",
+          "oklch(38% 0.0225 263.8 / 0.812)",
+          "oklch(49% 0.0271 263.8 / 0.812)",
+          "oklch(61% 0.0288 263.8 / 0.812)",
+          "oklch(72% 0.0262 263.8 / 0.812)",
+          "oklch(84% 0.0190 263.8 / 0.812)",
+          "oklch(95% 0.0063 263.8 / 0.812)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "current-chord": {
+        "displayName": "Current chord",
+        "purpose": "Chord symbol in the inspector."
+      },
+      "vocal-note": {
+        "displayName": "Sung pitch",
+        "purpose": "Detected pitch beside the audition control."
+      },
+      "headline": {
+        "displayName": "Track name",
+        "purpose": "Current file and first-run heading."
+      },
+      "title": {
+        "displayName": "Dialog title",
+        "purpose": "Modal task name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "General interface text."
+      },
+      "library-action": {
+        "displayName": "Library action",
+        "purpose": "Open audio and Record voice."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons and workspace tabs."
+      },
+      "primary": {
+        "displayName": "Main action",
+        "purpose": "Save MIDI and primary dialog actions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Timing, metadata and descriptions."
+      },
+      "layer": {
+        "displayName": "Layer toggle",
+        "purpose": "Arrangement part labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rim",
+        "value": "inset 0 1px 1px #ffffff66,inset 1px 1px 0 #ffffff24,inset 0 -1px 0 #ffffff17,inset 0 3px 8px #ffffff08",
+        "purpose": "Inset panel highlights."
+      },
+      {
+        "name": "raised",
+        "value": "inset 0 1px 1px #ffffff66,inset 1px 1px 0 #ffffff24,inset 0 -1px 0 #ffffff17,inset 0 3px 8px #ffffff08,0 12px 32px #03061038",
+        "purpose": "Library, header, editors and dock."
+      },
+      {
+        "name": "edge",
+        "value": "inset 0 1px 0 #ffffff59,inset 1px 0 0 #ffffff1f,inset -1px -1px 0 #ffffff17,0 2px 5px #03071416",
+        "purpose": "Pill buttons and active tracks."
+      },
+      {
+        "name": "primary",
+        "value": "inset 0 1.5px 1px #fffe,inset 1px 0 1px #eefaffad,inset -1px -1px 1px #c9f7ff97,inset 0 -4px 8px #52adff40,0 2px 8px #05132133,0 0 16px #6ad4ff26",
+        "purpose": "Save MIDI and Play."
+      }
+    ],
+    "motion": [
+      {
+        "name": "curve",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Dialog entrances and icon feedback."
+      },
+      {
+        "name": "enter",
+        "value": "170ms",
+        "purpose": "Fade from 55% opacity and rise 6 px."
+      },
+      {
+        "name": "press",
+        "value": "110ms",
+        "purpose": "Icon scale on press."
+      },
+      {
+        "name": "control",
+        "value": "150ms",
+        "purpose": "Text, border and shadow transitions."
+      },
+      {
+        "name": "recording",
+        "value": "60ms linear",
+        "purpose": "Live microphone input level."
+      },
+      {
+        "name": "velocity",
+        "value": "120ms ease",
+        "purpose": "Current sung note velocity."
+      },
+      {
+        "name": "lens",
+        "value": "260ms",
+        "purpose": "Slide and resize the highlight under the selected tab or instrument."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-min-width",
+        "value": "1550px"
+      },
+      {
+        "name": "compact-max-width",
+        "value": "1240px"
+      },
+      {
+        "name": "drawer-max-width",
+        "value": "1100px"
+      },
+      {
+        "name": "short-max-height",
+        "value": "780px"
+      },
+      {
+        "name": "minimum-max-height",
+        "value": "665px"
+      },
+      {
+        "name": "editor-max-width",
+        "value": "970px"
+      },
+      {
+        "name": "editor-short-max-height",
+        "value": "330px"
+      },
+      {
+        "name": "editor-small-max-height",
+        "value": "285px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Save MIDI",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Save the selected notes.",
+      "html": "<button type=\"button\" lang=\"vi\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5\"/></svg>Lưu MIDI</button>",
+      "css": "button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;gap:8px;padding:8px 17px;font:650 13px/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;cursor:pointer;background:none;color:#e2e9f1}button:focus-visible{outline:2px solid #a4e2ff;outline-offset:2px}button:active{transform:scale(.98)}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}button{min-height:40px;background:linear-gradient(163deg,#e2faffb5,#b9edff43 36%,#55baff35 62%,#ccf5ff80),#6ecaffcd;\n color:#071d31;text-shadow:0 1px 0 #ffffff45;\n box-shadow:inset 0 1.5px 1px #fffe,inset 1px 0 1px #eefaffad,inset -1px -1px 1px #c9f7ff97,inset 0 -4px 8px #52adff40,0 2px 8px #05132133,0 0 16px #6ad4ff26}button:hover{background:linear-gradient(158deg,#e6fbffeb,#82d9ffda 64%,#c6f6ffee);box-shadow:inset 0 2px 1px #fff,0 0 18px #85daff50}button:active{background:#8cd4ffe6}"
+    },
+    {
+      "name": "Play",
+      "kind": "button",
+      "refersTo": "button-play",
+      "description": "Start transport playback.",
+      "html": "<button type=\"button\" aria-label=\"Play\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3l14 9-14 9V3z\" fill=\"currentColor\"/></svg></button>",
+      "css": "button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;gap:8px;padding:8px 17px;font:650 13px/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;cursor:pointer;background:none;color:#e2e9f1}button:focus-visible{outline:2px solid #a4e2ff;outline-offset:2px}button:active{transform:scale(.98)}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}button{min-height:40px;background:linear-gradient(163deg,#e2faffb5,#b9edff43 36%,#55baff35 62%,#ccf5ff80),#6ecaffcd;\n color:#071d31;text-shadow:0 1px 0 #ffffff45;\n box-shadow:inset 0 1.5px 1px #fffe,inset 1px 0 1px #eefaffad,inset -1px -1px 1px #c9f7ff97,inset 0 -4px 8px #52adff40,0 2px 8px #05132133,0 0 16px #6ad4ff26}button:hover{background:linear-gradient(158deg,#e6fbffeb,#82d9ffda 64%,#c6f6ffee);box-shadow:inset 0 2px 1px #fff,0 0 18px #85daff50}button:active{background:#8cd4ffe6}button{width:47px;height:47px;padding:0;border-radius:50%}"
+    },
+    {
+      "name": "Workspace tabs",
+      "kind": "nav",
+      "refersTo": "editor-tabs",
+      "description": "Select the piano roll, chords or stems.",
+      "html": "<nav lang=\"vi\"><button type=\"button\" aria-pressed=\"true\">Piano roll</button><button type=\"button\">Hợp âm</button><button type=\"button\">Stem</button></nav>",
+      "css": "button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;gap:8px;padding:8px 17px;font:650 13px/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;cursor:pointer;background:none;color:#e2e9f1}button:focus-visible{outline:2px solid #a4e2ff;outline-offset:2px}button:active{transform:scale(.98)}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}nav{display:inline-flex;padding:3px;border-radius:999px;background:#08101e3b;box-shadow:inset 0 1px 2px #070a1440,0 1px 0 #ffffff32}button{padding:4px 13px;font-weight:550;height:31px}button[aria-pressed]{color:#fff;background:linear-gradient(134deg,#ffffff38,#e8f4ff19 50%,#ffffff2a);box-shadow:inset 0 1px 1px #fffb,inset 1px 0 1px #ffffff45,inset -1px -1px 0 #d6edff40,0 2px 5px #070a1726}button:hover{background-color:#ffffff12}"
+    },
+    {
+      "name": "Arrangement parts",
+      "kind": "chip",
+      "refersTo": "layer-toggle",
+      "description": "Choose parts for playback and export.",
+      "html": "<div lang=\"vi\"><button type=\"button\" aria-pressed=\"true\">Hợp âm</button><button type=\"button\" aria-pressed=\"false\">Bass</button><button type=\"button\" aria-pressed=\"true\">Giai điệu</button></div>",
+      "css": "button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;gap:8px;padding:8px 17px;font:650 13px/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;cursor:pointer;background:none;color:#e2e9f1}button:focus-visible{outline:2px solid #a4e2ff;outline-offset:2px}button:active{transform:scale(.98)}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}button{font-size:12px;font-weight:470;gap:6px;padding:4px 7px;min-height:31px}button::before{content:\"\";width:10px;height:5px;border-radius:2px;background:#c6baff}button:nth-child(2)::before{background:#79f3d1}button:nth-child(3)::before{background:#ffcb8c}button[aria-pressed=false]{text-decoration:line-through;opacity:.55}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Liquid Glass on Windows",
+    "overview": "The recording, waveform and piano roll share one clock. Transparent WebView2 content lets the Windows compositor carry nearby desktop colors through the studio. Local shading keeps chord symbols and note boundaries readable as the window moves.",
+    "keyCharacteristics": [
+      "A live Windows backdrop behind restrained glass surfaces.",
+      "Shared playhead timing across the waveform, roll and dock.",
+      "Vietnamese and English labels with stable pitch notation."
+    ],
+    "rules": [
+      {
+        "name": "Musical parts",
+        "body": "Pair lavender chords, mint bass and apricot melody with text labels.",
+        "section": "colors"
+      },
+      {
+        "name": "Clock",
+        "body": "Use tabular time values to keep the transport still as playback advances.",
+        "section": "typography"
+      },
+      {
+        "name": "Readability",
+        "body": "Keep blur constant and shade only the layers that need contrast.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Keep MIDI preview and export on the same source and selected layers.",
+      "Check both languages over bright and dark backgrounds."
+    ],
+    "donts": [
+      "Do not capture a desktop image to create the backdrop.",
+      "Do not animate blur during playback."
+    ]
+  }
+}

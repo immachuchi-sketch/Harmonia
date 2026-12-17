@@ -3,7 +3,7 @@
 // No resampling or spectrum work is done on playback frames.
 let waveStyle="color";
 const layers=new Map();
-const namesOfBuses=()=>[t("Toàn bài","Full Mix"),t("Giọng hát","Vocals"),"Bass",t("Trống","Drums"),t("Nhạc cụ","Instruments")];
+const namesOfBuses=()=>[t("Toàn bài","Full Mix"),...d.stemKeys.map(trackName)];
 function waveKey(bus,a,b,w){
  return [d.revision,d.stemVersion,bus,a,b,Math.min(4800,Math.round(w*devicePixelRatio)),waveStyle].join("/");
 }
@@ -11,11 +11,17 @@ function waveData(bus,a,b,w){
  const key=waveKey(bus,a,b,w);
  let job=layers.get(key);
  if(!job){
-  job=api("waveform",{revision:d.revision,stemVersion:d.stemVersion,bus,start:a,end:b,
-    bins:Math.min(4800,Math.round(w*devicePixelRatio)),style:waveStyle});
+  const request={revision:d.revision,stemVersion:d.stemVersion,bus,start:a,end:b,
+    bins:Math.min(4800,Math.round(w*devicePixelRatio)),style:waveStyle};
+  job=api("waveform",request).then(async values=>{
+   if(values?.length)return values;
+   await new Promise(resolve=>setTimeout(resolve,80));
+   return d&&key===waveKey(bus,a,b,w)?api("waveform",request):[];
+  });
   layers.set(key,job);
   if(layers.size>28)layers.delete(layers.keys().next().value);
-  job.catch(()=>layers.delete(key));
+  const drop=()=>{if(layers.get(key)===job)layers.delete(key)};
+  job.then(v=>{if(!v?.length)drop()},drop);
  }
  return job;
 }
@@ -75,12 +81,26 @@ function drawSpectrum(g,w,top,bottom,values,played=false){
  g.restore();
 }
 let wholeKey="",wholeData=null;
+const previews=new WeakMap();
+function wavePreview(){
+ // audio.peaks stores normalized square roots for the original mix.
+ if(d.bus!==-1||!d.peaks?.length)return null;
+ if(!previews.has(d.peaks))previews.set(d.peaks,d.peaks.map(v=>{
+  const a=30000*v*v;
+  return [a,-a,0];
+ }));
+ return previews.get(d.peaks);
+}
 function overviewData(w){
  const key=waveKey(d.bus,0,d.duration,w);
  if(wholeKey!==key){
-  wholeKey=key;wholeData=null;
+  wholeKey=key;wholeData=wavePreview();
   waveData(d.bus,0,d.duration,w).then(v=>{
-   if(d&&key===wholeKey){wholeData=v;overview();stylePreview();cursor(pos)}
+   if(d&&key===wholeKey&&v?.length){
+    wholeData=v;overview();stylePreview();
+    if(!detail)timeline();
+    cursor(pos);
+   }
   }).catch(error);
  }
  return wholeData;
@@ -114,47 +134,48 @@ async function selectBus(index){
 }
 $("#bus").onchange=()=>selectBus(+val("bus")).catch(error);
 let stemTimer;
-function drawStems(){
+// Move cached envelopes with the ruler immediately during a gesture. The
+// bridge only receives a full-resolution request once the viewport settles.
+function projectStem(c){
+ const p=c.preview;
+ if(!p||p.style!==waveStyle||p.version!==d.stemVersion)return;
+ const layer=scene(c);if(!layer)return;
+ const {g,w,h}=layer;
+ gridLines(g,w,0,h);
+ g.drawImage(p.image,(p.a-left)*w/span,0,p.length*w/span,h);
+}
+function drawStems(force=false){
  clearTimeout(stemTimer);
  if(!d?.stems||tab!=="mixer")return;
+ for(const c of $$(".stemWave canvas")){
+  if(c.preview&&(force||c.dataset.key!==waveKey(+c.dataset.bus,left,left+span,c.clientWidth))){
+   projectStem(c);
+   c.dataset.key="";
+  }
+ }
  stemTimer=setTimeout(()=>{
   const clipStart=left,clipEnd=left+span;
   for(const c of $$(".stemWave canvas")){
    const w=c.clientWidth,bus=+c.dataset.bus;
    if(!w)continue;
    const key=waveKey(bus,clipStart,clipEnd,w);
-   if(c.waveKey===key&&c.clientHeight===c.waveHeight)continue;
+   if(!force&&c.dataset.key===key&&c.clientHeight===c.waveHeight)continue;
    c.waveKey=key;c.waveHeight=c.clientHeight;
    waveData(bus,clipStart,clipEnd,w).then(values=>{
     if(!d||!values.length||!c.isConnected||c.waveKey!==key||key!==waveKey(bus,left,left+span,c.clientWidth))return;
     const layer=scene(c);if(!layer)return;
-    drawSpectrum(layer.g,layer.w,1,layer.h-1,values);
+    const image=c.preview?.image||document.createElement("canvas");
+    image.width=c.width;image.height=c.height;
+    drawSpectrum(image.getContext("2d"),layer.w,1,layer.h-1,values);
+    c.preview={image,a:clipStart,length:clipEnd-clipStart,style:waveStyle,version:d.stemVersion};
+    projectStem(c);
     c.dataset.rendered=waveStyle;
+    c.dataset.key=key;
    }).catch(error);
   }
  },42);
 }
 function stemControls(){
- for(const c of $$(".stemWave canvas")){
-  const at=ev=>clamp(left+ev.offsetX/c.clientWidth*span,0,d.duration);
-  c.onpointerdown=ev=>{
-   if(ev.button!==0)return;
-   ev.preventDefault();c.setPointerCapture(ev.pointerId);
-   drag={origin:c,a:at(ev),b:at(ev),x:ev.offsetX};hideTip();
-  };
-  c.onpointermove=ev=>{
-   if(drag?.origin!==c)return;
-   drag.b=at(ev);drawSelection();
-  };
-  c.onpointercancel=()=>{drag=null;drawSelection()};
-  c.onpointerup=ev=>{
-   if(drag?.origin!==c)return;
-   const {a,x}=drag,b=at(ev);drag=null;
-   if(Math.abs(x-ev.offsetX)>5&&Math.abs(a-b)>.08)loop([Math.min(a,b),Math.max(a,b)]).catch(error);
-   else seek(b).catch(error);
-   drawSelection();
-  };
-  c.onwheel=ev=>{if(ev.ctrlKey){ev.preventDefault();zoom(ev.deltaY>0?1.25:.8)}};
- }
+ for(const c of $$(".stemWave canvas"))connectLane(c);
  drawStems();
 }

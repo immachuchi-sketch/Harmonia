@@ -7,11 +7,24 @@ def run():
     from . import practice,audio,analysis,export,stems,ROOT,clip,transcribe
     from .service import hardware,Studio,Bridge
     import mido
-    status={"device":hardware()}
+    from . import core
+    status={"device":hardware(),"core":"Rust" if core else "Python"}
     dest=HOME/"selfcheck.json"
     try:
         with tempfile.TemporaryDirectory(dir=HOME,ignore_cleanup_errors=True) as folder:
             path=Path(folder)
+            from tests.formats import run as formats
+            # Match the background thread used for Media Foundation decoding.
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(1) as pool:
+                pool.submit(formats,path).result(timeout=45)
+            status["containers"]=["mp4","webm","mkv","wav","ogg","flac","mp3","m4a"]
+            import pyaudiowpatch as pa
+            try:
+                with pa.PyAudio() as host:
+                    status["loopback"]=bool(host.get_default_wasapi_loopback().get("isLoopbackDevice"))
+            except (OSError,LookupError):
+                status["loopback"]=False
             practice.practice(path/"practice.wav")
             pcm=audio.decode(path/"practice.wav",path/"test.raw",lambda *a:None)
             for device in (["CPU","CUDA"] if status["device"]["cuda"] else ["CPU"]):
@@ -64,6 +77,11 @@ def run():
                     time.sleep(.1)
                     if w.evaluate_js("typeof version !== 'undefined' && version>=0"):
                         status["webview"]=w.evaluate_js("document.title")
+                        status["uvrFormat"]=w.evaluate_js("""(()=>{
+                            const box=document.createElement('div');
+                            box.innerHTML=formatUV();
+                            return box.querySelector('select').value;
+                        })()""")
                         status["frame"]=w.evaluate_js("document.documentElement.dataset.desktop")
                         status["resizeEdges"]=w.evaluate_js("document.querySelectorAll('#edges div').length")
                         if status["resizeEdges"]!=8:
@@ -73,7 +91,7 @@ def run():
                 w.destroy()
         webview.start(inspect,gui="edgechromium")
         studio.close()
-        status["ok"]=status.get("webview")=="Harmonia" and status.get("resizeEdges")==8 and status["tracks"]==4 and "Basic Pitch" in status["CPU"]["engine"]
+        status["ok"]=status.get("uvrFormat")=="float" and status.get("webview")=="Harmonia" and status.get("resizeEdges")==8 and status["tracks"]==4 and "Basic Pitch" in status["CPU"]["engine"]
     except Exception as e:
         logging.exception("Self-check")
         status["error"]=str(e)

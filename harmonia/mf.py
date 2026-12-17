@@ -2,7 +2,6 @@
 import ctypes as c
 from uuid import UUID
 import numpy as np
-from scipy.signal import resample_poly
 from . import SR
 
 P, U, L = c.c_void_p, c.c_uint32, c.c_long
@@ -26,6 +25,7 @@ def release(ptr):
         ptr.value=None
 
 def read(path):
+    from scipy.signal import resample_poly
     mf=c.WinDLL("mfplat")
     rw=c.WinDLL("mfreadwrite")
     ole=c.OleDLL("ole32")

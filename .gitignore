@@ -28,3 +28,34 @@ selfcheck.json
 .idea/
 Thumbs.db
 .DS_Store
+target/
+*.pyd
+node_modules/
+frontend/.ovqa/
+# Local projects and recordings
+projects-v1/
+Recordings/
+session-*/
+wave-*.json
+*.hw3
+*.pcm
+*.mp4
+*.webm
+*.mkv
+*.part
+*.db-*
+*.wav.cache
+.cache/
+model-link.json
+# Model weights are downloaded and verified by the installer.
+*.ckpt
+*.onnx
+*.pth
+*.pt
+*.th
+*.safetensors
+models/
+.uv-cache/
+# Local operator notes
+/HANDOFF.md
+uvr6-install.txt

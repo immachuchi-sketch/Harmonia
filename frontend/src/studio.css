@@ -1,0 +1,895 @@
+/* Harmonia / Monochrome. Keep canvas and inspector passive; only controls use glass. */
+:root,
+.dark:root {
+  --ground: #08090a;
+  --sidebar: 242px;
+  --gap: 12px;
+  --transport: 80px;
+  --frame: 40px;
+  --header: 56px;
+  --inset: 16px;
+  --panel-radius: 18px;
+  --note-chords: #ffffff;
+  --note-melody: #f1f6ff;
+  --note-bass: #d1d6df;
+  --glass: #101112;
+  --track-bg: #0b0c0e;
+  --rule: #ffffff19;
+  --muted: #9b9ba3;
+  --secondary: #c9c9d0;
+}
+body:not(.mini) {
+  padding: 6px 12px 12px;
+  gap: 12px;
+  height: 100dvh;
+}
+#desktop,
+#desktop > div {
+  display: contents;
+}
+body:not(.ready) #desktop {
+  visibility: hidden;
+}
+:is(#library, #workspace, #inspector, #voiceInspector, #arrange, body:not(.mini) footer, .emptyBody) {
+  background: var(--glass);
+  border: 1px solid var(--rule);
+  padding: 16px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+#chrome {
+  padding-inline: 12px 4px;
+}
+#caption {
+  gap: 8px;
+}
+#chrome .brand {
+  font-size: 17px;
+}
+#engine {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+body:not(.mini) #studio > header {
+  background: transparent;
+  box-shadow: none;
+  padding: 0 0 0 10px;
+  gap: 16px;
+}
+#metadata {
+  height: 48px;
+}
+#metadata span {
+  padding: 0;
+}
+#metadata span + span:before {
+  margin-inline: 8px;
+}
+#timing,
+#workspace nav,
+#workspace .midiRow,
+.topButtons,
+#arrange .waveBar .actions,
+.railLine,
+.transport,
+.actions {
+  gap: 8px;
+}
+#timing {
+  padding: 0;
+}
+#timing:before,
+.waveBar .sep,
+.search > i,
+.selector > i,
+.sourceWrap > i,
+.sixSearch > svg,
+.changes label > i,
+.changes label > span:not(.lg-ui) {
+  display: none;
+}
+#studio .tabs,
+#studio .seg,
+.waveBar .sourceWrap,
+.sourceWrap,
+.selector,
+.search,
+.transport {
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  border: 0;
+  min-height: 0;
+  height: auto;
+}
+#studio :is(.tabs, .seg) {
+  flex: none;
+  overflow: visible;
+}
+#studio .tabs {
+  gap: 0;
+}
+.lg-ui {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  flex: none;
+  align-items: center;
+  vertical-align: middle;
+  -webkit-app-region: no-drag;
+  font: 500 14px/1.4 var(--font-sans);
+  color: #fff;
+}
+.lg-ui[hidden],
+.editor-command,
+body.railOpen .lg-ui[data-control='micCompact'],
+body.mini .lg-ui[data-control='micCompact'] {
+  display: none !important;
+}
+.lg-ui [data-out] {
+  cursor: grab;
+  touch-action: none;
+}
+.lg-ui [data-out]:active {
+  cursor: grabbing;
+}
+.lg-choice,
+.lg-range,
+.lg-dial,
+.lg-finder,
+.lg-import,
+.seg .lg-tabs,
+.seg [data-glass-host] {
+  width: 100%;
+}
+.lg-finder,
+.sixSearch .lg-finder,
+.filters .lg-finder {
+  flex: 1;
+}
+.lg-choice > div:not([data-glass-popup]) {
+  gap: 0;
+}
+/* The popup's first child is the WebGL canvas. Hide only the SDK label. */
+.lg-choice > div:not([data-glass-popup]) > :first-child:not(canvas),
+.lg-toggle label,
+.lg-check label,
+.lg-range [data-slot='field'] > div:first-child,
+.lg-dial [data-slot='field'] > div:first-child {
+  position: absolute;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  height: 1px;
+  white-space: nowrap;
+}
+.lg-choice button {
+  gap: 6px;
+}
+.lg-choice button > span:not([aria-hidden]) {
+  min-width: 0;
+}
+.lg-range [data-slot='field'] {
+  max-width: none;
+}
+.lg-choice[data-control='scaleMode'] {
+  gap: 10px;
+}
+.lg-choice[data-control='scaleMode'] label {
+  display: none;
+}
+.lg-toggle,
+.lg-check {
+  justify-content: center;
+}
+.lg-toggle > span > div,
+.lg-check > div {
+  gap: 0;
+}
+.lg-ui[data-control='pinTop'] {
+  padding-inline: 5px;
+}
+.lg-check,
+.lg-toggle {
+  flex-shrink: 0;
+}
+.lg-ui.lg-check {
+  overflow: visible;
+}
+#studio #workspace nav,
+#studio #workspace .midiRow {
+  overflow: visible;
+}
+.selector > i,
+.sourceWrap > i,
+.selector > svg,
+.selector > span + select + i,
+.selector > i svg,
+.selector > svg {
+  display: none;
+}
+.sixMethods,
+.sixOptions,
+.uvMain,
+.uvSide,
+#mixer,
+.sixBrowser,
+#sixRows,
+#library,
+#inspector {
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+.sixModel .lg-ui {
+  flex: none;
+  overflow: visible;
+}
+.mixerHead {
+  padding: 0 0 10px;
+  min-height: 50px;
+  background: var(--glass);
+}
+#mixer .track {
+  grid-template-columns: 104px 40px 40px 86px minmax(96px, 1fr) 0 94px 40px 68px 66px;
+  gap: 8px;
+  min-height: 54px;
+  flex-basis: 54px;
+}
+#mixer.hasAB .track {
+  grid-template-columns: 96px 40px 40px 82px minmax(84px, 1fr) 68px 92px 40px 68px 66px;
+}
+#mixer .track .lg-button button {
+  width: 100%;
+  padding-inline: 0 !important;
+  font-size: 13px !important;
+}
+#mixer .track .lg-toggle > span {
+  font-size: 0;
+  gap: 0;
+}
+#mixer .track .lg-toggle > span:after {
+  content: '';
+}
+#workspace nav .push {
+  flex: 1;
+}
+#studio .midiRow .push {
+  flex: 1 1 0;
+}
+#workspace #uvr {
+  grid-template-columns: 185px minmax(0, 1fr);
+}
+.uvSide {
+  gap: 12px;
+}
+.sixSearch .lg-finder {
+  width: auto;
+}
+#sixRows .sixModel label > span:not(.lg-ui) {
+  flex: 1;
+}
+#sixRows .sixModel input.editor-command {
+  display: none;
+}
+
+body:not(.ready) #desktop {
+  visibility: hidden;
+}
+.lg-ui .lg-pack-label {
+  white-space: nowrap;
+}
+@container lower (max-width:1030px) {
+  .lg-ui .lg-pack-label {
+    display: none;
+  }
+  #workspace .lg-pack button {
+    padding-inline: 0 !important;
+    width: 48px;
+  }
+  #workspace .tabs .lg-tabs button {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  #workspace .midiRow .sourceWrap {
+    width: 138px;
+  }
+  #workspace .midiRow #legend {
+    display: flex;
+    flex-shrink: 1;
+  }
+  #workspace .midiRow #legend button {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 1250px) {
+  #studio header #metadata span {
+    font-size: 12px;
+  }
+  header #timing .lg-toggle > span > svg {
+    display: none;
+  }
+  #studio .topButtons {
+    gap: 8px;
+  }
+}
+@media (max-height: 780px) {
+  #library .railTitle {
+    margin: 10px 0 6px;
+  }
+  #workspace #roll {
+    scrollbar-width: none;
+  }
+  #inspector .inspectTitle {
+    height: 40px;
+  }
+  #inspector .seg {
+    margin: 6px 0;
+  }
+}
+
+.lg-button,
+.lg-transport,
+.lg-tempo,
+.lg-save,
+.lg-edit,
+.lg-zoom,
+.lg-tabs {
+  white-space: nowrap;
+}
+.lg-tabs button {
+  flex: auto;
+}
+.lg-ui button {
+  font-family: inherit;
+}
+.lg-ui :focus-visible {
+  outline-offset: 1px;
+}
+.railBase .selector {
+  margin-block: 8px 12px;
+}
+.railBase {
+  border-top: 1px solid var(--rule);
+  flex: none;
+}
+#library .search {
+  display: flex;
+  flex: none;
+}
+.railTitle {
+  margin: 16px 0 8px;
+}
+.railTitle b,
+.inspectTitle b {
+  font-size: 14px;
+}
+.railLine {
+  display: flex;
+  justify-content: space-between;
+}
+#library #songs {
+  margin-top: 12px;
+}
+.song.active {
+  background: #ffffff0e;
+}
+.railBase .lg-ui[data-control='switch'] {
+  margin-bottom: 10px;
+}
+#arrange .waveBar {
+  height: 48px;
+  margin-bottom: 12px;
+}
+#arrange .waveBar .actions {
+  border: 0;
+}
+.snapPicker {
+  width: 126px;
+}
+.busPicker {
+  width: 146px;
+}
+#arrange #timeAxis #wave {
+  height: clamp(143px, 21vh, 360px);
+}
+#arrange .waveInfo {
+  height: 20px;
+  margin-top: 8px;
+}
+#navigator {
+  background: transparent;
+}
+#workspace nav {
+  height: 48px;
+  flex: none;
+  margin: 0 0 12px;
+}
+#workspace .midiRow {
+  min-height: 48px;
+  margin: 0 0 12px;
+}
+.midiRow .sourceWrap {
+  width: 174px;
+}
+#workspace .rollLayer {
+  background: transparent;
+  border-radius: 0;
+}
+#inspector,
+#voiceInspector {
+  overflow: auto;
+}
+#inspector .inspectTitle,
+#voiceInspector .inspectTitle {
+  height: 40px;
+}
+#inspector .harmony {
+  margin-top: 4px;
+}
+#inspector .seg {
+  margin: 12px 0;
+}
+#inspector #diagram {
+  margin: 0;
+}
+#pitches {
+  margin-top: 8px;
+}
+#alternates {
+  margin-top: 10px;
+}
+#suggestions {
+  gap: 8px;
+}
+footer {
+  overflow: visible;
+}
+footer .changes {
+  gap: 22px;
+}
+footer .changes label {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  width: clamp(86px, 7.5vw, 135px);
+  background: none;
+}
+footer .volume {
+  padding: 0;
+  gap: 10px;
+}
+.volume .lg-range {
+  width: clamp(90px, 9vw, 162px);
+}
+.overview {
+  position: relative;
+  height: 42px;
+  display: flex;
+  align-items: end;
+}
+.overview > canvas {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 24px !important;
+  width: 100%;
+}
+.overview .lg-range {
+  position: absolute;
+  bottom: -5px;
+}
+.scrub {
+  padding: 0;
+  min-width: 0;
+  gap: 14px;
+}
+.sixSearch {
+  height: 48px;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  margin-bottom: 10px;
+}
+.sixModel {
+  min-height: 52px;
+}
+.sixModel > .lg-choice {
+  width: 83px;
+}
+.sixModel label {
+  gap: 12px;
+}
+.sixOptions label {
+  min-height: 48px;
+}
+.sixMethods,
+.sixOptions {
+  gap: 8px;
+}
+#uvr6 {
+  --six-tone: #fff;
+}
+.sixFoot {
+  gap: 8px;
+}
+.uvSide {
+  overflow: auto;
+}
+.uvSide .lg-tabs [data-glass-host] {
+  width: 100%;
+}
+.uvSide .lg-tabs button {
+  justify-content: flex-start;
+}
+.uvFields label {
+  flex: 1 1 155px;
+}
+.uvFields .grow {
+  flex: 2 1 260px;
+}
+.uvFields .lg-finder {
+  width: auto;
+}
+.uvResult > .lg-choice {
+  width: 165px;
+}
+.uvConfig,
+.uvMain,
+#workspace,
+.uvSide,
+.sixOptions,
+.sixBrowser {
+  min-width: 0;
+  min-height: 0;
+}
+.splitOptions,
+.fallback,
+.mixerHead {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.splitOptions {
+  align-items: end;
+}
+.splitOptions label {
+  flex: 1 1 132px;
+  min-width: 128px;
+}
+#producePop .lg-choice {
+  width: 155px;
+}
+#fields .lg-check {
+  min-width: 25px;
+}
+#fields .lg-ui button {
+  white-space: nowrap;
+}
+#job {
+  gap: 12px;
+}
+#studio #lower {
+  grid-template-columns: minmax(0, 1fr) clamp(290px, 23vw, 380px);
+}
+body:is(.expanded, .mixing) #studio #lower {
+  grid-template-columns: minmax(0, 1fr);
+}
+body:is(.expanded, .uvrOpen) #arrange #timeAxis #wave {
+  height: clamp(105px, 14vh, 210px);
+}
+body.mini #caption {
+  gap: 4px;
+}
+body.mini #chrome {
+  padding: 0;
+}
+body.mini footer {
+  padding-inline: 12px;
+}
+body.mini .lg-ui[data-control='pinTop'] {
+  display: none;
+}
+@container lower (max-width:1120px) {
+  #workspace .tabs .lg-tabs button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  #workspace nav {
+    gap: 8px;
+  }
+  #workspace .midiRow .sourceWrap {
+    width: 151px;
+  }
+  #legend button {
+    padding-inline: 4px;
+  }
+}
+@container lower (max-width:1010px) {
+  #workspace .tabs .lg-tabs button {
+    padding-inline: 7px;
+  }
+  #workspace nav .push {
+    display: none;
+  }
+  #workspace nav .tabs {
+    margin-right: auto;
+  }
+  #workspace nav,
+  .midiRow {
+    overflow: auto hidden;
+    scrollbar-width: thin;
+  }
+  #legend button {
+    font-size: 11px;
+    gap: 3px;
+  }
+}
+@media (max-height: 840px) {
+  body:not(.mini) #arrange #timeAxis #wave {
+    height: clamp(116px, 17vh, 150px);
+  }
+  body:is(.uvrOpen, .expanded) #arrange #timeAxis #wave {
+    height: 105px;
+  }
+  #inspector .harmony {
+    margin: 0;
+  }
+  #inspector .seg {
+    margin: 8px 0;
+  }
+}
+@media (max-height: 760px) {
+  #arrange .waveInfo {
+    display: none;
+  }
+  #arrange .waveBar {
+    margin-bottom: 8px;
+  }
+  #studio #arrange {
+    padding-block: 10px;
+  }
+  #workspace nav,
+  #workspace .midiRow {
+    margin-bottom: 8px;
+  }
+  #workspace,
+  #inspector {
+    padding-block: 10px;
+  }
+  #workspace #roll {
+    overflow: auto;
+  }
+  #workspace .rollLayer {
+    min-height: 110px;
+  }
+}
+@media (max-width: 1280px) {
+  :root {
+    --sidebar: 215px;
+  }
+  #library {
+    padding-inline: 12px;
+  }
+  .lg-import [role='toolbar'] button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  #timing,
+  body:not(.mini) #studio > header {
+    gap: 8px;
+  }
+  #arrange .waveBar {
+    gap: 8px;
+  }
+  #metadata span {
+    font-size: 12px;
+  }
+  #metadata span + span:before {
+    margin-inline: 6px;
+  }
+  footer .changes {
+    gap: 14px;
+  }
+  footer .changes label {
+    width: 84px;
+  }
+  #studio #lower {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+@media (max-width: 1100px) {
+  .railOpen #library {
+    background: #101112;
+  }
+  #studio header .railToggle {
+    margin-right: 0;
+  }
+  #arrange .waveBar #phrase {
+    overflow: hidden;
+  }
+}
+
+:root.dark.pitch-colors {
+  --note-chords: #ffcc76;
+  --note-bass: #ff6572;
+  --note-melody: #53c7ff;
+}
+#wave #tip {
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+#tip .lg-ui {
+  font-size: 12px;
+}
+.railTitle .lg-ui {
+  margin-left: auto;
+}
+#studio #arrange .busPicker {
+  width: 146px;
+}
+#arrange:has(#bus:enabled) .waveBar {
+  min-width: 0;
+}
+#studio .midiRow #legend {
+  white-space: nowrap;
+}
+#studio .waveBar .actions {
+  gap: 8px;
+}
+#workspace #mixer .track [data-control='clean'] {
+  justify-content: center;
+}
+#workspace .track .lg-ui {
+  justify-content: center;
+  overflow: visible;
+}
+#workspace .track .lg-range {
+  display: flex;
+}
+.lg-ui[data-control='pinTop'] {
+  margin-right: 2px;
+}
+#workspace .track [data-control='button'] button {
+  padding-inline: 0 !important;
+}
+body.mini #chrome {
+  grid-template-columns: 1fr auto;
+}
+body.mini #studio,
+body.mini main {
+  min-height: 0;
+}
+body.mini .overview {
+  min-width: 32px;
+}
+#workspace .sixSearch {
+  min-height: 48px;
+}
+body:not(.railOpen) header .railToggle {
+  margin-right: 0;
+}
+@media (max-width: 1280px) {
+  :root.dark {
+    --sidebar: 220px;
+  }
+}
+@media (max-height: 800px) {
+  #workspace .rollLayer {
+    min-height: 80px;
+  }
+  #workspace #roll {
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  #studio .waveInfo {
+    display: none;
+  }
+}
+
+.lg-toggle[data-control='clickBeat'] {
+  order: 1;
+}
+.lg-toggle[data-control='clickBeat'] > span {
+  gap: 0;
+}
+.sixMethods > .lg-tabs,
+.sixMethods [role='radiogroup'] {
+  width: 100%;
+}
+.sixMethods .lg-tabs button {
+  justify-content: start;
+}
+#workspace .modelRow {
+  grid-template-columns: minmax(0, 1fr) 20% 122px 40px;
+  column-gap: 8px;
+  min-height: 48px;
+}
+.modelRow .lg-ui {
+  justify-self: end;
+}
+#workspace .uvMain .uvFields:has([data-field='algorithm']) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#workspace .uvMain .modelChecks {
+  padding-bottom: 20px;
+}
+#workspace .uvSide .lg-tabs {
+  flex: none;
+}
+#workspace .mixerHead .lg-button button {
+  padding-inline: 12px !important;
+  font-size: 13px !important;
+}
+#workspace .mixerHead {
+  flex-wrap: nowrap;
+}
+#workspace .track .lg-toggle {
+  width: 100%;
+}
+#workspace .track .comparison {
+  min-width: 0;
+}
+body.mini #studio header {
+  padding-inline: 12px;
+}
+body.mini .overview > canvas {
+  height: 22px !important;
+}
+.dark [data-glass-popup] [role='option'] {
+  font-size: 13px;
+}
+.dark [data-glass-popup] [data-slot='select-item'] span {
+  max-width: 100%;
+}
+#workspace .sixModel {
+  padding-inline: 10px;
+}
+@media (max-width: 1250px) {
+  #workspace .mixerHead .lg-button button {
+    font-size: 12px !important;
+    padding-inline: 10px !important;
+  }
+  .lg-import [role='toolbar'] button {
+    padding-inline: 10px !important;
+    font-size: 13px !important;
+  }
+}
+@media (max-height: 780px) {
+  body:not(.mini) #arrange #timeAxis #wave {
+    height: 128px;
+  }
+  body:not(.mini).uvrOpen #arrange #timeAxis #wave {
+    height: 105px;
+  }
+}
+.lg-form-host {
+  scrollbar-gutter: stable;
+}
+.lg-tool-fields .lg-choice[data-control='scaleMode'] > div:first-child {
+  gap: 0;
+  flex: none;
+}
+.lg-tool-fields .lg-choice[data-control='scaleMode'] {
+  gap: 12px;
+}
+.lg-tool-fields .lg-choice[data-control='scaleMode'] > div:last-child {
+  flex: 1;
+}
+.lg-tool-fields .syncCluster .lg-button button {
+  padding-inline: 8px !important;
+  font-size: 13px !important;
+}
+.lg-tool-fields .syncCluster .lg-check {
+  justify-self: start;
+}
+.lg-tool-fields .nudges {
+  gap: 12px;
+}
+#workspace .midiRow .lg-choice [data-slot='select-value'],
+.lg-choice [data-slot='select-value'] {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}

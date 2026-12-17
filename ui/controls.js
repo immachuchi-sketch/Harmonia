@@ -56,6 +56,7 @@ window.mountControls = function mountControls() {
 
   const scrub = lensRange(byId("scrub"), "scrubLens", 17);
   const volume = lensRange(byId("vol"), "volLens", 14);
+  window.syncScrub = scrub;
   window.syncGlassRanges = () => { scrub(); volume(); };
 
   // Only commit the final selection. Transposition may launch an asynchronous

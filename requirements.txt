@@ -8,3 +8,6 @@ pywebview==6.2.1
 pythonnet==3.2.1
 psutil==7.2.2
 mido==1.3.3
+av==16.0.1
+soundfile==0.13.1
+PyAudioWPatch==0.2.12.9

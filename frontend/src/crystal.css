@@ -1,0 +1,122 @@
+/* Keep the switch native to the SDK. Only the surrounding text needs layout. */
+.lg-form-host #fields .appearance {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  color: #cacbd1;
+}
+.lg-form-host #fields .appearance label.check {
+  min-height: 48px;
+  color: #fff;
+  gap: 10px;
+}
+.lg-form-host #fields .appearance #glassStatus {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* The host can decline transparency. Until Windows confirms its material,
+   and whenever reduced transparency is requested, keep the solid canvas. */
+:root[data-glass='clear'] {
+  --wash: #08090a;
+  --wash-title: transparent;
+  --glass: #101112;
+  --panel: #101112;
+  --frost: none;
+}
+
+@media (forced-colors: none) and (prefers-reduced-transparency: no-preference) {
+  :root[data-glass='clear'][data-desktop='acrylic'] {
+    color-scheme: dark;
+    --wash: transparent;
+    --wash-title: transparent;
+    --ground: transparent;
+    --wave: transparent;
+    --track-bg: transparent;
+    --rail: transparent;
+    --panel: transparent;
+    --rule: rgb(255 255 255 / 0.17);
+    --muted: #e1e2e7;
+    --quiet: #d7d8df;
+    --secondary: #f5f5f9;
+    --frost: none;
+    --raised: none;
+    /* Use an alpha gradient so the SDK keeps sampling the dark scheme. */
+    --glass: linear-gradient(128deg, rgb(12 14 18 / 0.18), rgb(12 14 18 / 0.21));
+    background: transparent !important;
+
+    & :is(body, #root, #desktop, #desktop > div, #chrome, main, #empty, #studio, #lower, [data-glass-host] canvas, [data-glass-popup] canvas, .lg-ui canvas) {
+      background: transparent !important;
+      box-shadow: none;
+    }
+
+    /* A single optically lit edge. Avoid stacking gradient border-box washes
+       under the transparent panel, which would tint the entire interior. */
+    & :is(#library, #studio > header, #arrange, #workspace, #inspector, #voiceInspector, footer, .emptyBody) {
+      background: var(--glass) padding-box;
+      border: 1px solid;
+      border-color: rgb(255 255 255 / 0.28) rgb(255 255 255 / 0.09)
+        rgb(255 255 255 / 0.06) rgb(255 255 255 / 0.18);
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    & body:not(.mini) #studio > header {
+      padding-inline: 16px 6px;
+    }
+
+    /* Only the note grid gets a dark tint. The waveform and stem canvases
+       keep all empty pixels transparent, including the played layers. */
+    & #workspace .rollLayer {
+      background: rgb(12 14 18 / 0.095);
+    }
+    & :is(#wave, #navigator, #roll, #mixer, #uvr, #uvr6, .stemWave, .overview, #noteStatus) {
+      background: transparent;
+    }
+    & .mixerHead {
+      background: transparent;
+      backdrop-filter: blur(18px);
+    }
+    & #bars .bar:not(:hover, .now) {
+      background: transparent;
+    }
+
+    /* Give glyphs and white note bars local contrast over bright windows.
+       Keep SDK text and controls independent of the desktop background. */
+    & :is(#chrome, #library, #studio, footer, .emptyBody) {
+      text-shadow: 0 1px 1px rgb(0 0 0 / 0.78), 0 0 4px rgb(0 0 0 / 0.62);
+    }
+    & .lg-ui {
+      text-shadow: none;
+    }
+    & :is(.lg-dial, .lg-toggle) .text-zinc-400,
+    & .lg-dial b {
+      color: #fff;
+      text-shadow: 0 1px 2px #000c, 0 0 4px #0009;
+    }
+    & #engine, & #phrase, & #library .railBase label {
+      color: #f3f4f8;
+    }
+    & :is(.brand, #caption, .railToggle, .song, #metadata, #phrase) svg {
+      filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.6));
+    }
+    & .lg-window svg, & .lg-button svg {
+      filter: none;
+    }
+    & :is(#timeline, #notes, #overview, #navWave, .stemWave canvas) {
+      filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.56));
+    }
+
+    @media (max-width: 1100px) {
+      /* The sidebar is a drawer at these widths. Hide the editor detail
+         behind it without introducing another dark backdrop. */
+      & body.railOpen #library {
+        backdrop-filter: blur(26px);
+      }
+      & body.railOpen .shade {
+        background: rgb(8 10 14 / 0.14);
+      }
+    }
+  }
+}

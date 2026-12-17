@@ -6,7 +6,14 @@ import threading
 import wave
 
 import numpy as np
-import sounddevice as sd
+from . import core
+
+class _PortAudio:
+    def __getattr__(self,key):
+        import sounddevice
+        return getattr(sounddevice,key)
+
+sd=_PortAudio()
 
 
 MAX_SECONDS = 300
@@ -99,6 +106,7 @@ class Recorder:
         self._stream = None
         self._take = None
         self._closed = False
+        self._native = None
 
     def start(self, device=None):
         with self._lock:
@@ -107,9 +115,21 @@ class Recorder:
             current = self.state()
             if current["active"] or current["limit"]:
                 raise ValueError("Mic đang thu.")
+            if self._native is not None:
+                self.cancel()
             self._take = None
             try:
                 info = sd.query_devices(device, kind="input")
+                if core and sd.InputStream.__module__=="sounddevice" and (
+                        device is None or "WASAPI" in sd.query_hostapis()[info["hostapi"]]["name"]):
+                    self.folder.mkdir(parents=True,exist_ok=True)
+                    with tempfile.NamedTemporaryFile(dir=self.folder,prefix="Mic-",suffix=".wav",delete=False) as file:
+                        self._path=Path(file.name)
+                    try:
+                        self._native=core.Capture(self._path,"" if device is None else info["name"])
+                        return self.state()
+                    except (OSError,RuntimeError):
+                        self._path.unlink(missing_ok=True)
                 rate = round(info["default_samplerate"])
                 if not 8000 <= rate <= 384000 or info["max_input_channels"] < 1:
                     raise ValueError(OPEN_ERROR)
@@ -136,6 +156,11 @@ class Recorder:
 
     def state(self):
         with self._lock:
+            if self._native is not None:
+                mic=self._native
+                full=mic.samples>=mic.rate*MAX_SECONDS
+                return dict(active=not mic.is_set(),seconds=mic.samples/mic.rate,level=mic.level,limit=full,
+                            error=DISCONNECTED if mic.failed or (mic.is_set() and not full) else "")
             take = self._take
             if take is None:
                 return dict(active=False, seconds=0., level=0., limit=False, error="")
@@ -156,6 +181,16 @@ class Recorder:
 
     def stop(self) -> Path:
         with self._lock:
+            if self._native is not None:
+                mic,self._native=self._native,None
+                try:
+                    mic.finish()
+                    if mic.samples*2<mic.rate:
+                        raise ValueError("Hãy thu ít nhất nửa giây.")
+                    return self._path
+                except Exception:
+                    self._path.unlink(missing_ok=True)
+                    raise
             if self._take is None:
                 raise ValueError("Chưa có bản thu.")
             self.state()
@@ -169,6 +204,13 @@ class Recorder:
 
     def cancel(self):
         with self._lock:
+            if self._native is not None:
+                mic,self._native=self._native,None
+                try:
+                    mic.finish()
+                except RuntimeError:
+                    pass
+                self._path.unlink(missing_ok=True)
             self._release()
             self._take = None
 

@@ -7,9 +7,9 @@ import tempfile
 import time
 import numpy as np
 from . import MODEL,GPU,ROOT,SR,FPS
-from scipy.signal import resample_poly
 
 def mono22(pcm):
+    from scipy.signal import resample_poly
     x=pcm.mean(axis=1)
     if np.mean(x*x)<.001*np.mean(pcm[:,0]**2):
         x=pcm[:,0]
@@ -63,5 +63,5 @@ def gpu(pcm,report,high):
                 return np.load(result,allow_pickle=False)
             finally:
                 if proc.poll() is None:
-                    proc.kill()
-                    proc.wait()
+                    from .processes import stop_job
+                    stop_job(proc)

@@ -1,15 +1,15 @@
 from collections import Counter
 import logging
 import numpy as np
-from . import FPS,SR
+from . import FPS,SR,beatgrid
 from . import audio,dsp,inference,recognition as rec
 from .theory import voice,move
 
 MODES=("Fast","Balanced","High Accuracy")
 
 def bar_length(d):
-    num,den=map(int,d["meter"].split("/"))
-    return 60/d["bpm"]*num*4/den
+    grid=beatgrid.Grid(d)
+    return grid.beat_to_time(grid.n)-grid.offset
 
 def progression(chords):
     seq=[]
@@ -123,7 +123,7 @@ def analyze(pcm,mode,report,device="Auto"):
                 den=4 if count==5 else 8
                 rhythm["meter"]=str(count)+"/"+str(den)
                 rhythm["meterConfidence"]=round(float(agreement*.72),3)
-                rhythm["bpm"]=round(rhythm["bpm"]*4/den,2)
+                rhythm["bpm"]=round(rhythm["bpm"]*4/den,3)
                 break
     offsets=np.arange(count)*period+phase
     if len(starts)>=3:
@@ -133,6 +133,10 @@ def analyze(pcm,mode,report,device="Auto"):
             rhythm["offset"]=round(float(offsets[hits.argmax()]),3)
     report(91,"Cấu trúc và đường giai điệu")
     d=dict(mode=mode,duration=duration,engine=engine,chords=chords,**rhythm,**key)
+    if d["offset"]>=duration:
+        d["offset"]=0.
+    d.update(tempo_markers=[],calibrated=False,align_bar1=True)
+    beatgrid.refine(d,pcm)
     d["sections"]=sections(d,x,b,energy,flux)
     d["progression"],d["progressionConfidence"]=progression(chords)
     sal[silent]=0
@@ -152,21 +156,17 @@ def edit_chords(d,action):
         scale=action["scale"]
         offset=float(action["offset"])
         if not (25<=bpm<=300 and meter in ("2/4","3/4","4/4","5/4","6/8","7/8","12/8")
-            and key in rec.PITCH and scale in ("Major","Minor") and 0<=offset<d["duration"]):
+            and key in rec.PITCH and scale in ("Major","Minor") and -60<=offset<d["duration"]):
             raise ValueError("Kiểm tra lại giọng, tempo, nhịp và mốc đầu ô.")
-        d.update(bpm=bpm,meter=meter,key=key,scale=scale,offset=offset,beats=[],edited=True)
+        d.update(bpm=round(bpm,3),calibrated=True,grid_source="manual",meter=meter,key=key,scale=scale,offset=offset,beats=[],edited=True)
         for k in ("keyConfidence","meterConfidence","beatConfidence"):
             d[k]=None
     elif op=="quantize":
-        step=bar_length(d) if action["unit"]=="bar" else 60/d["bpm"]*4/int(d["meter"].split("/")[1])
-        grid=np.arange(d["offset"]%step,d["duration"],step)
-        if action["unit"]=="beat" and d["beats"]:
-            grid=np.array(d["beats"])
-        if len(grid):
-            for left,right in zip(cs,cs[1:]):
-                t=round(float(grid[np.argmin(abs(grid-right["start"]))]),4)
-                if left["start"]+.049<t<right["end"]-.049:
-                    left["end"]=right["start"]=t
+        grid=beatgrid.Grid(d)
+        for left,right in zip(cs,cs[1:]):
+            t=grid.snap(right["start"],grid.n if action["unit"]=="bar" else 1)
+            if left["start"]+.049<t<right["end"]-.049:
+                left["end"]=right["start"]=t
     elif op=="section":
         s=d["sections"][int(action["i"])]
         if action["label"] not in ("Intro","Verse","Chorus","Bridge","Drop","Outro","Đoạn chính"):

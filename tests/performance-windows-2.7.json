@@ -1,0 +1,255 @@
+{
+  "units": {
+    "private": "MiB",
+    "rss": "MiB",
+    "vram": "MiB",
+    "mainVRAM": "MiB",
+    "cpu": "% of total system capacity",
+    "needle": "changes/s",
+    "views": "requests/s",
+    "draws": "redraws/s"
+  },
+  "2.6.0": {
+    "startup_ms": [
+      3008,
+      3295,
+      4079
+    ],
+    "application": {
+      "idle": {
+        "private": 437.1,
+        "rss": 558.1,
+        "parent": 203.6,
+        "vram": 103.7,
+        "mainVRAM": 0.0,
+        "counters": 1
+      },
+      "play": {
+        "cpu": 3.11,
+        "raf": 279.95100857349956,
+        "needle": 60.239458094833395
+      },
+      "zoom_pan": {
+        "cpu": 4.27,
+        "raf": 278.7081937709345,
+        "needle": 75.98860170974356
+      },
+      "transcribe": "Basic Pitch · CUDA",
+      "split": "UVR · SCNet · ONNX · CUDA",
+      "after": {
+        "private": 558.1,
+        "rss": 675.9,
+        "parent": 223.8,
+        "vram": 112.6,
+        "mainVRAM": 0.0,
+        "counters": 1
+      }
+    },
+    "waveforms": {
+      "decode_ms": 113.225,
+      "off": {
+        "first_ms": 49.028,
+        "pan_ms": 2.0867,
+        "cached_ms": 4.8937
+      },
+      "color": {
+        "first_ms": 409.121,
+        "pan_ms": 29.066,
+        "cached_ms": 5.0436
+      },
+      "multiband": {
+        "first_ms": 588.538,
+        "pan_ms": 13.3168,
+        "cached_ms": 5.0741
+      }
+    },
+    "zoom_120Hz": {
+      "zoom120": {
+        "cpu": 6.65,
+        "draws": 119.97800403259403,
+        "input": 120.14464014930597
+      }
+    },
+    "exe_bytes": 106828158,
+    "archive_bytes": 135198852
+  },
+  "2.7.0": {
+    "startup_ms": [
+      3677,
+      1047,
+      963
+    ],
+    "application": {
+      "idle": {
+        "private": 355.5,
+        "rss": 486.1,
+        "parent": 130.9,
+        "vram": 105.5,
+        "mainVRAM": 0.0,
+        "counters": 1
+      },
+      "play": {
+        "cpu": 3.11,
+        "raf": 279.2011398005349,
+        "views": 0,
+        "needle": 59.989501837178494
+      },
+      "zoom_pan": {
+        "cpu": 4.29,
+        "raf": 279.9580062990551,
+        "views": 55.99160125981102,
+        "needle": 75.48867669849521
+      },
+      "audio": [
+        829,
+        0,
+        0,
+        1056
+      ],
+      "transcribe": "Basic Pitch · CUDA",
+      "split": "UVR · SCNet · ONNX · CUDA",
+      "after": {
+        "private": 490.2,
+        "rss": 601.8,
+        "parent": 154.2,
+        "vram": 114.9,
+        "mainVRAM": 0.0,
+        "counters": 1
+      }
+    },
+    "waveforms": {
+      "decode_ms": 87.506,
+      "off": {
+        "first_ms": 11.15,
+        "pan_ms": 0.386,
+        "cached_ms": 0.3693
+      },
+      "color": {
+        "first_ms": 24.694,
+        "pan_ms": 0.4083,
+        "cached_ms": 0.4209
+      },
+      "multiband": {
+        "first_ms": 25.072,
+        "pan_ms": 0.4672,
+        "cached_ms": 0.4594
+      }
+    },
+    "zoom_120Hz": {
+      "zoom120": {
+        "cpu": 5.42,
+        "draws": 119.98000333277787,
+        "input": 120.14664222629561
+      }
+    },
+    "exe_bytes": 11415269,
+    "archive_bytes": 108447728
+  },
+  "device_check": {
+    "device": {
+      "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+      "cores": 16,
+      "ram": 31.2,
+      "gpu": "NVIDIA GeForce RTX 5070, 12227 MiB",
+      "cuda": true,
+      "version": "2.7.0"
+    },
+    "core": "Rust",
+    "containers": [
+      "mp4",
+      "webm",
+      "mkv",
+      "wav",
+      "ogg",
+      "flac",
+      "mp3",
+      "m4a"
+    ],
+    "loopback": true,
+    "CPU": {
+      "engine": "Basic Pitch · CPU",
+      "bpm": 96.0,
+      "names": [
+        "Cmaj7",
+        "Am7",
+        "Fmaj7",
+        "G7",
+        "C",
+        "Am",
+        "F",
+        "G",
+        "Dm7",
+        "G7",
+        "Cmaj7",
+        "C"
+      ],
+      "midiEngine": "Basic Pitch · CPU",
+      "midiNotes": 85
+    },
+    "CUDA": {
+      "engine": "Basic Pitch · CUDA",
+      "bpm": 96.0,
+      "names": [
+        "Cmaj7",
+        "Am7",
+        "Fmaj7",
+        "G7",
+        "C",
+        "Am",
+        "F",
+        "G",
+        "Dm7",
+        "G7",
+        "Cmaj7",
+        "C"
+      ],
+      "midiEngine": "Basic Pitch · CUDA",
+      "midiNotes": 85
+    },
+    "hum": [
+      60,
+      64,
+      67
+    ],
+    "tracks": 4,
+    "demucs": 4,
+    "webview": "Harmonia",
+    "frame": "solid",
+    "resizeEdges": 8,
+    "ok": true
+  },
+  "qa_exit_status": [
+    "POLISH native 0",
+    "SYNC device 0",
+    "SELF 1 0",
+    "POLISH layout 0",
+    "PRODUCER all 0",
+    "CUDA 1 0",
+    "PLAYLIST quick 0",
+    "DEMUCS 1 0"
+  ],
+  "sync": [
+    {
+      "display": 279.9533411098151,
+      "cursor": 59.99000166638895,
+      "wraps": 2,
+      "err": 8.913732140181096e-07
+    },
+    {
+      "callbacks": 438,
+      "buffer": 1056,
+      "peak": 0.41711297631263733,
+      "underflows": 0
+    }
+  ],
+  "models": [
+    "bs ['CUDA'] ['instrumental', 'vocals']",
+    "xl ['CUDA'] ['drums', 'bass', 'other', 'vocals']",
+    "drumsep ['CUDA'] ['kick', 'snare', 'toms', 'hh', 'ride', 'crash']",
+    "scnet ['CUDA'] ['drums', 'bass', 'other', 'vocals']"
+  ],
+  "GuitarSet": "30 tracks 950.67 s root 78.3 quality 75.3 matched 238 of 340 predicted 506 ms 94.53",
+  "pytest": "145 passed in 9.23s",
+  "python_only": "141 passed, 4 skipped in 8.92s",
+  "cargo": "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+}

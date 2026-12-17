@@ -1,14 +1,19 @@
 """Spectral peak interpolation, bass salience, percussive flux, pulse tracking."""
 import numpy as np
-from scipy import ndimage as ndi,signal
-from scipy.fft import rfft
-from . import SR,FPS
+from . import SR,FPS,core
 from .inference import mono22
 
 def normalize(a):
     return a/np.maximum(a.max(axis=-1,keepdims=True),1e-8)
 
+def magnitude(x,n,cols):
+    from scipy.fft import rfft
+    if core:
+        return core.magnitude(np.ascontiguousarray(x,dtype="f4"),n,cols)
+    return np.abs(rfft(x,n=n,axis=-1)[:,:cols])
+
 def spectral(pcm,report):
+    from scipy import ndimage as ndi
     n=int(np.ceil(len(pcm)/2205))
     salience=np.zeros((n,88),dtype="f")
     energy=np.zeros(n,dtype="f")
@@ -26,7 +31,7 @@ def spectral(pcm,report):
         pts=length+((np.arange(end-start)+.5)*1102.5).astype(int)
         waves=np.lib.stride_tricks.sliding_window_view(x,length)[pts-length//2]
         energy[start:end]=np.mean(waves[:,1300:3300]**2,axis=1)**.5
-        mag=np.abs(rfft(waves*window,n=8192,axis=-1)[:,:1024])
+        mag=magnitude(waves*window,8192,1024)
         # Parabolic peak positions on log magnitude. Ignore bins under local floor.
         mid=mag[:,1:-1]
         r,k=np.nonzero((mid>mag[:,:-2])&(mid>=mag[:,2:])&(mid>mag.max(axis=1)[:,None]*.013))
@@ -41,7 +46,7 @@ def spectral(pcm,report):
         # Onsets at 100 Hz. A separate low band measures accents.
         t=length+(np.arange(-1,(end-start)*5)*220.5).astype(int)
         short=np.lib.stride_tricks.sliding_window_view(x,1024)[t-512]
-        power=np.abs(rfft(short*np.hanning(1024).astype("f"),axis=-1))[:,:360]
+        power=magnitude(short*np.hanning(1024).astype("f"),1024,360)
         flux=np.maximum(np.diff(np.log1p(4*power),axis=0),0)
         onset[5*start:5*end]=flux.sum(1)
         sub[5*start:5*end]=flux[:,:8].sum(1)
@@ -52,6 +57,8 @@ def spectral(pcm,report):
     return normalize(np.maximum(0,salience)),energy,onset,sub
 
 def pulse(flux,sub,duration):
+    from scipy import ndimage as ndi
+    from scipy import signal
     f=np.clip(flux-ndi.median_filter(flux,13)*.8,0,None)
     f=ndi.gaussian_filter1d(f,1.)
     f=np.minimum(f,np.percentile(f,99.8)+1e-5)
@@ -63,9 +70,7 @@ def pulse(flux,sub,duration):
     score=sum(w*np.interp(lag*j,np.arange(len(corr)),corr,right=0.) for j,w in [(1,1),(2,.57),(3,.39),(4,.32)])
     score*=np.exp(-.6*np.log(lag/52)**2)
     best=lag[np.argmax(score)]
-    bpm=round(6000/best,1)
-    if abs(bpm-round(bpm))<.32:
-        bpm=round(bpm)
+    bpm=round(float(6000/best),3)
     period=6000/bpm
     sm=ndi.gaussian_filter1d(f,2.2)
     phases=np.arange(0,period,1.)

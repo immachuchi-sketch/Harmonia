@@ -17,8 +17,12 @@ def main():
         from harmonia.selfcheck import run
         return run()
     from webview.dom import DOMEventHandler
-    from harmonia.service import Studio
-    studio=Studio()
+    from concurrent.futures import ThreadPoolExecutor
+    def initialize():
+        from harmonia.service import Studio
+        return Studio()
+    pool=ThreadPoolExecutor(max_workers=1,thread_name_prefix="startup")
+    studio=pool.submit(initialize)
     from harmonia.interface import page as render_page
     page=render_page()
     from harmonia.native import create_window
@@ -27,17 +31,18 @@ def main():
         try:
             files=event["dataTransfer"]["files"]
             if files:
-                studio.start(files[0]["pywebviewFullPath"])
+                studio.result().start(files[0]["pywebviewFullPath"])
         except Exception:
             logging.exception("Drop")
-            studio.message="Không đọc được đường dẫn kéo thả. Dùng nút Mở tệp."
+            studio.result().message="Không đọc được đường dẫn kéo thả. Dùng nút Mở tệp."
     def loaded():
         window.dom.document.events.drop+=DOMEventHandler(drop,prevent_default=True)
     window.events.loaded+=loaded
     try:
         webview.start(gui="edgechromium",private_mode=True,debug=False)
     finally:
-        studio.close()
+        pool.shutdown()
+        studio.result().close()
 
 if __name__=="__main__":
     multiprocessing.freeze_support()

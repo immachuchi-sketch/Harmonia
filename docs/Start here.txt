@@ -1,0 +1,19 @@
+﻿Harmonia 3.0.4  ·  Windows x64
+
+Giải nén cả thư mục và chạy Harmonia.exe. Giữ thư mục worker cạnh EXE.
+Cần Microsoft Edge WebView2 Runtime. Bản này chưa ký số.
+
+Kéo tệp nhạc vào cửa sổ hoặc chọn Mở tệp nhạc. Bài mẫu sẽ mở khi thư viện còn trống.
+Trong Piano roll, chọn nguồn nốt và bấm Lưu MIDI (Ctrl+S). Kéo tệp .mid vào FL Studio.
+Để phân biệt giai điệu, bass và hợp âm bằng màu, chọn Cài đặt → Tô màu nốt theo lớp nhạc → Lưu.
+Bấm biểu tượng xếp lớp cạnh nút ghim để đổi nền ngay. Hồ sơ mới dùng Liquid Glass.
+Trong Cài đặt, tắt Nền tối đặc rồi bấm Lưu để dùng kính.
+UVR → UVR6 dùng bản Ultimate Vocal Remover 6 và model đã cài trên máy. Các gói CUDA và UVR cài riêng.
+
+Extract the entire folder, keep worker next to Harmonia.exe, and open Harmonia.exe.
+This unsigned build needs Microsoft Edge WebView2 Runtime. Click VI to switch to English.
+Drop a song into the window and select a note source in Piano roll. Use Ctrl+S to save MIDI.
+Enable Settings → Color notes by layer for blue melody, red bass and gold chords.
+Use the layers icon beside Pin to switch instantly. New libraries start in Liquid Glass.
+In Settings, turn off Solid Dark and click Save for transparency.
+UVR → UVR6 uses your local installation and models. GPU and UVR extensions are optional.

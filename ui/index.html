@@ -13,6 +13,8 @@
  </div>
  <div id="engine"></div>
  <div id="caption">
+ <button type="button" id="pinTop" data-icon="pin" data-hint="pinTop" aria-pressed="false"></button>
+ <button type="button" id="miniWin" data-icon="miniWin" data-hint="miniWin" aria-pressed="false"></button>
  <button data-win="min"><svg viewBox="0 0 16 16"><path d="M2.5 8.5h11"/></svg></button>
  <button data-win="max"><svg viewBox="0 0 16 16"><rect x="3" y="3" rx="1.6" width="10" height="10"/><path d="M6 4V2h8v8h-2M2 6h8v8H2z"/></svg></button>
  <button data-win="close"><svg viewBox="0 0 16 16"><path d="m3 3 10 10M3 13 13 3"/></svg></button>
@@ -22,6 +24,7 @@
 
  <button class="openFile" data-act="file" data-icon="plus" data-t="import"></button>
  <button class="record" data-act="mic" data-icon="mic" data-t="mic" data-hint="micHint"></button>
+ <button id="recordOut" data-icon="computer" data-t="recordOut"></button>
  <div class="railTitle"><b data-t="library"></b><small id="count"></small><button class="icon" data-act="history" data-icon="history" data-hint="history"></button></div>
  <label class="search"><i data-icon="search"></i><input type="search" id="search" autocomplete="off" data-hint="search"></label>
  <div id="songs"></div>
@@ -47,17 +50,23 @@
    <div class="actions"><button class="primary" data-act="file" data-icon="open" data-t="open"></button>
    <button class="soft record" data-act="mic" data-icon="mic" data-t="mic"></button>
    <button class="soft" data-act="practice" data-icon="play" data-t="practice"></button></div>
-   <small>MP3 · WAV · FLAC · M4A · OGG</small>
+   <small>MP3 · WAV · FLAC · M4A · OGG · MP4 · MKV · WebM</small>
   </div>
  </section>
  <section id="studio" hidden>
   <header>
    <button class="railToggle icon" data-act="rail" data-icon="rail" data-hint="showRail"></button>
-   <section class="title"><h1 id="songName"></h1></section>
+   <section class="title"><h1 id="songName"></h1><small id="miniTitle"></small><strong id="miniChord"></strong></section>
    <button id="metadata" data-act="meta" data-hint="meta"></button>
+   <div id="timing" class="actions">
+    <button data-tempo="half" data-hint="half">÷2</button><button data-tempo="double" data-hint="double">×2</button>
+    <button data-tempo="beat" data-hint="downbeat" data-icon="flag"></button>
+    <button id="clickBeat" data-icon="clickBeat" aria-pressed="false" data-hint="clickBeat"></button>
+    <button id="beatMenu" data-icon="down" data-hint="clickLevel"></button>
+   </div>
    <div class="actions topButtons">
     <button class="icon glasskey" id="micCompact" data-act="mic" data-icon="mic" data-hint="micHint"></button>
-    <button class="primary" id="saveMidi" data-act="saveMidi" data-icon="export" data-t="saveMidi" data-hint="saveHint"></button>
+    <button class="primary" id="saveMidi" data-out="roll" data-act="saveMidi" data-icon="export" data-t="saveMidi" data-hint="saveHint"></button>
     <button class="icon glasskey" data-act="export" data-icon="more" data-hint="otherExport"></button>
    </div>
   </header>
@@ -66,6 +75,11 @@
     <label class="sourceWrap busPicker" hidden><select id="bus"></select><i data-icon="down"></i></label>
     <div id="phrase"></div>
     <div class="actions">
+     <button id="gridMode" aria-pressed="false" aria-controls="calibrate">Grid / Sync</button>
+     <button id="unit"></button>
+     <label class="sourceWrap snapPicker"><select id="gridSnap"></select><i data-icon="down"></i></label>
+     <button id="follow" class="icon" data-icon="follow"></button>
+     <span class="sep"></span>
      <button id="roman" data-act="roman" data-hint="roman" aria-pressed="false">I · IV · V</button>
      <span class="sep"></span>
      <button class="icon" data-act="zoomout" data-icon="minus" data-hint="zoomout"></button>
@@ -73,11 +87,19 @@
      <button class="icon" data-act="fit" data-icon="fit" data-hint="fit"></button>
     </div>
    </div>
+   <div id="calibrate" hidden></div>
+   <div id="navigator" tabindex="0" role="slider" aria-valuemin="0">
+    <canvas id="navWave"></canvas><div id="navThumb"><i data-edge="in"></i><i data-edge="out"></i></div>
+   </div>
+   <div id="timeAxis">
+   <div class="readout"><small id="posLabel"></small><b id="barLocation"></b><small id="timeLocation"></small></div>
    <div id="wave">
     <canvas id="timeline" tabindex="0" role="slider" aria-valuemin="0" data-hint="timeline"></canvas>
     <div class="played"><canvas id="playedWave"></canvas></div>
     <div id="selection" hidden></div>
     <div id="cursor"></div><div id="hoverLine" hidden></div><div id="tip" hidden></div>
+   </div>
+   <div class="readout"><small id="nowLabel"></small><b id="nowChord"></b><small id="nowPitches"></small></div>
    </div>
    <div class="row waveInfo">
     <span id="confidence"></span><span id="trackStatus" role="status" hidden></span><span id="help" data-t="guide"></span>
@@ -90,8 +112,14 @@
      <div class="tabs">
      <button data-tab="roll" data-icon="roll" data-t="roll"></button>
      <button data-tab="bars" data-icon="grid" data-t="bars"></button>
-     <button data-tab="mixer" data-icon="mix" data-t="stems"></button></div>
+     <button data-tab="mixer" data-icon="mix" data-t="stems"></button>
+     <button data-tab="uvr" data-icon="uvr" data-hint="uvrTitle" data-t="uvr"></button></div>
+     <div id="uvrEngine" role="group" data-hint="uvrEngineTitle" hidden>
+      <button data-engine="uvr" data-hint="uvrBuiltIn" aria-controls="uvr" aria-pressed="true">Harmonia</button>
+      <button data-engine="uvr6" data-hint="uvr6Title" aria-controls="uvr6" aria-pressed="false" data-t="uvr6"></button>
+     </div>
      <div class="push"></div>
+     <button id="pack" class="soft" data-hint="pack" data-t="flPack" data-icon="package"></button>
      <button class="icon" id="fullRoll" data-act="fullRoll" data-icon="expand" data-hint="fullRoll"></button>
      <button class="icon" data-act="undo" id="undo" data-icon="undo" data-hint="undo"></button>
      <button class="icon" data-act="tools" data-icon="sliders" data-hint="tools"></button>
@@ -101,10 +129,13 @@
      <div class="midiRow">
       <label class="sourceWrap"><select id="source" data-hint="source"></select><i data-icon="down"></i></label>
       <div id="legend"></div><div class="push"></div>
+      <button id="cleanMidi" class="icon" data-icon="tidy" data-hint="cleanMidi"></button>
       <button id="monitor" data-act="monitor" data-hint="monitor" data-icon="phones" aria-pressed="false" data-t="monitorShort"></button>
      </div>
-     <div class="rollLayer"><canvas id="notes" tabindex="0" role="slider" aria-valuemin="0" data-hint="rollSeek"></canvas><div id="rollCursor"></div><div id="noteStatus" hidden></div></div></div>
+     <div class="rollLayer"><canvas id="notes" tabindex="0" role="slider" aria-valuemin="0" data-hint="rollSeek"></canvas><canvas id="activeNotes" aria-hidden="true"></canvas><div id="rollCursor"></div><div id="noteStatus" hidden></div></div></div>
     <div id="mixer" hidden></div>
+    <div id="uvr" hidden></div>
+    <div id="uvr6" hidden></div>
    </section>
    <section id="voiceInspector" hidden>
     <div class="row inspectTitle"><b id="voiceTitle"></b><small id="voiceNumber"></small></div>
@@ -143,6 +174,7 @@
  </div>
  <div class="actions volume"><button class="icon" data-act="mute" data-icon="speaker" data-hint="mute"></button><input type="range" id="vol" min="0" max="100" value="74" data-hint="vol"></div>
 </footer>
+<div id="producePop" popover></div>
 <section id="job" hidden><div><b id="stage"></b><span id="percent"></span><progress max="100"></progress></div>
  <button data-act="pause" id="pause" data-t="pause"></button><button data-act="cancel" data-t="cancel"></button></section>
 <div id="drop" data-t="drop" hidden></div><div id="toast" role="status" hidden></div>

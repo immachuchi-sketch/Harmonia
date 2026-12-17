@@ -31,6 +31,29 @@ Object.assign(translations,{
  "Không lưu được bản thu. Kiểm tra dung lượng trống.":"Cannot save this take. Check free disk space."
 });
 const layerKeys=["chords","bass","melody"];
+// The legend, canvas and playback overlay all use the same layer identity.
+const notePalette={};
+function setNotePalette(color){
+ document.documentElement.classList.toggle("pitch-colors",color);
+ Object.assign(notePalette,Object.fromEntries(layerKeys.map(key=>{
+ const base=getComputedStyle(document.documentElement).getPropertyValue("--note-"+key).trim();
+ const lit=base.replace(/[0-9a-f]{2}/gi,hex=>Math.round(parseInt(hex,16)*.63+255*.37).toString(16));
+  return [key,{base,lit}];
+ })));
+}
+try{setNotePalette(localStorage.getItem("pitch-colors")==="true")}catch{setNotePalette(false)}
+function rollTone(index){
+ if(midiSource==="arrangement")return layerKeys[index];
+ const bus=d.stemKeys[d.bus];
+ if(bus==="bass")return "bass";
+ if(midiSource==="hum"||["vocals","lead","backing"].includes(bus))return "melody";
+ return "pitch";
+}
+function noteTone(tone,n){
+ if(tone!=="pitch")return notePalette[tone];
+ // Unlabelled transcription has no instrument roles. Color by register only.
+ return n<48?notePalette.bass:n<65?notePalette.chords:notePalette.melody;
+}
 let midiSource="arrangement",trackFlags=[true,true,true],monitoring=false,loadingSource="",midiSaving=false;
 let rollParts=[],noteTotal=0,activeGroups=[];
 function sourceOptions(){
@@ -45,11 +68,16 @@ function setupRoll(){
  sourceOptions();
  const legend=$("#legend");
  if(arranged){
+  delete legend.dataset.tone;legend.removeAttribute("title");legend.style.removeProperty("--note-color");
   const titles=[tr("bars"),"Bass",tr("melody")];
-  legend.innerHTML=layerKeys.map((k,i)=>`<button type="button" data-layer="${i}" ${d[k].length?"":"disabled"} aria-pressed="${trackFlags[i]&&d[k].length>0}">${titles[i]}</button>`).join("");
-  rollParts=layerKeys.map((k,i)=>trackFlags[i]?d[k]:[]);
+  legend.innerHTML=layerKeys.map((k,i)=>`<button type="button" data-layer="${i}" style="--note-color:${notePalette[k].base}" ${i===0?'data-out="chords"':""} ${d[k].length?"":"disabled"} aria-pressed="${trackFlags[i]&&d[k].length>0}">${titles[i]}</button>`).join("");
+  rollParts=layerKeys.map((k,i)=>trackFlags[i]?(d.preview||d)[k]:[]);
   activeGroups=layerKeys.filter((k,i)=>trackFlags[i]&&d[k].length);
  }else{
+  const tone=rollTone(0);
+  legend.dataset.tone=tone;
+  legend.style.setProperty("--note-color",notePalette[tone]?.base||"transparent");
+  legend.title=tone==="pitch"?t("Màu theo cao độ · đỏ trầm, vàng trung, xanh cao","By pitch · red low, gold mid, blue high"):tone==="bass"?"Bass":tr("melody");
   const raw=part?.notes||[];
   let latest=0;
   rollParts=[raw.map(([start,end,note,velocity])=>({start,end,note,velocity,latest:latest=Math.max(latest,end)}))];
@@ -211,3 +239,4 @@ function syncInspector(){
  }
 }
 $("#voiceHear").onclick=()=>api("listen",{instrument:"Piano",notes:[rollParts[0][vocalIndex].note]});
+

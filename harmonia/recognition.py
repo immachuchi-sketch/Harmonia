@@ -1,6 +1,5 @@
 """Frame evidence + key and bass priors + transition-penalized sequence decoding."""
 import numpy as np
-from scipy import ndimage as ndi
 from . import FPS
 from .theory import PITCH,FORMS,voice,symbol
 from .dsp import normalize
@@ -28,6 +27,7 @@ def key_of(chroma,bass):
     return dict(key=PITCH[idx%12],scale=("Major" if idx<12 else "Minor"),keyConfidence=round(float(conf),3))
 
 def features(dsp,net,energy):
+    from scipy import ndimage as ndi
     sal=dsp
     if net is not None:
         ai=normalize(np.maximum(net-.095,0)**.85)
@@ -109,6 +109,7 @@ def decode(chroma,bass,silent,rhythm,key,duration,report):
     return output
 
 def line(sal,low,duration):
+    from scipy import ndimage as ndi
     pitches=np.arange(21,109)
     weights=np.where((pitches>=27)&(pitches<=56),np.exp((47-pitches)*.053),0) if low else np.where(
         (pitches>=55)&(pitches<=91),np.exp((pitches-64)*.037),0)

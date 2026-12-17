@@ -1,7 +1,19 @@
-import json,sqlite3,zlib
+import json,logging,sqlite3,zlib
 from pathlib import Path
 from contextlib import contextmanager
 from . import VERSION
+
+def _unpack(blob, field):
+    try:
+        value=json.loads(zlib.decompress(blob))
+        if isinstance(value,dict) and isinstance(value.get(field),list):
+            if field=="notes" or (isinstance(value.get("duration"),(float,int))
+                    and 0<value["duration"]<=3600 and {"mode","meter","key","scale","bpm"}<=value.keys()):
+                return value
+    except (ValueError,TypeError,zlib.error):
+        pass
+    logging.warning("Unreadable %s cache, using fallback",field)
+    return None
 
 class Library:
     def __init__(self,folder):
@@ -40,14 +52,18 @@ class Library:
             row=db.execute("SELECT original,edits FROM cache WHERE id=? AND mode=? AND version=?",
                            (key,mode,VERSION)).fetchone()
             if row:
-                return json.loads(zlib.decompress(row["original"] if original else row["edits"]))
+                if not original:
+                    edited=_unpack(row["edits"],"chords")
+                    if edited is not None:
+                        return edited
+                return _unpack(row["original"],"chords")
 
     def put(self,key,path,d,elapsed=None):
         data=zlib.compress(json.dumps(d,ensure_ascii=False,allow_nan=False).encode(),3)
         args=key,d["mode"],VERSION
         with self.connect() as db:
             db.execute("INSERT OR REPLACE INTO songs(id,title,path,duration,mode,summary) VALUES(?,?,?,?,?,?)",
-                (key,path.stem,str(path),d["duration"],d["mode"],f'{d["key"]} {d["scale"]}  ·  {d["bpm"]:g} BPM'))
+                (key,path.stem,str(path),d["duration"],d["mode"],f'{d["key"]} {d["scale"]}  ·  {d["bpm"]:.3f} BPM'))
             if elapsed is not None:
                 db.execute("INSERT OR REPLACE INTO cache VALUES(?,?,?,?,?)",(*args,data,data))
                 db.execute("INSERT INTO history(id,mode,engine,elapsed) VALUES(?,?,?,?)",
@@ -64,7 +80,7 @@ class Library:
                            (*spec,zlib.compress(json.dumps(result,allow_nan=False).encode(),3)))
                 return result
             row=db.execute("SELECT notes FROM transcription WHERE id=? AND mode=? AND model=?",spec).fetchone()
-            return json.loads(zlib.decompress(row[0])) if row else None
+            return _unpack(row[0],"notes") if row else None
 
     def remove(self,key):
         with self.connect() as db:

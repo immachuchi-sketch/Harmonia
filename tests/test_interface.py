@@ -15,7 +15,7 @@ def test_local_assets_and_script_order():
 def test_preferences_roundtrip(tmp_path,monkeypatch):
     monkeypatch.setattr(interface,"HOME",tmp_path)
     initial=interface.preferences()
-    assert initial["language"]=="vi" and initial["first"] is True and initial["glass"]=="clear"
+    assert initial["language"]=="vi" and initial["first"] is True and initial["glass"]=="smoked"
     interface.preferences({"language":"en","glass":"smoked","last":"x"*64,"ignored":2,"first":False})
     interface.preferences({"language":"fr","glass":"heavy","rail":False,"last":"a"*65,"first":"true"})
     values={"language":"en","glass":"smoked","last":"x"*64,"rail":False,"first":False}
@@ -32,10 +32,10 @@ def test_preferences_upgrade(tmp_path,monkeypatch):
     for prior in ({"language":"en"},{"language":"en","glass":None}):
         path.write_text(json.dumps(prior))
         loaded=interface.preferences()
-        assert loaded["language"]=="en" and loaded["glass"]=="clear"
+        assert loaded["language"]=="en" and loaded["glass"]=="smoked"
     interface.preferences({"glass":"smoked"})
     interface.preferences({"glass":"clear"})
-    assert interface.preferences()==loaded
+    assert interface.preferences()=={**loaded,"glass":"clear"}
 
 
 def test_waveform_stereo_and_zoom():

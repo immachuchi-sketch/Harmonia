@@ -1,0 +1,20 @@
+/* Keep the engine choice adjacent to the main UVR tab. The GlassTabs host
+   owns its surface. Leaving this wrapper plain also keeps the lens unobstructed. */
+#workspace nav #uvrEngine:not([hidden]) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-inline-start: 8px;
+}
+@container lower (max-width: 1010px) {
+  #workspace nav:has(#uvrEngine:not([hidden])) .tabs {
+    margin-right: 0;
+  }
+  #workspace nav #uvrEngine:not([hidden]) {
+    margin-inline: 0 auto;
+  }
+  #workspace nav #uvrEngine .lg-tabs button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+}

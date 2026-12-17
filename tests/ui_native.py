@@ -276,6 +276,10 @@ def run(base):
             record(invoke(lambda: [w.native.webview.DefaultBackgroundColor.ToString(),w.native.BackColor.ToString(),
                    str(w.native.Bounds), str(w.native.ClientRectangle), stage.user.GetForegroundWindow() == stage.hwnd,
                    hex(stage.user.GetWindowLongW(stage.hwnd,-16)&0xffffffff),w._js_api.chrome('state')]))
+            expect("document.documentElement.dataset.glass==='smoked'")
+            snap("default")
+            js("document.documentElement.dataset.glass='clear'")
+            time.sleep(.3)
             invoke(stage.backdrop, 0)
             time.sleep(.4)
             a = snap('probe-a')

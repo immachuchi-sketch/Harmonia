@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T09:27:23Z",
+  "title": "Design System: Harmonia",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "tonalRamp": [
+          "oklch(15% 0.0022 264.3)",
+          "oklch(26% 0.0044 264.3)",
+          "oklch(38% 0.0066 264.3)",
+          "oklch(49% 0.0081 264.3)",
+          "oklch(61% 0.0088 264.3)",
+          "oklch(72% 0.0088 264.3)",
+          "oklch(84% 0.0069 264.3)",
+          "oklch(95% 0.0024 264.3)"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Library and transport",
+        "tonalRamp": [
+          "oklch(15% 0.0026 268.2)",
+          "oklch(26% 0.0051 268.2)",
+          "oklch(38% 0.0077 268.2)",
+          "oklch(49% 0.0094 268.2)",
+          "oklch(61% 0.0102 268.2)",
+          "oklch(72% 0.0102 268.2)",
+          "oklch(84% 0.0081 268.2)",
+          "oklch(95% 0.0028 268.2)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel charcoal",
+        "tonalRamp": [
+          "oklch(15% 0.0030 270.9)",
+          "oklch(26% 0.0059 270.9)",
+          "oklch(38% 0.0089 270.9)",
+          "oklch(49% 0.0109 270.9)",
+          "oklch(61% 0.0118 270.9)",
+          "oklch(72% 0.0118 270.9)",
+          "oklch(84% 0.0093 270.9)",
+          "oklch(95% 0.0032 270.9)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft slate",
+        "tonalRamp": [
+          "oklch(15% 0.0034 267.1)",
+          "oklch(26% 0.0068 267.1)",
+          "oklch(38% 0.0102 267.1)",
+          "oklch(49% 0.0125 267.1)",
+          "oklch(61% 0.0136 267.1)",
+          "oklch(72% 0.0136 267.1)",
+          "oklch(84% 0.0107 267.1)",
+          "oklch(95% 0.0037 267.1)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Divider gray",
+        "tonalRamp": [
+          "oklch(15% 0.0037 269.2)",
+          "oklch(26% 0.0074 269.2)",
+          "oklch(38% 0.0111 269.2)",
+          "oklch(49% 0.0136 269.2)",
+          "oklch(61% 0.0148 269.2)",
+          "oklch(72% 0.0148 269.2)",
+          "oklch(84% 0.0117 269.2)",
+          "oklch(95% 0.0040 269.2)"
+        ]
+      },
+      "clip": {
+        "role": "neutral",
+        "displayName": "Chord slate",
+        "tonalRamp": [
+          "oklch(15% 0.0051 273.1)",
+          "oklch(26% 0.0102 273.1)",
+          "oklch(38% 0.0153 273.1)",
+          "oklch(49% 0.0188 273.1)",
+          "oklch(61% 0.0204 273.1)",
+          "oklch(72% 0.0204 273.1)",
+          "oklch(84% 0.0161 273.1)",
+          "oklch(95% 0.0055 273.1)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper white",
+        "tonalRamp": [
+          "oklch(15% 0.0011 258.3)",
+          "oklch(26% 0.0023 258.3)",
+          "oklch(38% 0.0034 258.3)",
+          "oklch(49% 0.0042 258.3)",
+          "oklch(61% 0.0045 258.3)",
+          "oklch(72% 0.0045 258.3)",
+          "oklch(84% 0.0036 258.3)",
+          "oklch(95% 0.0012 258.3)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted gray",
+        "tonalRamp": [
+          "oklch(15% 0.0046 264.5)",
+          "oklch(26% 0.0093 264.5)",
+          "oklch(38% 0.0139 264.5)",
+          "oklch(49% 0.0171 264.5)",
+          "oklch(61% 0.0186 264.5)",
+          "oklch(72% 0.0186 264.5)",
+          "oklch(84% 0.0147 264.5)",
+          "oklch(95% 0.0050 264.5)"
+        ]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Quiet gray",
+        "tonalRamp": [
+          "oklch(15% 0.0055 264.4)",
+          "oklch(26% 0.0110 264.4)",
+          "oklch(38% 0.0166 264.4)",
+          "oklch(49% 0.0203 264.4)",
+          "oklch(61% 0.0221 264.4)",
+          "oklch(72% 0.0221 264.4)",
+          "oklch(84% 0.0174 264.4)",
+          "oklch(95% 0.0060 264.4)"
+        ]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal mint",
+        "tonalRamp": [
+          "oklch(15% 0.0249 173.7)",
+          "oklch(26% 0.0499 173.7)",
+          "oklch(38% 0.0748 173.7)",
+          "oklch(49% 0.0918 173.7)",
+          "oklch(61% 0.0998 173.7)",
+          "oklch(72% 0.0998 173.7)",
+          "oklch(84% 0.0788 173.7)",
+          "oklch(95% 0.0269 173.7)"
+        ]
+      },
+      "audio": {
+        "role": "secondary",
+        "displayName": "Audio lavender",
+        "tonalRamp": [
+          "oklch(15% 0.0246 289.1)",
+          "oklch(26% 0.0492 289.1)",
+          "oklch(38% 0.0738 289.1)",
+          "oklch(49% 0.0905 289.1)",
+          "oklch(61% 0.0984 289.1)",
+          "oklch(72% 0.0984 289.1)",
+          "oklch(84% 0.0777 289.1)",
+          "oklch(95% 0.0266 289.1)"
+        ]
+      },
+      "ice": {
+        "role": "secondary",
+        "displayName": "Ice blue",
+        "tonalRamp": [
+          "oklch(15% 0.0203 244.5)",
+          "oklch(26% 0.0407 244.5)",
+          "oklch(38% 0.0610 244.5)",
+          "oklch(49% 0.0748 244.5)",
+          "oklch(61% 0.0814 244.5)",
+          "oklch(72% 0.0814 244.5)",
+          "oklch(84% 0.0643 244.5)",
+          "oklch(95% 0.0220 244.5)"
+        ]
+      },
+      "lilac": {
+        "role": "secondary",
+        "displayName": "Section lilac",
+        "tonalRamp": [
+          "oklch(15% 0.0266 292.3)",
+          "oklch(26% 0.0532 292.3)",
+          "oklch(38% 0.0798 292.3)",
+          "oklch(49% 0.0979 292.3)",
+          "oklch(61% 0.1065 292.3)",
+          "oklch(72% 0.1065 292.3)",
+          "oklch(84% 0.0841 292.3)",
+          "oklch(95% 0.0287 292.3)"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Section sage",
+        "tonalRamp": [
+          "oklch(15% 0.0210 167.4)",
+          "oklch(26% 0.0420 167.4)",
+          "oklch(38% 0.0630 167.4)",
+          "oklch(49% 0.0773 167.4)",
+          "oklch(61% 0.0841 167.4)",
+          "oklch(72% 0.0841 167.4)",
+          "oklch(84% 0.0664 167.4)",
+          "oklch(95% 0.0227 167.4)"
+        ]
+      },
+      "amber": {
+        "role": "tertiary",
+        "displayName": "Apricot",
+        "tonalRamp": [
+          "oklch(15% 0.0242 66.8)",
+          "oklch(26% 0.0484 66.8)",
+          "oklch(38% 0.0726 66.8)",
+          "oklch(49% 0.0891 66.8)",
+          "oklch(61% 0.0969 66.8)",
+          "oklch(72% 0.0969 66.8)",
+          "oklch(84% 0.0765 66.8)",
+          "oklch(95% 0.0262 66.8)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Error coral",
+        "tonalRamp": [
+          "oklch(15% 0.0274 25.9)",
+          "oklch(26% 0.0548 25.9)",
+          "oklch(38% 0.0822 25.9)",
+          "oklch(49% 0.1008 25.9)",
+          "oklch(61% 0.1095 25.9)",
+          "oklch(72% 0.1095 25.9)",
+          "oklch(84% 0.0865 25.9)",
+          "oklch(95% 0.0296 25.9)"
+        ]
+      },
+      "wave": {
+        "role": "neutral",
+        "displayName": "Waveform ground",
+        "tonalRamp": [
+          "oklch(15% 0.0031 270.8)",
+          "oklch(26% 0.0061 270.8)",
+          "oklch(38% 0.0092 270.8)",
+          "oklch(49% 0.0113 270.8)",
+          "oklch(61% 0.0123 270.8)",
+          "oklch(72% 0.0123 270.8)",
+          "oklch(84% 0.0097 270.8)",
+          "oklch(95% 0.0033 270.8)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover wash",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(38% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(72% 0.0000 0.0)",
+          "oklch(84% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Selection wash",
+        "tonalRamp": [
+          "oklch(15% 0.0249 173.7)",
+          "oklch(26% 0.0499 173.7)",
+          "oklch(38% 0.0748 173.7)",
+          "oklch(49% 0.0918 173.7)",
+          "oklch(61% 0.0998 173.7)",
+          "oklch(72% 0.0998 173.7)",
+          "oklch(84% 0.0788 173.7)",
+          "oklch(95% 0.0269 173.7)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Deep green ink",
+        "tonalRamp": [
+          "oklch(15% 0.0072 172.4)",
+          "oklch(26% 0.0144 172.4)",
+          "oklch(38% 0.0216 172.4)",
+          "oklch(49% 0.0264 172.4)",
+          "oklch(61% 0.0287 172.4)",
+          "oklch(72% 0.0287 172.4)",
+          "oklch(84% 0.0227 172.4)",
+          "oklch(95% 0.0078 172.4)"
+        ]
+      },
+      "signal-hover": {
+        "role": "primary",
+        "displayName": "Mint hover",
+        "tonalRamp": [
+          "oklch(15% 0.0207 174.7)",
+          "oklch(26% 0.0414 174.7)",
+          "oklch(38% 0.0621 174.7)",
+          "oklch(49% 0.0762 174.7)",
+          "oklch(61% 0.0828 174.7)",
+          "oklch(72% 0.0828 174.7)",
+          "oklch(84% 0.0654 174.7)",
+          "oklch(95% 0.0224 174.7)"
+        ]
+      },
+      "signal-pressed": {
+        "role": "primary",
+        "displayName": "Mint pressed",
+        "tonalRamp": [
+          "oklch(15% 0.0237 174.4)",
+          "oklch(26% 0.0475 174.4)",
+          "oklch(38% 0.0712 174.4)",
+          "oklch(49% 0.0873 174.4)",
+          "oklch(61% 0.0949 174.4)",
+          "oklch(72% 0.0949 174.4)",
+          "oklch(84% 0.0750 174.4)",
+          "oklch(95% 0.0256 174.4)"
+        ]
+      },
+      "soft-hover": {
+        "role": "neutral",
+        "displayName": "Slate hover",
+        "tonalRamp": [
+          "oklch(15% 0.0046 268.2)",
+          "oklch(26% 0.0091 268.2)",
+          "oklch(38% 0.0137 268.2)",
+          "oklch(49% 0.0168 268.2)",
+          "oklch(61% 0.0183 268.2)",
+          "oklch(72% 0.0183 268.2)",
+          "oklch(84% 0.0144 268.2)",
+          "oklch(95% 0.0049 268.2)"
+        ]
+      },
+      "floating": {
+        "role": "neutral",
+        "displayName": "Floating panel",
+        "tonalRamp": [
+          "oklch(15% 0.0034 267.0)",
+          "oklch(26% 0.0069 267.0)",
+          "oklch(38% 0.0103 267.0)",
+          "oklch(49% 0.0126 267.0)",
+          "oklch(61% 0.0137 267.0)",
+          "oklch(72% 0.0137 267.0)",
+          "oklch(84% 0.0109 267.0)",
+          "oklch(95% 0.0037 267.0)"
+        ]
+      },
+      "playing": {
+        "role": "primary",
+        "displayName": "Current measure",
+        "tonalRamp": [
+          "oklch(15% 0.0076 185.7)",
+          "oklch(26% 0.0153 185.7)",
+          "oklch(38% 0.0229 185.7)",
+          "oklch(49% 0.0281 185.7)",
+          "oklch(61% 0.0306 185.7)",
+          "oklch(72% 0.0306 185.7)",
+          "oklch(84% 0.0242 185.7)",
+          "oklch(95% 0.0083 185.7)"
+        ]
+      },
+      "search": {
+        "role": "neutral",
+        "displayName": "Search field",
+        "tonalRamp": [
+          "oklch(15% 0.0027 268.1)",
+          "oklch(26% 0.0053 268.1)",
+          "oklch(38% 0.0080 268.1)",
+          "oklch(49% 0.0098 268.1)",
+          "oklch(61% 0.0106 268.1)",
+          "oklch(72% 0.0106 268.1)",
+          "oklch(84% 0.0084 268.1)",
+          "oklch(95% 0.0029 268.1)"
+        ]
+      },
+      "natural": {
+        "role": "neutral",
+        "displayName": "Natural key",
+        "tonalRamp": [
+          "oklch(15% 0.0024 273.3)",
+          "oklch(26% 0.0049 273.3)",
+          "oklch(38% 0.0073 273.3)",
+          "oklch(49% 0.0089 273.3)",
+          "oklch(61% 0.0097 273.3)",
+          "oklch(72% 0.0097 273.3)",
+          "oklch(84% 0.0077 273.3)",
+          "oklch(95% 0.0026 273.3)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Track heading",
+        "purpose": "Track name or empty state."
+      },
+      "title": {
+        "displayName": "Dialog title",
+        "purpose": "Name of the active editor."
+      },
+      "current-chord": {
+        "displayName": "Current chord",
+        "purpose": "Read the chord at the playhead."
+      },
+      "measure-chord": {
+        "displayName": "Measure chord",
+        "purpose": "Scan the four-measure rows."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Library headings and working text."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Toolbar commands and alternatives."
+      },
+      "primary": {
+        "displayName": "Primary action",
+        "purpose": "Open, export and confirm."
+      },
+      "label": {
+        "displayName": "Secondary label",
+        "purpose": "Time ranges, descriptions and confidence."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 14px 46px #0007",
+        "purpose": "Dialogs, notifications, analysis progress and the overlay library."
+      },
+      {
+        "name": "tooltip",
+        "value": "0 3px 8px #0004",
+        "purpose": "Cursor details over the waveform."
+      },
+      {
+        "name": "accidental",
+        "value": "0 2px 3px #0004",
+        "purpose": "Black keys on the instrument diagram."
+      }
+    ],
+    "motion": [
+      {
+        "name": "curve",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Tab underline, button icons and dialog entry."
+      },
+      {
+        "name": "beat",
+        "value": "100ms",
+        "purpose": "Beat progress in the active measure."
+      },
+      {
+        "name": "press",
+        "value": "110ms",
+        "purpose": "Button fills and pressed icon scale."
+      },
+      {
+        "name": "state",
+        "value": "150ms",
+        "purpose": "Color, border, shadow and measure changes."
+      },
+      {
+        "name": "enter",
+        "value": "170ms",
+        "purpose": "Tab underline and dialog entry."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-min-width",
+        "value": "1550px"
+      },
+      {
+        "name": "compact-max-width",
+        "value": "1240px"
+      },
+      {
+        "name": "overlay-max-width",
+        "value": "1100px"
+      },
+      {
+        "name": "short-max-height",
+        "value": "780px"
+      },
+      {
+        "name": "minimum-max-height",
+        "value": "665px"
+      },
+      {
+        "name": "lower-max-height-394",
+        "value": "394px"
+      },
+      {
+        "name": "lower-max-height-357",
+        "value": "357px"
+      },
+      {
+        "name": "lower-max-height-330",
+        "value": "330px"
+      },
+      {
+        "name": "lower-max-height-310",
+        "value": "310px"
+      },
+      {
+        "name": "lower-max-height-285",
+        "value": "285px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Export the current track.",
+      "html": "<button type=\"button\" class=\"ds-button-primary\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5\"/></svg>Xuất</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;background:transparent;color:var(--muted,#a3a9b5);white-space:nowrap;min-height:var(--row,34px);padding:6px 10px;border:0;border-radius:6px;cursor:pointer;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;color:var(--ink,#10241e);background:var(--signal,#82e2c7);padding:8px 15px;min-height:36px;font-weight:650}.ds-button-primary:focus-visible{outline:2px solid var(--signal,#82e2c7);outline-offset:2px}.ds-button-primary:disabled{opacity:.42;cursor:default}.ds-button-primary svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-button-primary:active:enabled svg{transform:scale(.91)}@media(prefers-reduced-motion:reduce){.ds-button-primary,.ds-button-primary svg{transition:none}}.ds-button-primary:hover:enabled{background:#a1efd9;color:var(--ink,#10241e)}.ds-button-primary:active:enabled{background:#67c2aa}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-soft",
+      "description": "Open the practice track from the empty studio.",
+      "html": "<button type=\"button\" class=\"ds-button-soft\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3l14 9-14 9V3z\"/></svg>Mở bài luyện tập</button>",
+      "css": ".ds-button-soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;background:transparent;color:var(--muted,#a3a9b5);white-space:nowrap;min-height:var(--row,34px);padding:6px 10px;border:0;border-radius:6px;cursor:pointer;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;color:var(--paper,#f1f3f6);background:var(--soft,#262930);min-height:38px}.ds-button-soft:focus-visible{outline:2px solid var(--signal,#82e2c7);outline-offset:2px}.ds-button-soft:disabled{opacity:.42;cursor:default}.ds-button-soft svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-button-soft:active:enabled svg{transform:scale(.91)}@media(prefers-reduced-motion:reduce){.ds-button-soft,.ds-button-soft svg{transition:none}}.ds-button-soft:hover:enabled{background:#363a44}.ds-button-soft:active:enabled{background:#363a44}"
+    },
+    {
+      "name": "Quiet action",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Open the chord editor from the inspector.",
+      "html": "<button type=\"button\" class=\"ds-button-quiet\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4\"/></svg>Sửa</button>",
+      "css": ".ds-button-quiet{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;background:transparent;color:var(--muted,#a3a9b5);white-space:nowrap;min-height:var(--row,34px);padding:6px 10px;border:0;border-radius:6px;cursor:pointer;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;}.ds-button-quiet:focus-visible{outline:2px solid var(--signal,#82e2c7);outline-offset:2px}.ds-button-quiet:disabled{opacity:.42;cursor:default}.ds-button-quiet svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-button-quiet:active:enabled svg{transform:scale(.91)}@media(prefers-reduced-motion:reduce){.ds-button-quiet,.ds-button-quiet svg{transition:none}}.ds-button-quiet:hover:enabled{background:var(--hover,#ffffff0e);color:var(--paper,#f1f3f6)}.ds-button-quiet:active:enabled{background:#ffffff16}"
+    },
+    {
+      "name": "Play",
+      "kind": "button",
+      "refersTo": "button-play",
+      "description": "Toggle playback in the pinned transport.",
+      "html": "<button type=\"button\" class=\"ds-button-play\" aria-label=\"Phát (Space)\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3l14 9-14 9V3z\"/></svg></button>",
+      "css": ".ds-button-play{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;background:transparent;color:var(--muted,#a3a9b5);white-space:nowrap;min-height:var(--row,34px);padding:6px 10px;border:0;border-radius:6px;cursor:pointer;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;color:var(--ink,#10241e);background:var(--signal,#82e2c7);width:44px;height:44px;border-radius:50%;padding:0}.ds-button-play:focus-visible{outline:2px solid var(--signal,#82e2c7);outline-offset:2px}.ds-button-play:disabled{opacity:.42;cursor:default}.ds-button-play svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-button-play:active:enabled svg{transform:scale(.91)}@media(prefers-reduced-motion:reduce){.ds-button-play,.ds-button-play svg{transition:none}}.ds-button-play:hover:enabled{color:var(--ink,#10241e);background:#a1efd9}.ds-button-play:active:enabled{background:#67c2aa}"
+    },
+    {
+      "name": "Alternate chord",
+      "kind": "chip",
+      "refersTo": "suggestion",
+      "description": "Audition another harmony before applying a change.",
+      "html": "<button type=\"button\" class=\"ds-suggestion\">Cmaj7</button>",
+      "css": ".ds-suggestion{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;background:transparent;color:var(--muted,#a3a9b5);white-space:nowrap;min-height:var(--row,34px);padding:6px 10px;border:0;border-radius:6px;cursor:pointer;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;min-height:30px;padding:4px 11px;color:var(--paper,#f1f3f6);background:var(--soft,#262930)}.ds-suggestion:focus-visible{outline:2px solid var(--signal,#82e2c7);outline-offset:2px}.ds-suggestion:disabled{opacity:.42;cursor:default}.ds-suggestion svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-suggestion:active:enabled svg{transform:scale(.91)}@media(prefers-reduced-motion:reduce){.ds-suggestion,.ds-suggestion svg{transition:none}}.ds-suggestion:hover:enabled{background:#363a44}.ds-suggestion:active:enabled{background:#363a44}"
+    },
+    {
+      "name": "Library search",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Search the local library by track title.",
+      "html": "<label class=\"ds-search\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 21l-5.3-5.3M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0Z\"/></svg><input type=\"search\" aria-label=\"Tìm bài hát\" placeholder=\"Tìm bài hát\"></label>",
+      "css": ".ds-search{display:block;position:relative}.ds-search svg{position:absolute;pointer-events:none;top:50%;left:10px;transform:translateY(-50%);color:var(--quiet,#939aa8)}.ds-search input{width:100%;font:var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;padding:8px 8px 8px 35px;color:var(--paper,#f1f3f6);caret-color:var(--signal,#82e2c7);background:#121419;border:1px solid #2b2f37;border-radius:6px;outline:none}.ds-search input::placeholder{color:var(--quiet,#939aa8)}.ds-search input:focus,.ds-search input:focus-visible{border-color:var(--signal,#82e2c7)}.ds-search input:disabled{opacity:.6}"
+    },
+    {
+      "name": "Workspace tabs",
+      "kind": "nav",
+      "refersTo": "workspace-tab",
+      "description": "Switch between the chord sheet, piano roll and stem mixer.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Harmonia\"><button class=\"ds-tab\" type=\"button\" aria-pressed=\"true\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 4h18v16H3zM3 12h18M9 4v16m6-16v16\"/></svg>Hợp âm</button><button class=\"ds-tab\" type=\"button\" aria-pressed=\"false\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 4v16M7 6h7M13 12h8M7 18h4\"/></svg>Piano roll</button><button class=\"ds-tab\" type=\"button\" aria-pressed=\"false\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4v7m0 4v5M12 4v2m0 4v10M19 4v10m0 4v2M3 11h4v4H3zM10 6h4v4h-4zM17 14h4v4h-4z\"/></svg>Stem</button></nav>",
+      "css": ".ds-nav{display:flex;gap:6px;align-items:center;height:58px;background:var(--ground,#111317)}.ds-tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;background:transparent;color:var(--muted,#a3a9b5);white-space:nowrap;min-height:var(--row,34px);padding:6px 10px;border:0;border-radius:6px;cursor:pointer;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;position:relative;border-radius:0;padding:7px 10px;height:100%;font-size:var(--body,.875rem)}.ds-tab:focus-visible{outline:2px solid var(--signal,#82e2c7);outline-offset:2px}.ds-tab:disabled{opacity:.42;cursor:default}.ds-tab svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-tab:active:enabled svg{transform:scale(.91)}@media(prefers-reduced-motion:reduce){.ds-tab,.ds-tab svg{transition:none}}.ds-tab:first-child{padding-left:0}.ds-tab:hover,.ds-tab[aria-pressed=true]{color:var(--paper,#f1f3f6)}.ds-tab:after{content:\"\";height:2px;position:absolute;background:var(--signal,#82e2c7);bottom:5px;inset-inline:10px;transform:scaleX(0);transition:transform .17s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-tab:first-child:after{left:0}.ds-tab[aria-pressed=true]:after{transform:scaleX(1)}.ds-tab[aria-pressed=true] svg{color:var(--signal,#82e2c7)}@media(prefers-reduced-motion:reduce){.ds-tab:after{transition:none}}"
+    },
+    {
+      "name": "Instrument selector",
+      "kind": "nav",
+      "refersTo": "instrument-active",
+      "description": "Select a sound and its corresponding diagram.",
+      "html": "<div class=\"ds-instruments\" role=\"group\" aria-label=\"Instrument\"><button type=\"button\" class=\"ds-inst\" aria-pressed=\"true\">Piano</button><button type=\"button\" class=\"ds-inst\" aria-pressed=\"false\">Synth</button><button type=\"button\" class=\"ds-inst\" aria-pressed=\"false\">Guitar</button></div>",
+      "css": ".ds-instruments{display:flex;align-items:center;background:#0e1014;padding:3px;border-radius:6px}.ds-inst{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;background:transparent;color:var(--muted,#a3a9b5);white-space:nowrap;min-height:var(--row,34px);padding:6px 10px;border:0;border-radius:6px;cursor:pointer;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;flex:1;min-height:27px;font-size:var(--small,.75rem);border-radius:4px;padding:4px}.ds-inst:focus-visible{outline:2px solid var(--signal,#82e2c7);outline-offset:2px}.ds-inst:disabled{opacity:.42;cursor:default}.ds-inst svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-inst:active:enabled svg{transform:scale(.91)}@media(prefers-reduced-motion:reduce){.ds-inst,.ds-inst svg{transition:none}}.ds-inst[aria-pressed=true]{color:var(--paper,#f1f3f6);background:var(--rule,#30333b)}.ds-inst:hover:enabled{color:var(--paper,#f1f3f6);background:var(--hover,#ffffff0e)}.ds-inst:active:enabled{background:#ffffff16}"
+    },
+    {
+      "name": "Current measure",
+      "kind": "custom",
+      "refersTo": "measure-current",
+      "description": "The active measure in a four-column row, with three highlighted beats.",
+      "html": "<div class=\"ds-bar\"><div class=\"ds-measure\"><small>5</small><span>Verse</span></div><button type=\"button\" aria-label=\"Ô nhịp 5, C, 0:10.00\" class=\"ds-voicing\"><b>C</b><small>I</small></button><div class=\"ds-beats\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i></div></div>",
+      "css": ".ds-bar{display:flex;flex-direction:column;background:#1f3734;outline:1px solid #64bca6;outline-offset:-1px;border:1px solid var(--rule,#30333b);border-radius:5px 0 0 5px;padding:8px 12px;min-height:72px;color:var(--signal,#82e2c7);font:var(--small,.75rem)/1.42 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}.ds-measure,.ds-beats{display:flex;align-items:center;justify-content:space-between;gap:4px}.ds-measure small{font-size:.6875rem}.ds-measure span{color:var(--ice,#91c4ef)}.ds-voicing{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;background:transparent;color:var(--muted,#a3a9b5);white-space:nowrap;min-height:var(--row,34px);padding:6px 10px;border:0;border-radius:6px;cursor:pointer;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;display:flex;flex:1;justify-content:space-between;padding:4px 0;color:var(--signal,#82e2c7);gap:4px}.ds-voicing:focus-visible{outline:2px solid var(--signal,#82e2c7);outline-offset:2px}.ds-voicing:disabled{opacity:.42;cursor:default}.ds-voicing svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-voicing:active:enabled svg{transform:scale(.91)}@media(prefers-reduced-motion:reduce){.ds-voicing,.ds-voicing svg{transition:none}}.ds-voicing b{font-weight:590;font-size:1.17rem;letter-spacing:-.02em}.ds-voicing small{font-size:var(--small,.75rem);font-weight:440}.ds-voicing:hover:enabled,.ds-voicing:active:enabled{background:transparent}.ds-beats{margin-top:3px}.ds-beats i{flex:1;height:2px;background:var(--signal,#82e2c7)}.ds-beats i:last-child{background:#82e2c74d}@media(forced-colors:active){.ds-bar{outline:2px solid Highlight}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The recording is the score",
+    "overview": "A musician can read a chord against the sound that produced it. A pale playhead crosses the section strip, waveform and chord lane. Mint fills the played portion of the recording and identifies the current chord in the score below.\n\nThe surrounding tools stay quiet. Joined measures, narrow dividers and a pinned transport leave room for the signal. Local fonts and inline icons keep the controls legible in Vietnamese and English, even offline.",
+    "keyCharacteristics": [
+      "A shared time axis for the recording and its annotations.",
+      "Four measures per row, with a separate view of the current voicing.",
+      "Dark graphite surfaces, lavender audio and mint playback feedback."
+    ],
+    "rules": [
+      {
+        "name": "The shared clock rule",
+        "body": "Move the playhead, reveal the played waveform and update the chord from the same playback time.",
+        "section": "colors"
+      },
+      {
+        "name": "The notation rule",
+        "body": "Translate the controls and explanations. Preserve track names, note spelling and chord symbols when switching languages.",
+        "section": "typography"
+      },
+      {
+        "name": "The shared edge rule",
+        "body": "Separate adjacent work areas with a single line. Give temporary panels a shadow when they overlap the workspace.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the ruler, sections, waveform and chord boundaries aligned through zoom and seek.",
+      "Do pair color with readable cues such as a chord name, confidence value or beat marker.",
+      "Do check both languages with the library collapsed and the transport visible."
+    ],
+    "donts": [
+      "Don't give each measure its own floating card or drop shadow.",
+      "Don't stretch a short chord to make its label fit.",
+      "Don't ease the playhead or add decorative motion while playback is paused."
+    ]
+  }
+}

@@ -10,9 +10,6 @@ import tempfile
 import time
 
 import numpy as np
-from scipy.fft import rfft, irfft
-from scipy.ndimage import gaussian_filter1d, median_filter
-from scipy.signal import resample_poly
 
 # This file is also run under the optional isolated CUDA interpreter.
 if __name__=="__main__":
@@ -45,6 +42,8 @@ def _finish(notes,duration):
 
 def _yin(frames):
     """YIN difference via FFT cross-correlation of fixed-width windows."""
+    from scipy.fft import rfft
+    from scipy.fft import irfft
     width=256
     rate=SR//6
     lag=128
@@ -74,6 +73,9 @@ def _runs(mask):
 
 
 def _hum(pcm,report):
+    from scipy.ndimage import gaussian_filter1d
+    from scipy.ndimage import median_filter
+    from scipy.signal import resample_poly
     hop=294  # 150 measurements/second at 44.1 kHz
     fps=SR//hop
     count=(len(pcm)+hop-1)//hop
@@ -139,6 +141,7 @@ def _hum(pcm,report):
 
 def _filter_harmonics(pcm,events,report):
     """Check weak simultaneous octaves against actual fundamental amplitudes."""
+    from scipy.fft import rfft
     notes=[]
     attacks={}
     events.sort()
@@ -179,6 +182,7 @@ def _filter_harmonics(pcm,events,report):
 
 def _poly(pcm,model,report,cuda=False):
     """Decode onset and note activations at the model's native hop of 256."""
+    from scipy.signal import resample_poly
     if cuda:
         bins=list((Path(sys.prefix)/"Lib"/"site-packages"/"nvidia").glob("*/bin"))
         handles=[os.add_dll_directory(str(path)) for path in bins]
@@ -286,8 +290,8 @@ def _gpu(pcm,report):
                 return json.loads((folder/"events.json").read_text(encoding="utf8"))
             finally:
                 if proc.poll() is None:
-                    proc.kill()
-                    proc.wait()
+                    from .processes import stop_job
+                    stop_job(proc)
 
 
 def extract(pcm,mode,report,device="Auto"):

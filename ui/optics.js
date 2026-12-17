@@ -156,39 +156,25 @@ function morphDialog(dialog){
 }
 function mountOptics(){
  for(const track of $$(".tabs,.seg"))installDrop(track);
- for(const panel of $$("#chrome,footer,header"))window.liquidLens(panel,{radius:panel.id==="chrome"?19:25,bevel:13,scale:14});
- for(const btn of $$("#play,#saveMidi,.openFile,aside .record"))window.liquidLens(btn,{bevel:9,scale:11});
+ window.liquidLens($("footer"),{radius:18,bevel:9,scale:8});
+ for(const btn of $$("#play,#saveMidi"))window.liquidLens(btn,{bevel:7,scale:8});
  document.addEventListener("click",ev=>{
   const item=ev.target.closest("button,canvas,[data-at]");
   if(!item||item.closest("dialog"))return;
   const box=item.getBoundingClientRect();
   glassAnchor={x:ev.clientX||box.x+box.width/2,y:ev.clientY||box.y+box.height/2,at:performance.now()};
  },true);
- const large="aside,#chrome,header,#arrange,#workspace,#inspector,#voiceInspector,footer,dialog,.emptyBody,#dialPopover";
- const small="button:not(.key,.remove,.shade),.tabs,.seg,.volume,.scrub,.changes label,.sourceWrap,.selector,.search,.song";
- let current=[],tick=0,pointer;
- function reset(){
-  current.forEach(el=>el.classList.remove("catchlight"));current=[];
+ // Restrict the moving highlight to the two primary actions.
+ for(const button of $$("#play,#saveMidi")){
+  const reset=()=>button.classList.remove("catchlight");
+  button.addEventListener("pointermove",ev=>{
+   if(quietMotion.matches||opticalMedia.matches)return reset();
+   const r=button.getBoundingClientRect();
+   button.style.setProperty("--mx",Math.round(ev.clientX-r.x)+"px");
+   button.style.setProperty("--my",Math.round(ev.clientY-r.y)+"px");
+   button.classList.add("catchlight");
+  },{passive:true});
+  button.addEventListener("pointerleave",reset);
+  button.addEventListener("pointercancel",reset);
  }
- function illuminate(){
-  tick=0;
-  if(!pointer||quietMotion.matches||opticalMedia.matches){reset();return}
-  const {target,clientX,clientY}=pointer;
-  const elements=[target.closest(large),target.closest(small)].filter(Boolean);
-  const boxes=elements.map(el=>el.getBoundingClientRect());
-  for(const el of current)if(!elements.includes(el))el.classList.remove("catchlight");
-  elements.forEach((el,i)=>{
-   el.style.setProperty("--mx",Math.round(clientX-boxes[i].left)+"px");
-   el.style.setProperty("--my",Math.round(clientY-boxes[i].top)+"px");
-   el.classList.add("catchlight");
-  });
-  current=elements;
- }
- document.addEventListener("pointermove",ev=>{
-  if(quietMotion.matches||ev.buttons&&ev.target.closest('canvas,input'))return;
-  pointer=ev;
-  if(!tick)tick=requestAnimationFrame(illuminate);
- },{passive:true});
- for(const event of ["pointerleave","pointercancel"])document.addEventListener(event,()=>{pointer=null;reset()});
- window.addEventListener("blur",()=>{pointer=null;reset()});
 }

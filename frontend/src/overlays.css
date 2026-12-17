@@ -1,0 +1,293 @@
+/* SDK projects popups outside the editor. Keep the form mounted to preserve
+   native validation and recording state without drawing another dialog. */
+#toast[aria-hidden='true'] {
+  display: none !important;
+}
+.lg-dialog {
+  width: min(34rem, calc(100vw - 2rem));
+}
+.lg-dialog:has(#waveStyle, .splitUI, .cleanup) {
+  width: min(40rem, calc(100vw - 2rem));
+}
+.lg-form-host {
+  /* The viewport must still scroll on small displays. Reserve room for
+     the lens and its hover expansion inside the clipped scrollport. */
+  margin: -12px -16px;
+  padding: 12px 16px;
+  scroll-padding: 16px;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.lg-form-host dialog,
+.lg-form-host form {
+  display: contents;
+  color: inherit;
+}
+.lg-form-host [hidden],
+.lg-tool-fields [hidden] {
+  display: none !important;
+}
+.lg-form-host #fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 14px;
+}
+.lg-form-host #fields p,
+.lg-form-host #fields small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #b3b4bd;
+  overflow-wrap: anywhere;
+}
+.lg-form-host #fields #formError {
+  color: #ffadab;
+}
+.lg-form-host .twocol,
+.lg-form-host .splitOptions {
+  display: grid;
+  align-items: end;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.lg-form-host #fields :is(label, .twocol > label):not(.lg-ui *) {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: #cacbd1;
+  font-size: 13px;
+}
+.lg-form-host #fields label.check:not(.lg-ui *),
+.lg-form-host #fields .deep label:not(.lg-ui *) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+}
+.lg-form-host label.check small {
+  margin-left: auto;
+}
+.lg-form-host #fields input:not(.lg-ui *, .editor-command) {
+  border: 1px solid #ffffff1c;
+  background: #191a1e;
+  padding: 0 14px;
+  min-height: 48px;
+  border-radius: 14px;
+  width: 100%;
+  min-width: 0;
+  color: white;
+  font-size: 14px;
+}
+.lg-form-host #fields input:not(.lg-ui *):focus-visible {
+  outline: 2px solid #ffffff8a;
+}
+.lg-form-host .uvSource,
+.lg-form-host .sysIn,
+.lg-form-host .deep,
+.lg-form-host .fallback,
+.lg-form-host .splitHero,
+.lg-form-host .micTop,
+.lg-form-host .log {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+}
+.lg-form-host .uvSource {
+  min-width: 0;
+  overflow: visible;
+  flex-wrap: nowrap;
+}
+.lg-form-host .fallback {
+  justify-content: flex-start;
+}
+.lg-form-host .splitUI {
+  display: grid;
+  gap: 12px;
+}
+.lg-form-host .uvSource #linkedUVR {
+  color: #babac4;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.lg-form-host .log {
+  border-bottom: 1px solid #ffffff1c;
+  padding-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.lg-form-host #stylePreview {
+  display: block;
+  width: 100%;
+  height: 66px;
+}
+.lg-form-host .micPanel {
+  display: grid;
+  gap: 8px;
+}
+.lg-form-host .micPanel #meter {
+  height: 8px;
+  border-radius: 8px;
+  background: #ffffff14;
+  overflow: hidden;
+}
+.lg-form-host .micPanel #meter i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #9de1c3;
+  transform-origin: left;
+}
+.lg-form-host .sysIn b {
+  font-size: 24px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.lg-form-host #fields .cleanup > label:not(.lg-ui *) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid #ffffff18;
+}
+.lg-form-host .cleanup small {
+  text-align: right;
+}
+.lg-form-host .cleanup b {
+  color: white;
+  font-weight: 500;
+}
+.lg-form-host .uvReport {
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.lg-form-host .lg-choice,
+.lg-tool-fields .lg-choice {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+}
+.lg-form-host .lg-choice > div,
+.lg-tool-fields .lg-choice > div {
+  gap: 0;
+}
+.lg-form-host .lg-check,
+.lg-tool-fields .lg-check {
+  display: inline-flex;
+  align-items: center;
+}
+/* The native field already has a visible label. Keep the SDK label accessible. */
+:is(.lg-form-host, .lg-tool-fields) :is(.lg-check, .lg-choice) label,
+.lg-tool-fields .lg-range [data-theme] > :first-child:has(label) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.lg-tool-fields {
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lg-tool-fields .popTitle {
+  display: none;
+}
+.lg-tool-fields .deep,
+.lg-tool-fields .nudges,
+.lg-tool-fields > label,
+.lg-tool-fields #calibrate label:not(.lg-ui *) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.lg-tool-fields .lg-range {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+}
+.lg-tool-fields > label > .lg-choice {
+  width: 60%;
+  gap: 8px;
+}
+.lg-tool-fields #lengthValue {
+  color: #cccdd4;
+  font-variant-numeric: tabular-nums;
+}
+.lg-tool-fields #calibrate,
+.lg-tool-fields .syncCluster {
+  display: grid;
+  gap: 12px;
+}
+.lg-tool-fields .syncCluster {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+.lg-tool-fields .nudges,
+.lg-tool-fields .syncCluster:nth-child(2) {
+  grid-column: 1/-1;
+}
+.lg-tool-fields .syncCluster:first-child > .lg-button:has(+ #offsetMs) {
+  grid-column: 1/-1;
+}
+.lg-tool-fields .syncCluster:nth-child(2) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lg-tool-fields .syncCluster .lg-button,
+.lg-tool-fields .syncCluster .lg-button > button {
+  width: 100%;
+}
+.lg-tool-fields .syncCluster .nudges .lg-button {
+  flex: 1;
+  min-width: 0;
+}
+.lg-tool-fields .lg-choice[data-control='scaleMode'] [role='switch'] {
+  position: relative;
+  clip-path: none;
+  overflow: visible;
+  margin: 0;
+}
+.lg-tool-fields .syncCluster label:not(.lg-ui *),
+.lg-tool-fields .alignToggle:not(.lg-ui *) {
+  justify-content: flex-start;
+}
+.lg-tool-fields .lg-choice > div {
+  min-width: 0;
+}
+.lg-tool-fields .deep :is(.lg-button, .lg-button > button) {
+  min-width: 0;
+}
+.lg-tool-fields .deep .lg-button > button {
+  width: 100%;
+}
+.lg-tool-fields .deep .lg-button {
+  flex: 1 1 auto;
+}
+.lg-tool-fields [data-out] {
+  cursor: grab;
+  touch-action: none;
+}
+.lg-tool-fields [data-out]:active {
+  cursor: grabbing;
+}
+@media (max-width: 1100px) {
+  .lg-pack-label {
+    display: none;
+  }
+}
+@media (max-height: 570px) {
+  .lg-tool-fields {
+    max-height: calc(100dvh - 170px);
+    overflow-y: auto;
+  }
+}
+

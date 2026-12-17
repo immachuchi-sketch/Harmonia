@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T10:25:53Z",
+  "title": "Design System: Harmonia 2 · Liquid Glass",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Ice blue",
+        "tonalRamp": [
+          "oklch(15% 0.0239 230.7)",
+          "oklch(26% 0.0460 230.7)",
+          "oklch(38% 0.0665 230.7)",
+          "oklch(49% 0.0801 230.7)",
+          "oklch(61% 0.0853 230.7)",
+          "oklch(72% 0.0776 230.7)",
+          "oklch(84% 0.0563 230.7)",
+          "oklch(95% 0.0188 230.7)"
+        ]
+      },
+      "audio": {
+        "role": "primary",
+        "displayName": "Periwinkle",
+        "tonalRamp": [
+          "oklch(15% 0.0303 289.7)",
+          "oklch(26% 0.0584 289.7)",
+          "oklch(38% 0.0844 289.7)",
+          "oklch(49% 0.1017 289.7)",
+          "oklch(61% 0.1082 289.7)",
+          "oklch(72% 0.0984 289.7)",
+          "oklch(84% 0.0714 289.7)",
+          "oklch(95% 0.0238 289.7)"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Mint",
+        "tonalRamp": [
+          "oklch(15% 0.0322 175.2)",
+          "oklch(26% 0.0621 175.2)",
+          "oklch(38% 0.0898 175.2)",
+          "oklch(49% 0.1082 175.2)",
+          "oklch(61% 0.1151 175.2)",
+          "oklch(72% 0.1047 175.2)",
+          "oklch(84% 0.0759 175.2)",
+          "oklch(95% 0.0253 175.2)"
+        ]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Peach",
+        "tonalRamp": [
+          "oklch(15% 0.0292 64.7)",
+          "oklch(26% 0.0564 64.7)",
+          "oklch(38% 0.0814 64.7)",
+          "oklch(49% 0.0981 64.7)",
+          "oklch(61% 0.1044 64.7)",
+          "oklch(72% 0.0950 64.7)",
+          "oklch(84% 0.0689 64.7)",
+          "oklch(95% 0.0230 64.7)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Pearl",
+        "tonalRamp": [
+          "oklch(15% 0.0019 247.9)",
+          "oklch(26% 0.0037 247.9)",
+          "oklch(38% 0.0053 247.9)",
+          "oklch(49% 0.0064 247.9)",
+          "oklch(61% 0.0068 247.9)",
+          "oklch(72% 0.0062 247.9)",
+          "oklch(84% 0.0045 247.9)",
+          "oklch(95% 0.0015 247.9)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Blue gray",
+        "tonalRamp": [
+          "oklch(15% 0.0086 256.0)",
+          "oklch(26% 0.0165 256.0)",
+          "oklch(38% 0.0239 256.0)",
+          "oklch(49% 0.0287 256.0)",
+          "oklch(61% 0.0306 256.0)",
+          "oklch(72% 0.0278 256.0)",
+          "oklch(84% 0.0202 256.0)",
+          "oklch(95% 0.0067 256.0)"
+        ]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Quiet blue gray",
+        "tonalRamp": [
+          "oklch(15% 0.0110 259.3)",
+          "oklch(26% 0.0213 259.3)",
+          "oklch(38% 0.0307 259.3)",
+          "oklch(49% 0.0370 259.3)",
+          "oklch(61% 0.0394 259.3)",
+          "oklch(72% 0.0358 259.3)",
+          "oklch(84% 0.0260 259.3)",
+          "oklch(95% 0.0087 259.3)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Deep blue",
+        "tonalRamp": [
+          "oklch(15% 0.0098 263.2)",
+          "oklch(26% 0.0189 263.2)",
+          "oklch(38% 0.0273 263.2)",
+          "oklch(49% 0.0329 263.2)",
+          "oklch(61% 0.0350 263.2)",
+          "oklch(72% 0.0319 263.2)",
+          "oklch(84% 0.0231 263.2)",
+          "oklch(95% 0.0077 263.2)"
+        ]
+      },
+      "wave": {
+        "role": "neutral",
+        "displayName": "Midnight blue",
+        "tonalRamp": [
+          "oklch(15% 0.0103 264.1)",
+          "oklch(26% 0.0198 264.1)",
+          "oklch(38% 0.0286 264.1)",
+          "oklch(49% 0.0345 264.1)",
+          "oklch(61% 0.0367 264.1)",
+          "oklch(72% 0.0334 264.1)",
+          "oklch(84% 0.0242 264.1)",
+          "oklch(95% 0.0081 264.1)"
+        ]
+      },
+      "clip": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "tonalRamp": [
+          "oklch(15% 0.0154 264.0)",
+          "oklch(26% 0.0297 264.0)",
+          "oklch(38% 0.0429 264.0)",
+          "oklch(49% 0.0517 264.0)",
+          "oklch(61% 0.0550 264.0)",
+          "oklch(72% 0.0500 264.0)",
+          "oklch(84% 0.0363 264.0)",
+          "oklch(95% 0.0121 264.0)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "tonalRamp": [
+          "oklch(15% 0.0110 256.6 / 0.141)",
+          "oklch(26% 0.0212 256.6 / 0.141)",
+          "oklch(38% 0.0306 256.6 / 0.141)",
+          "oklch(49% 0.0369 256.6 / 0.141)",
+          "oklch(61% 0.0393 256.6 / 0.141)",
+          "oklch(72% 0.0357 256.6 / 0.141)",
+          "oklch(84% 0.0259 256.6 / 0.141)",
+          "oklch(95% 0.0086 256.6 / 0.141)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover wash",
+        "tonalRamp": [
+          "oklch(15% 0.0082 252.9 / 0.078)",
+          "oklch(26% 0.0158 252.9 / 0.078)",
+          "oklch(38% 0.0228 252.9 / 0.078)",
+          "oklch(49% 0.0275 252.9 / 0.078)",
+          "oklch(61% 0.0292 252.9 / 0.078)",
+          "oklch(72% 0.0266 252.9 / 0.078)",
+          "oklch(84% 0.0193 252.9 / 0.078)",
+          "oklch(95% 0.0064 252.9 / 0.078)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Pale pink",
+        "tonalRamp": [
+          "oklch(15% 0.0300 13.2)",
+          "oklch(26% 0.0578 13.2)",
+          "oklch(38% 0.0835 13.2)",
+          "oklch(49% 0.1006 13.2)",
+          "oklch(61% 0.1070 13.2)",
+          "oklch(72% 0.0974 13.2)",
+          "oklch(84% 0.0706 13.2)",
+          "oklch(95% 0.0235 13.2)"
+        ]
+      },
+      "mic-icon": {
+        "role": "tertiary",
+        "displayName": "Rose",
+        "tonalRamp": [
+          "oklch(15% 0.0335 8.4)",
+          "oklch(26% 0.0645 8.4)",
+          "oklch(38% 0.0932 8.4)",
+          "oklch(49% 0.1123 8.4)",
+          "oklch(61% 0.1195 8.4)",
+          "oklch(72% 0.1087 8.4)",
+          "oklch(84% 0.0789 8.4)",
+          "oklch(95% 0.0263 8.4)"
+        ]
+      },
+      "recording": {
+        "role": "tertiary",
+        "displayName": "Coral",
+        "tonalRamp": [
+          "oklch(15% 0.0433 12.7)",
+          "oklch(26% 0.0836 12.7)",
+          "oklch(38% 0.1207 12.7)",
+          "oklch(49% 0.1455 12.7)",
+          "oklch(61% 0.1548 12.7)",
+          "oklch(72% 0.1409 12.7)",
+          "oklch(84% 0.1022 12.7)",
+          "oklch(95% 0.0341 12.7)"
+        ]
+      },
+      "key-ink": {
+        "role": "neutral",
+        "displayName": "Deep blue lettering",
+        "tonalRamp": [
+          "oklch(15% 0.0143 251.8)",
+          "oklch(26% 0.0275 251.8)",
+          "oklch(38% 0.0397 251.8)",
+          "oklch(49% 0.0479 251.8)",
+          "oklch(61% 0.0509 251.8)",
+          "oklch(72% 0.0463 251.8)",
+          "oklch(84% 0.0336 251.8)",
+          "oklch(95% 0.0112 251.8)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field tint",
+        "tonalRamp": [
+          "oklch(15% 0.0121 257.5 / 0.400)",
+          "oklch(26% 0.0233 257.5 / 0.400)",
+          "oklch(38% 0.0336 257.5 / 0.400)",
+          "oklch(49% 0.0405 257.5 / 0.400)",
+          "oklch(61% 0.0431 257.5 / 0.400)",
+          "oklch(72% 0.0392 257.5 / 0.400)",
+          "oklch(84% 0.0284 257.5 / 0.400)",
+          "oklch(95% 0.0095 257.5 / 0.400)"
+        ]
+      },
+      "soft-fill": {
+        "role": "neutral",
+        "displayName": "Control tint",
+        "tonalRamp": [
+          "oklch(15% 0.0159 257.5 / 0.075)",
+          "oklch(26% 0.0306 257.5 / 0.075)",
+          "oklch(38% 0.0442 257.5 / 0.075)",
+          "oklch(49% 0.0533 257.5 / 0.075)",
+          "oklch(61% 0.0567 257.5 / 0.075)",
+          "oklch(72% 0.0516 257.5 / 0.075)",
+          "oklch(84% 0.0374 257.5 / 0.075)",
+          "oklch(95% 0.0125 257.5 / 0.075)"
+        ]
+      },
+      "soft-hover": {
+        "role": "neutral",
+        "displayName": "Control highlight",
+        "tonalRamp": [
+          "oklch(15% 0.0084 251.3 / 0.141)",
+          "oklch(26% 0.0161 251.3 / 0.141)",
+          "oklch(38% 0.0233 251.3 / 0.141)",
+          "oklch(49% 0.0280 251.3 / 0.141)",
+          "oklch(61% 0.0298 251.3 / 0.141)",
+          "oklch(72% 0.0271 251.3 / 0.141)",
+          "oklch(84% 0.0197 251.3 / 0.141)",
+          "oklch(95% 0.0066 251.3 / 0.141)"
+        ]
+      },
+      "import-fill": {
+        "role": "neutral",
+        "displayName": "Import tint",
+        "tonalRamp": [
+          "oklch(15% 0.0120 240.7 / 0.157)",
+          "oklch(26% 0.0232 240.7 / 0.157)",
+          "oklch(38% 0.0335 240.7 / 0.157)",
+          "oklch(49% 0.0403 240.7 / 0.157)",
+          "oklch(61% 0.0429 240.7 / 0.157)",
+          "oklch(72% 0.0391 240.7 / 0.157)",
+          "oklch(84% 0.0283 240.7 / 0.157)",
+          "oklch(95% 0.0094 240.7 / 0.157)"
+        ]
+      },
+      "meter-well": {
+        "role": "neutral",
+        "displayName": "Meter tint",
+        "tonalRamp": [
+          "oklch(15% 0.0118 253.9 / 0.502)",
+          "oklch(26% 0.0227 253.9 / 0.502)",
+          "oklch(38% 0.0328 253.9 / 0.502)",
+          "oklch(49% 0.0396 253.9 / 0.502)",
+          "oklch(61% 0.0421 253.9 / 0.502)",
+          "oklch(72% 0.0383 253.9 / 0.502)",
+          "oklch(84% 0.0278 253.9 / 0.502)",
+          "oklch(95% 0.0093 253.9 / 0.502)"
+        ]
+      },
+      "key-pressed": {
+        "role": "primary",
+        "displayName": "Pressed blue",
+        "tonalRamp": [
+          "oklch(15% 0.0287 241.1)",
+          "oklch(26% 0.0553 241.1)",
+          "oklch(38% 0.0799 241.1)",
+          "oklch(49% 0.0963 241.1)",
+          "oklch(61% 0.1024 241.1)",
+          "oklch(72% 0.0932 241.1)",
+          "oklch(84% 0.0676 241.1)",
+          "oklch(95% 0.0225 241.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "current-chord": {
+        "displayName": "Current chord",
+        "purpose": "Chord symbol in the inspector."
+      },
+      "vocal-note": {
+        "displayName": "Sung pitch",
+        "purpose": "Detected pitch beside the audition control."
+      },
+      "headline": {
+        "displayName": "Track name",
+        "purpose": "Current file and first-run heading."
+      },
+      "title": {
+        "displayName": "Dialog title",
+        "purpose": "Modal task name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "General interface text."
+      },
+      "library-action": {
+        "displayName": "Library action",
+        "purpose": "Open audio and Record voice."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons and workspace tabs."
+      },
+      "primary": {
+        "displayName": "Main action",
+        "purpose": "Save MIDI and primary dialog actions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Timing, metadata and descriptions."
+      },
+      "layer": {
+        "displayName": "Layer toggle",
+        "purpose": "Arrangement part labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rim",
+        "value": "inset 0 1px 0 #f6ffff57,inset 0 -1px 0 #b6d4ff23,inset 1px 0 0 #c9e7ff30,inset -1px 0 0 #dbd3ff21",
+        "purpose": "Four inset highlights around raised glass."
+      },
+      {
+        "name": "raised",
+        "value": "inset 0 1px 0 #f6ffff57,inset 0 -1px 0 #b6d4ff23,inset 1px 0 0 #c9e7ff30,inset -1px 0 0 #dbd3ff21,0 9px 22px #02091d42",
+        "purpose": "Dialogs, progress and status overlays."
+      },
+      {
+        "name": "edge",
+        "value": "inset 0 1px 0 #f6ffff57,inset 0 -1px 0 #b6d4ff23,inset 1px 0 0 #c9e7ff30,inset -1px 0 0 #dbd3ff21,0 9px 22px #02091d42,inset 1px 2px 2px #cbebff12,inset 1px -5px 12px #85c1ff08",
+        "purpose": "Library and playback shelf."
+      },
+      {
+        "name": "primary",
+        "value": "inset 0 1px 1px #fff9,0 3px 8px #02122840",
+        "purpose": "Play and Save MIDI."
+      },
+      {
+        "name": "soft",
+        "value": "inset 0 1px 0 #ffffff26,inset 0 0 0 1px #eaf4ff10",
+        "purpose": "Translucent action keys."
+      },
+      {
+        "name": "tab",
+        "value": "inset 0 1px 0 #ffffff35,0 2px 4px #01081a33",
+        "purpose": "Selected workspace tab."
+      }
+    ],
+    "motion": [
+      {
+        "name": "curve",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Dialog entrances and icon feedback."
+      },
+      {
+        "name": "enter",
+        "value": "170ms",
+        "purpose": "Fade from 55% opacity and rise 6 px."
+      },
+      {
+        "name": "press",
+        "value": "110ms",
+        "purpose": "Icon scale on press."
+      },
+      {
+        "name": "control",
+        "value": "150ms",
+        "purpose": "Text, border and shadow transitions."
+      },
+      {
+        "name": "recording",
+        "value": "60ms linear",
+        "purpose": "Live microphone input level."
+      },
+      {
+        "name": "velocity",
+        "value": "120ms ease",
+        "purpose": "Current sung note velocity."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-min-width",
+        "value": "1550px"
+      },
+      {
+        "name": "compact-max-width",
+        "value": "1240px"
+      },
+      {
+        "name": "drawer-max-width",
+        "value": "1100px"
+      },
+      {
+        "name": "short-max-height",
+        "value": "780px"
+      },
+      {
+        "name": "minimum-max-height",
+        "value": "665px"
+      },
+      {
+        "name": "editor-max-width",
+        "value": "970px"
+      },
+      {
+        "name": "editor-short-max-height",
+        "value": "330px"
+      },
+      {
+        "name": "editor-small-max-height",
+        "value": "285px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Save MIDI",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Write the selected note source and parts as MIDI.",
+      "html": "<button type=\"button\" class=\"ds-save\" lang=\"vi\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5\"/></svg>Lưu MIDI</button>",
+      "css": ".ds-save{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;border-radius:99px;gap:8px;white-space:nowrap;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;color:#071c32;background:linear-gradient(#bfeaff,#80cfff);box-shadow:inset 0 1px 1px #fff9,0 3px 8px #02122840;min-height:38px;padding:8px 15px;font-weight:650}.ds-save:focus-visible{outline:2px solid var(--signal,#96dcff);outline-offset:2px}.ds-save:active:enabled{transform:scale(.98)}.ds-save svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-save:active:enabled svg{transform:scale(.91)}.ds-save:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-save,.ds-save svg{transition:none}}.ds-save:hover:enabled{color:var(--ink,#051931);background:linear-gradient(#e4f6ff,var(--signal,#96dcff))}.ds-save:active:enabled{background:#77bef1}"
+    },
+    {
+      "name": "Play",
+      "kind": "button",
+      "refersTo": "button-play",
+      "description": "Start playback from the transport.",
+      "html": "<button type=\"button\" class=\"ds-play\" aria-label=\"Play\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3l14 9-14 9V3z\"/></svg></button>",
+      "css": ".ds-play{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;border-radius:99px;gap:8px;white-space:nowrap;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;color:#071c32;background:linear-gradient(#bfeaff,#80cfff);box-shadow:inset 0 1px 1px #fff9,0 3px 8px #02122840;border-radius:50%;width:46px;height:46px;padding:0}.ds-play:focus-visible{outline:2px solid var(--signal,#96dcff);outline-offset:2px}.ds-play:active:enabled{transform:scale(.98)}.ds-play svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-play:active:enabled svg{transform:scale(.91)}.ds-play:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-play,.ds-play svg{transition:none}}.ds-play:hover:enabled{color:var(--ink,#051931);background:linear-gradient(#e4f6ff,var(--signal,#96dcff))}.ds-play:active:enabled{background:#77bef1}"
+    },
+    {
+      "name": "Open audio",
+      "kind": "button",
+      "refersTo": "button-import",
+      "description": "Open the native file chooser.",
+      "html": "<button type=\"button\" class=\"ds-import\" lang=\"vi\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v16M4 12h16\"/></svg>Mở tệp nhạc</button>",
+      "css": ".ds-import{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;border-radius:99px;gap:8px;white-space:nowrap;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;width:100%;height:38px;gap:9px;padding:6px 10px;color:var(--paper,#f7fbff);font-weight:580;font-size:var(--body,.875rem);box-shadow:inset 0 1px 0 #ffffff26,inset 0 0 0 1px #eaf4ff10;background:#cce9ff28}.ds-import:focus-visible{outline:2px solid var(--signal,#96dcff);outline-offset:2px}.ds-import:active:enabled{transform:scale(.98)}.ds-import svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-import:active:enabled svg{transform:scale(.91)}.ds-import:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-import,.ds-import svg{transition:none}}.ds-import:hover:enabled{background:#dcecfe24}"
+    },
+    {
+      "name": "Record voice",
+      "kind": "button",
+      "refersTo": "button-record",
+      "description": "Open microphone settings before recording.",
+      "html": "<button type=\"button\" class=\"ds-record\" lang=\"vi\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6\"/></svg>Thu giọng</button>",
+      "css": ".ds-record{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;border-radius:99px;gap:8px;white-space:nowrap;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;width:100%;height:38px;gap:9px;padding:6px 10px;color:var(--paper,#f7fbff);font-weight:580;font-size:var(--body,.875rem);box-shadow:inset 0 1px 0 #ffffff26,inset 0 0 0 1px #eaf4ff10;background:#c2dbff13}.ds-record:focus-visible{outline:2px solid var(--signal,#96dcff);outline-offset:2px}.ds-record:active:enabled{transform:scale(.98)}.ds-record svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-record:active:enabled svg{transform:scale(.91)}.ds-record:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-record,.ds-record svg{transition:none}}.ds-record:hover:enabled{background:#dcecfe24}.ds-record svg{color:#ff9cae}"
+    },
+    {
+      "name": "Library search",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "Filter tracks by name.",
+      "html": "<label class=\"ds-search\" lang=\"vi\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 21l-5.3-5.3M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0Z\"/></svg><input type=\"search\" placeholder=\"Tìm bài hát\" aria-label=\"Tìm bài hát\"></label>",
+      "css": ".ds-search{display:block;position:relative;color:var(--quiet,#b5c5de)}.ds-search svg{position:absolute;top:50%;left:10px;transform:translateY(-50%);pointer-events:none}.ds-search input{width:100%;font:400 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;color:var(--paper,#f7fbff);background:#07142766;border:1px solid var(--rule,#d4e6ff24);border-radius:25px;padding:8px 8px 8px 35px;caret-color:var(--signal,#96dcff)}.ds-search input::placeholder{color:var(--quiet,#b5c5de)}.ds-search input:is(:focus,:focus-visible){outline:none;border-color:var(--signal,#96dcff)}.ds-search input:disabled{opacity:.6}"
+    },
+    {
+      "name": "Workspace tabs",
+      "kind": "nav",
+      "refersTo": "editor-tabs",
+      "description": "Choose the roll, chord chart or separated tracks.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Workspace\"><button type=\"button\" aria-pressed=\"true\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 4v16M7 6h7M13 12h8M7 18h4\"/></svg>Piano roll</button><button type=\"button\" aria-pressed=\"false\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 4h18v16H3zM3 12h18M9 4v16m6-16v16\"/></svg>Chords</button><button type=\"button\" aria-pressed=\"false\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4v7m0 4v5M12 4v2m0 4v10M19 4v10m0 4v2M3 11h4v4H3zM10 6h4v4h-4zM17 14h4v4h-4z\"/></svg>Stems</button></nav>",
+      "css": ".ds-tabs{display:flex;align-items:center;gap:3px}.ds-tabs button{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;border-radius:99px;gap:8px;white-space:nowrap;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;background:transparent;color:var(--muted,#c1cfe2);height:33px;gap:7px;padding:4px 13px}.ds-tabs button:focus-visible{outline:2px solid var(--signal,#96dcff);outline-offset:2px}.ds-tabs button:active:enabled{transform:scale(.98)}.ds-tabs button svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-tabs button:active:enabled svg{transform:scale(.91)}.ds-tabs button:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-tabs button,.ds-tabs button svg{transition:none}}.ds-tabs button:hover{color:var(--paper,#f7fbff);background:#cedfff10}.ds-tabs button[aria-pressed=true]{color:var(--paper,#f7fbff);background:linear-gradient(#b8daff2c,#bfd2ff1d);box-shadow:inset 0 1px 0 #ffffff35,0 2px 4px #01081a33}.ds-tabs button[aria-pressed=true] svg{color:var(--signal,#96dcff)}"
+    },
+    {
+      "name": "Arrangement parts",
+      "kind": "chip",
+      "refersTo": "layer-toggle",
+      "description": "Choose parts to include in the roll, preview and export.",
+      "html": "<div class=\"ds-layers\" role=\"group\" aria-label=\"Arrangement\"><button type=\"button\" aria-pressed=\"true\">Chords</button><button type=\"button\" aria-pressed=\"false\">Bass</button><button type=\"button\" aria-pressed=\"true\">Melody</button></div>",
+      "css": ".ds-layers button{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;border-radius:99px;gap:8px;white-space:nowrap;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;background:transparent;min-height:31px;gap:6px;padding:4px 7px;color:var(--muted,#c1cfe2);font-size:var(--small,.75rem);font-weight:470}.ds-layers button:focus-visible{outline:2px solid var(--signal,#96dcff);outline-offset:2px}.ds-layers button:active:enabled{transform:scale(.98)}.ds-layers button svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-layers button:active:enabled svg{transform:scale(.91)}.ds-layers button:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-layers button,.ds-layers button svg{transition:none}}.ds-layers button:hover:enabled{background-color:var(--hover,#deedff14)}.ds-layers button::before{content:\"\";display:inline-block;width:10px;height:5px;border-radius:2px;background:var(--audio,#bcb2ff)}.ds-layers button:nth-child(2)::before{background:var(--sage,#79eed1)}.ds-layers button:nth-child(3)::before{background:var(--amber,#ffc185)}.ds-layers button[aria-pressed=false]{text-decoration:line-through;opacity:.55}"
+    },
+    {
+      "name": "Recording level",
+      "kind": "card",
+      "refersTo": "recording-well",
+      "description": "A recording state with elapsed time and a sample input level.",
+      "html": "<div class=\"ds-well\" lang=\"vi\"><div><span>Đang thu</span><output>0:05</output></div><div class=\"ds-level\" aria-hidden=\"true\"><i></i></div></div>",
+      "css": ".ds-well{background:#07162880;color:var(--paper,#f7fbff);border-radius:16px;padding:18px;font:400 var(--body,.875rem)/1.42 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;font-variant-numeric:tabular-nums}.ds-well>div:first-child{display:flex;align-items:center;justify-content:space-between}.ds-well span{display:flex;align-items:center;gap:8px}.ds-well span:before{content:\"\";width:9px;height:9px;border-radius:50%;background:#ff8092}.ds-well output{font-size:1.45rem;font-weight:600}.ds-level{height:8px;background:#ffffff22;overflow:hidden;border-radius:6px;margin-top:12px}.ds-level i{display:block;width:100%;height:100%;background:var(--sage,#79eed1);transform:scaleX(.76);transform-origin:left;transition:transform 60ms linear}@media(prefers-reduced-motion:reduce){.ds-level i{transition:none}}"
+    },
+    {
+      "name": "Recording sheet",
+      "kind": "custom",
+      "refersTo": "dialog",
+      "description": "The microphone sheet's title, level and actions during a take.",
+      "html": "<section class=\"ds-dialog\" aria-labelledby=\"ds-title\" lang=\"vi\"><h2 id=\"ds-title\">Thu giọng thành MIDI</h2><div class=\"ds-well\" lang=\"vi\"><div><span>Đang thu</span><output>0:05</output></div><div class=\"ds-level\" aria-hidden=\"true\"><i></i></div></div><div class=\"ds-footer\"><button type=\"button\" class=\"ds-discard\">Hủy bản thu</button><button type=\"button\" class=\"ds-stop\">Dừng và tạo MIDI</button></div></section>",
+      "css": ".ds-dialog{width:min(426px,100%);padding:20px 24px 24px;max-height:90vh;overflow:auto;border-radius:24px;background:var(--glass,linear-gradient(114deg,#cfeaff1d,#b1d0ff08 54%,#eceaff17),#1b2a456e);background-color:#13213be8;box-shadow:var(--raised,inset 0 1px 0 #f6ffff57,inset 0 -1px 0 #b6d4ff23,inset 1px 0 0 #c9e7ff30,inset -1px 0 0 #dbd3ff21,0 9px 22px #02091d42);backdrop-filter:var(--frost,blur(26px) saturate(140%));color:var(--paper,#f7fbff);font:400 var(--body,.875rem)/1.42 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif}.ds-dialog h2{margin:0 0 18px;font-size:1.0625rem;line-height:1.32;letter-spacing:-.015em;font-weight:620}.ds-footer{margin-top:24px;display:flex;gap:10px;align-items:center;justify-content:flex-end}@media(prefers-reduced-transparency:reduce){.ds-dialog{background:#1a2d46;backdrop-filter:none}}.ds-well{background:#07162880;color:var(--paper,#f7fbff);border-radius:16px;padding:18px;font:400 var(--body,.875rem)/1.42 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;font-variant-numeric:tabular-nums}.ds-well>div:first-child{display:flex;align-items:center;justify-content:space-between}.ds-well span{display:flex;align-items:center;gap:8px}.ds-well span:before{content:\"\";width:9px;height:9px;border-radius:50%;background:#ff8092}.ds-well output{font-size:1.45rem;font-weight:600}.ds-level{height:8px;background:#ffffff22;overflow:hidden;border-radius:6px;margin-top:12px}.ds-level i{display:block;width:100%;height:100%;background:var(--sage,#79eed1);transform:scaleX(.76);transform-origin:left;transition:transform 60ms linear}@media(prefers-reduced-motion:reduce){.ds-level i{transition:none}}.ds-discard{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;border-radius:99px;gap:8px;white-space:nowrap;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;background:transparent;color:var(--muted,#c1cfe2);padding:6px 10px;min-height:34px}.ds-discard:focus-visible{outline:2px solid var(--signal,#96dcff);outline-offset:2px}.ds-discard:active:enabled{transform:scale(.98)}.ds-discard svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-discard:active:enabled svg{transform:scale(.91)}.ds-discard:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-discard,.ds-discard svg{transition:none}}.ds-discard:hover:enabled{color:var(--paper,#f7fbff);background:var(--hover,#deedff14)}.ds-stop{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;border-radius:99px;gap:8px;white-space:nowrap;font:550 var(--control,.8125rem)/1.3 \"Segoe UI Variable Text\",\"Segoe UI\",sans-serif;transition:color .15s,background-color .11s,border-color .15s,box-shadow .15s;color:#071c32;background:linear-gradient(#bfeaff,#80cfff);box-shadow:inset 0 1px 1px #fff9,0 3px 8px #02122840;padding:8px 15px;min-height:36px;font-weight:650}.ds-stop:focus-visible{outline:2px solid var(--signal,#96dcff);outline-offset:2px}.ds-stop:active:enabled{transform:scale(.98)}.ds-stop svg{transition:transform .11s var(--curve,cubic-bezier(.16,1,.3,1))}.ds-stop:active:enabled svg{transform:scale(.91)}.ds-stop:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-stop,.ds-stop svg{transition:none}}.ds-stop:hover:enabled{color:var(--ink,#051931);background:linear-gradient(#e4f6ff,var(--signal,#96dcff))}.ds-stop:active:enabled{background:#77bef1}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Liquid Glass",
+    "overview": "Harmonia keeps a recording, its waveform and its notes in one Windows 11 workspace. The library and playback controls pick up the blue and violet light at the edges of the window. Beneath the playhead, pitch rows and beat lines stay dark and still.\n\nThe same visual language serves a full arrangement and a single sung phrase. The inspector gives the current chord or pitch the largest type. Colored notes, a labeled keyboard and aligned time readouts let a player compare what they hear with the MIDI they will take into FL Studio.",
+    "keyCharacteristics": [
+      "Frosted controls around matte musical data.",
+      "One color per musical part, paired with a readable name.",
+      "Compact Vietnamese and English controls with stable musical notation."
+    ],
+    "rules": [
+      {
+        "name": "The Three Parts Rule",
+        "body": "Keep chords periwinkle, bass mint and melody peach in the roll and its legend. Strike through the name of an excluded part.",
+        "section": "colors"
+      },
+      {
+        "name": "The Clock Rule",
+        "body": "Use tabular numerals for time so the play position can advance without shifting nearby controls.",
+        "section": "typography"
+      },
+      {
+        "name": "The Matte Grid Rule",
+        "body": "Keep blur on surrounding controls. Draw the waveform, pitch rows and beat lines on steady dark grounds.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the same selected note source and enabled parts for MIDI preview and Save MIDI.",
+      "Do keep the playhead tied to playback time when reducing motion.",
+      "Do preserve song names, pitch spellings and chord symbols when changing language."
+    ],
+    "donts": [
+      "Don't use color alone to identify a layer or a recording state.",
+      "Don't start the microphone when the recording dialog opens.",
+      "Don't add imitation window controls inside the Windows frame."
+    ]
+  }
+}
